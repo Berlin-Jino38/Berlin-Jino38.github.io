@@ -1,0 +1,33 @@
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Project-local runtimes, package/browser caches and diagnostics
+.cache/
+playwright-report/
+test-results/
+blob-report/
+lighthouse-results/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# Local configuration, secrets and unapproved source material
+.env
+.env.*
+!.env.example
+.local/
+tmp/
+temp/
+private/
+*.pdf
+!public/documents/Berlin-Jino-Resume.pdf
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+    agentFeedback: false,
+  },
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;
