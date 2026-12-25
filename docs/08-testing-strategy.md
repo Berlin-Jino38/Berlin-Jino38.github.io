@@ -58,7 +58,7 @@ Measure page requests, local image/font sizes, JavaScript and layout stability. 
 
 ## Planned commands after initialization
 
-The future release sequence is locked install → lint → format check → production build → Playwright against static preview → Lighthouse → dependency review and manual release checks. Exact script definitions will be added during authorized setup. On Windows use `npm.cmd`/`npx.cmd`. Do not run these commands as though a package already exists.
+The future full-release sequence is locked install → lint → format check → production build → Playwright against static preview → Lighthouse → dependency review and manual release checks. Phase 2 has implemented the initialization commands in [README](../README.md#commands); actual scoped results are in [13](13-phase-2-initialization.md). On Windows use `npm.cmd`/`npx.cmd` and the pinned runtime. Lighthouse/axe and full-portfolio test coverage remain deferred; do not treat the foundation smoke as full release acceptance.
 
 ## Actual Phase 1 results
 

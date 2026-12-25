@@ -1,6 +1,6 @@
 # 01 — Project overview
 
-Status: Phase 1 approved and Phase 2 initialization authorized on 25 December 2026. Phase 3 UI and all publication actions require separate explicit approval. See [Phase 2 results](13-phase-2-initialization.md).
+Status: Phase 1 approved and Phase 2 initialization completed on 25 December 2026, with documented local Firefox/WebKit limitations. Phase 3 UI and all publication actions require separate explicit approval. See [Phase 2 results](13-phase-2-initialization.md).
 
 ## Purpose and audience
 

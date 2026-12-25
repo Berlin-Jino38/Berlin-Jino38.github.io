@@ -2,7 +2,7 @@
 
 A static Next.js foundation for Berlin Jino's single-page Full Stack Developer portfolio, using the approved Midnight & Violet design.
 
-**Status: Phase 1 approved; Phase 2 initialization in progress, 25 December 2026.** The application contains a minimal initialization page only. Phase 3 portfolio UI, remote repository creation, pushing and deployment are not authorized. See the [Phase 2 report](docs/13-phase-2-initialization.md) for executed checks, installed versions and completion status. No full-portfolio test or Lighthouse result is claimed.
+**Status: Phase 2 initialization complete with documented local browser limitations, 25 December 2026.** The application contains a minimal initialization page only. Phase 3 portfolio UI, remote repository creation, pushing and deployment are not authorized. See the [Phase 2 report](docs/13-phase-2-initialization.md) for installed versions, structure, actual checks, Firefox/WebKit failures and remaining blockers. No full-portfolio test or Lighthouse result is claimed.
 
 ## Approved scope and remaining release requirements
 
@@ -78,3 +78,5 @@ The managed session starts with npm offline and a restricted connection. The ini
 | `npm audit` / `npm audit --omit=dev`               | Check current full/production advisory reports; requires registry access                                 |
 
 Build before smoke tests. Playwright intentionally refuses to reuse an existing preview on port 4173, ensuring the test owns the server. Font-family tokens are configured; actual local fonts, icons and portfolio sections will be integrated in Phase 3. The approved WebP is prepared as a static asset and is not rendered as portfolio UI yet.
+
+Verified locally: clean install, strict dependency tree, lint, formatting, production export, dev startup and static preview with the Chromium smoke test. Full and production-only npm audits reported zero known vulnerabilities. The all-engine attempt recorded Firefox launch timeout and WebKit dependency-validation failure; they are not passing checks. `npm run test:e2e:chromium` is the verified smoke command on this machine; all three projects remain configured for future supported-host verification. Reports/caches/builds are excluded from Git.

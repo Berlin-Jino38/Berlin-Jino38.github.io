@@ -1,6 +1,6 @@
 # 11 — Implementation plan
 
-Status: Phase 1 approved and **Phase 2 initialization authorized** on 25 December 2026. Initialization is in progress on development. **Phase 3 UI implementation is not authorized.** Remote repository creation, pushing and deployment remain prohibited. See [Phase 2 completion and evidence](13-phase-2-initialization.md) for the final executed results once recorded.
+Status: Phase 1 approved and **Phase 2 initialization complete** on 25 December 2026, with documented local Firefox/WebKit limitations. Development is the active branch; main anchors the initialization baseline. **Phase 3 UI implementation is not authorized.** Remote repository creation, pushing and deployment remain prohibited. See [Phase 2 completion and evidence](13-phase-2-initialization.md).
 
 ## Review decisions
 
@@ -52,6 +52,8 @@ These decisions are approved, not pending questions. Phase 2 approval includes i
 6. Establish data/component directories and approved asset handling, without adding unapproved/private files.
 
 Exit evidence: clean locked installation, documented exact versions/security review, minimal static export, dev/preview startup, lint/format and browser smoke results, main/development branches and final status. Report actual failures or limitations. Stop at the Phase 2 exit; Phase 3 requires explicit approval.
+
+Completion: the initialization requirements are fulfilled; exact versions, configuration, folder tree, validation commands/results, known browser limitations, security audits and local Git evidence are in [13](13-phase-2-initialization.md). Chromium provides the successful minimal smoke test. The full three-engine attempt had Firefox/WebKit launch failures, retained as outstanding platform checks. No Phase 3 UI or publication work has started.
 
 ## Phase 3 — Implementation, within approved scope
 

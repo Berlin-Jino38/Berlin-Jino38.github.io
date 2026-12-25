@@ -20,7 +20,7 @@ Next.js configuration will use `output: 'export'`; `next build` produces `out/`.
 6. Review prospective public source/assets/docs and Git history for secrets, phone numbers, private PDFs, confidential project details and unnecessary personal metadata. Confirm asset licenses and no unapproved code license has been assigned.
 7. Prepare a concrete release summary with commit/artifact identity, screenshots, measurements, remaining issues and exact publication actions for approval.
 
-Local Git initialization and a `development` branch occur only after development authorization. `main` is the production branch. Preparing a candidate locally does not authorize a remote push.
+Local Git and main/development branches were created under Phase 2 authorization, with development active. Main anchors the local initialization baseline; it is not a published release. Preparing or committing a candidate locally does not authorize a remote push.
 
 ## Proposed GitHub Actions design
 
