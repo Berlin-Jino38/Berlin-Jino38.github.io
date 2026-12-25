@@ -4,7 +4,7 @@ Status: proposed operations for the future deployed site. No live deployment exi
 
 ## Content changes
 
-Keep profile/contact/education in `src/data/profile.js`, experience in `experience.js`, project contributions and links in `projects.js`, skill categories in `skills.js` and navigation in `navigation.js`. These files will exist only after approved implementation. Update [04](04-content-specification.md) with approved wording and [11](11-implementation-plan.md) with material decisions.
+Keep profile/contact/education in `src/data/profile.js`, experience in `experience.js`, project contributions and links in `projects.js`, skill categories in `skills.js` and navigation in `navigation.js`. These files were populated during Phase 3. Update [04](04-content-specification.md) with approved wording and [11](11-implementation-plan.md) with material decisions.
 
 Review employer/title, “Present”, experience duration, project availability and copyright when circumstances change. Do not silently increase the experience claim or assume continued employment from a browser date. Display Full Stack Developer without an additional designation label; preserve team work versus individual ownership.
 

@@ -1,5 +1,7 @@
 # 13 — Phase 2 initialization
 
+Historical Phase 2 snapshot. The owner subsequently approved this report and authorized Phase 3, now completed; current scope/results are in [14](14-phase-3-implementation.md). References below to Phase 3 pending describe the Phase 2 stop point.
+
 Status: **Phase 2 complete with documented local Firefox/WebKit limitations**, 25 December 2026. Phase 1, architecture, plan and D-01–D-06 are approved. Phase 3 UI, remote creation, pushes and deployment are not authorized. This report records exact installed versions and executed results; no failed or unexecuted check is counted as a pass.
 
 ## Scope and approved decisions

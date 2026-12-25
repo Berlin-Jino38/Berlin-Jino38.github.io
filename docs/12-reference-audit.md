@@ -1,6 +1,6 @@
 # 12 — Reference and URL audit
 
-Historical Phase 1 inspection snapshot, 25 December 2026. Scope: supplied local inputs, source inspection, read-only URL checks and technical documentation. Statements below about missing approval, no conversion, no Git or no installation describe Phase 1, not the current initialization. Original inputs remain unchanged. Current work/results are in [13](13-phase-2-initialization.md).
+Historical Phase 1 inspection snapshot, 25 December 2026. Scope: supplied local inputs, source inspection, read-only URL checks and technical documentation. Statements below about missing approval, no conversion, no Git or no installation describe Phase 1, not the current initialization. Original inputs remain unchanged. Initialization results are in [13](13-phase-2-initialization.md); current UI results/screenshots are in [14](14-phase-3-implementation.md).
 
 ## Approved follow-up
 

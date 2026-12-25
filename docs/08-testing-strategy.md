@@ -1,6 +1,6 @@
 # 08 — Testing strategy
 
-Status: approved full-product test strategy plus historical Phase 1 results. Phase 2 initialization smoke/audit/build checks are recorded separately in [13](13-phase-2-initialization.md). The full portfolio suite below remains planned; foundation checks do not count as portfolio feature acceptance.
+Status: approved full-product test strategy plus historical Phase 1 results. Phase 2 initialization smoke/audit/build checks are recorded separately in [13](13-phase-2-initialization.md). Phase 3 executed a Chromium subset covering all seven widths, full content, navigation and assets; 14/14 results are in [14](14-phase-3-implementation.md). Remaining release/Firefox/WebKit/PDF/audit coverage below is not claimed as passed.
 
 ## Test environment and workflow
 

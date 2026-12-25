@@ -1,6 +1,6 @@
 # 11 — Implementation plan
 
-Status: Phase 1 approved and **Phase 2 initialization complete** on 25 December 2026, with documented local Firefox/WebKit limitations. Development is the active branch; main anchors the initialization baseline. **Phase 3 UI implementation is not authorized.** Remote repository creation, pushing and deployment remain prohibited. See [Phase 2 completion and evidence](13-phase-2-initialization.md).
+Status: Phase 2 approved and **Phase 3 UI implementation complete** on 25 December 2026. Development is active; main remains the initialization baseline. **Phase 4 is not authorized.** No remote creation, push or deployment. See [Phase 3 completion, screenshots and evidence](14-phase-3-implementation.md), retaining Firefox/WebKit and résumé blockers.
 
 ## Review decisions
 
@@ -55,13 +55,13 @@ Exit evidence: clean locked installation, documented exact versions/security rev
 
 Completion: the initialization requirements are fulfilled; exact versions, configuration, folder tree, validation commands/results, known browser limitations, security audits and local Git evidence are in [13](13-phase-2-initialization.md). Chromium provides the successful minimal smoke test. The full three-engine attempt had Firefox/WebKit launch failures, retained as outstanding platform checks. No Phase 3 UI or publication work has started.
 
-## Phase 3 — Implementation, within approved scope
+## Phase 3 — Implementation, approved and completed
 
 Implement content modules and shared primitives first, then header/mobile disclosure, hero, About/education/location, experience, six professional project cards, prominent independent project, skills, contact and footer. Preserve contribution accuracy and approved order. Integrate portrait only using approved fit. Integrate the résumé only after explicit selection/privacy review; use no active broken action meanwhile.
 
 Check reference compositions at 390/768/1440 during development and adapt the other required widths. Establish visible focus, skip navigation, anchor offsets, menu keyboard behavior and reduced-motion support as part of the components. No backend, runtime APIs or tracking.
 
-Exit evidence: all approved content and required interactions implemented; unresolved assets clearly documented; no placeholder destinations or confidential material presented as final.
+Completion: all approved content/sections and interactions implemented; 14 Chromium tests passed across seven widths; local assets and scoped privacy checks passed; working preview and screenshots provided in [14](14-phase-3-implementation.md). Résumé remains unavailable, two website actions are hidden under D-06, and Firefox/WebKit remain open. Stop for Phase 4 approval.
 
 ## Phase 4 — Optimization
 
@@ -107,4 +107,4 @@ Phase 1 documentation and input analysis are complete and were explicitly approv
 
 The full project is complete only when the approved design/content, responsive behavior, verified links/résumé, static production build, executed tests/audits, documentation, privacy review, approved deployment and live verification satisfy the brief. No later-phase completion is claimed.
 
-Approval record, 25 December 2026: user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. User explicitly authorized Phase 2 initialization and validation only. Phase 3, remote repository creation, pushing and deployment are not authorized.
+Approval record, 25 December 2026: user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. User explicitly authorized Phase 2 initialization and validation only. The owner subsequently approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. Phase 3 is complete. Phase 4, remote creation, pushes and deployment remain unauthorized.

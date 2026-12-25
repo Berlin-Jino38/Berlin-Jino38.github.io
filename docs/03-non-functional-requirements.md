@@ -1,6 +1,6 @@
 # 03 — Non-functional requirements
 
-Status: approved implementation and release criteria. Phase 2 validates the foundation only; no full-portfolio performance or accessibility audit exists yet. Actual initialization checks are in [13](13-phase-2-initialization.md).
+Status: approved implementation and release criteria. Phase 3 functional/responsive checks are in [14](14-phase-3-implementation.md). Full performance/accessibility audits remain deferred; no scores or conformance are asserted. Initialization history is in [13](13-phase-2-initialization.md).
 
 ## NFR-01 — Static architecture and maintainability
 

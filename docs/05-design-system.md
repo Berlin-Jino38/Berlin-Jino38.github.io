@@ -1,6 +1,6 @@
 # 05 — Design system
 
-Status: approved design baseline with D-01–D-04 recorded on 25 December 2026. Desktop is authoritative; tablet/mobile guide responsive composition, with complete content retained. Tokens are configured during Phase 2; portfolio layout and visual comparisons await Phase 3 approval. No rendered reference comparison has been performed.
+Status: approved design baseline with D-01–D-04 recorded on 25 December 2026. Desktop is authoritative; tablet/mobile guide responsive composition, with complete content retained. Phase 3 implements the layouts/local typography and includes rendered reference comparisons. See [14](14-phase-3-implementation.md) for measured values, screenshots and approved adaptations; pixel-identical rendering is not claimed.
 
 ## Visual direction and tokens
 

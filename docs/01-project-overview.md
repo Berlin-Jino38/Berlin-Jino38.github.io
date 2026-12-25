@@ -1,6 +1,6 @@
 # 01 — Project overview
 
-Status: Phase 1 approved and Phase 2 initialization completed on 25 December 2026, with documented local Firefox/WebKit limitations. Phase 3 UI and all publication actions require separate explicit approval. See [Phase 2 results](13-phase-2-initialization.md).
+Status: Phase 2 approved and Phase 3 UI implementation completed on 25 December 2026. Chromium results and screenshots are in [14](14-phase-3-implementation.md); Firefox/WebKit limits remain open. Phase 4 and publication require explicit approval.
 
 ## Purpose and audience
 
@@ -12,7 +12,7 @@ Success means accurate content, faithful implementation of the approved Midnight
 
 Phase 1 delivered the eleven requested documents, root README and AGENTS.md, input analysis, technical decisions, missing assets, conflicts, testing approach and implementation sequence. The [reference audit](12-reference-audit.md) preserves its evidence. The owner approved that package and explicitly authorized Phase 2 initialization only.
 
-Phase 2 establishes the JavaScript Next.js foundation, exact dependencies, static export, approved design tokens, reusable/data directories, ESLint/Prettier/Playwright, static preview and local main/development branches. Validate initialization with a minimal page and smoke test. No portfolio section UI, remote repository, push or deployment is authorized. Stop after reporting Phase 2 results.
+Phase 2 established the approved foundation. The owner then approved Phase 2 and authorized Phase 3: all sections, centralized data, reusable components, local licensed assets, interactions, seven-width Chromium checks, screenshots and a working preview. This is complete; stop before Phase 4 optimization. No remote, push or deployment is authorized.
 
 ## Planned product scope
 
@@ -38,15 +38,15 @@ The brief and approved follow-up govern personal facts, restrictions and placeho
 
 ## Delivery gates
 
-| Gate                         | Evidence needed                                                                                | Current state                                           |
-| ---------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Documentation review         | Requirements, design extraction, architecture, plan and decisions                              | Approved 25 December 2026                               |
-| Initialization authorization | Phase 2 tooling, scaffold, local Git and minimal validation                                    | Approved; results in [13](13-phase-2-initialization.md) |
-| UI development authorization | Explicit Phase 3 approval after initialization report                                          | Pending; no portfolio UI implementation                 |
-| Release candidate            | Accurate content, approved résumé, URL resolution, successful export and recorded tests/audits | Not started                                             |
-| Publication                  | Explicit authorization for remote creation, pushes and deployment                              | Not authorized                                          |
-| Live verification            | HTTPS, assets, PDF, links, navigation and metadata checked on production                       | Not started                                             |
+| Gate                         | Evidence needed                                                                                | Current state                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Documentation review         | Requirements, design extraction, architecture, plan and decisions                              | Approved 25 December 2026                                     |
+| Initialization authorization | Phase 2 tooling, scaffold, local Git and minimal validation                                    | Approved; results in [13](13-phase-2-initialization.md)       |
+| UI development authorization | Explicit Phase 3 approval after initialization report                                          | Approved and completed; current implementation evidence in 14 |
+| Release candidate            | Accurate content, approved résumé, URL resolution, successful export and recorded tests/audits | Not started                                                   |
+| Publication                  | Explicit authorization for remote creation, pushes and deployment                              | Not authorized                                                |
+| Live verification            | HTTPS, assets, PDF, links, navigation and metadata checked on production                       | Not started                                                   |
 
 ## Main constraints
 
-No approved résumé remains a release blocker. Reference authority, complete responsive content, natural-ratio portrait container, title display and unavailable-link policy are resolved by D-01–D-06. Release-time URL/manual profile checks, future full-product validation and explicit Phase 3/publication approvals remain. Use a patched project-local Node LTS runtime and Windows npm `.cmd` shims; see [13](13-phase-2-initialization.md). Never invent replacement URLs.
+No approved résumé remains a release blocker. Reference authority, complete responsive content, natural-ratio portrait container, title display and unavailable-link policy are resolved by D-01–D-06. Release-time URL/manual profile checks, later full-product validation and explicit Phase 4/publication approvals remain. Use the pinned project-local Node runtime and Windows npm `.cmd` shims; see [14](14-phase-3-implementation.md). Never invent replacement URLs.

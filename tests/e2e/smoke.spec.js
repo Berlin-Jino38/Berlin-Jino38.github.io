@@ -18,10 +18,10 @@ test('the exported foundation serves its page, styles and local image', async ({
   const response = await page.goto('/');
   expect(response.status()).toBe(200);
   await expect(page).toHaveTitle('Berlin Jino | Full Stack Developer');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Portfolio initialization');
-  await expect(page.getByRole('main')).toHaveCSS('background-color', 'rgb(16, 16, 25)');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-size', '24px');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('line-height', '32px');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Berlin Jino');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(16, 16, 25)');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-size', '64px');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('line-height', '72px');
 
   const portrait = await request.get('/images/berlin-jino.webp');
   expect(portrait.status()).toBe(200);

@@ -1,10 +1,10 @@
 # 07 — Development standards
 
-Status: approved standards. Phase 2 setup is authorized; Phase 3 portfolio UI and publication are not. Exact initialization configuration and results are in [13](13-phase-2-initialization.md).
+Status: approved standards. Phase 3 UI is authorized and complete; Phase 4 and publication are not. Exact initialization configuration and results are in [13](13-phase-2-initialization.md).
 
 ## Authorization and documentation
 
-The user approved the plan and D-01–D-06 and authorized Phase 2 initialization only. Complete scaffold/tooling/directories/local Git and meaningful initialization validation on development, then stop for review. Do not begin Phase 3 UI or create a remote, push or deploy. Scope and approval date are in [11](11-implementation-plan.md).
+The user approved the plan, D-01–D-06 and Phase 2 results, then authorized Phase 3 UI with preserved versions/configuration. Implementation and Chromium checks are complete on development. Stop before Phase 4; do not create a remote, push or deploy. Approval history is in [11](11-implementation-plan.md).
 
 Maintain requirements, content, design decisions, progress and test results with each material change. Record the reason and consequences of architecture changes. Minor engineering choices can be made within approved scope; major design, architecture, privacy or scope changes require user review.
 

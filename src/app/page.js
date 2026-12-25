@@ -1,13 +1,33 @@
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
+import Hero from '../components/sections/Hero';
+import About from '../components/sections/About';
+import Experience from '../components/sections/Experience';
+import ProfessionalProjects from '../components/sections/ProfessionalProjects';
+import IndependentProject from '../components/sections/IndependentProject';
+import Skills from '../components/sections/Skills';
+import Contact from '../components/sections/Contact';
+
 export default function HomePage() {
   return (
-    <main
-      id="main-content"
-      className="min-h-screen bg-surface p-gutter-lg font-body text-on-surface"
-    >
-      <h1 className="font-headline text-headline-md">Portfolio initialization</h1>
-      <p className="mt-gutter-md text-body-md text-on-surface-variant">
-        The portfolio foundation is ready.
+    <div id="top" tabIndex={-1}>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <p id="resume-status" className="sr-only">
+        The résumé is not available yet.
       </p>
-    </main>
+      <Header />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Experience />
+        <ProfessionalProjects />
+        <IndependentProject />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }

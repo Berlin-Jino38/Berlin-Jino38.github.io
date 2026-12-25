@@ -1,6 +1,6 @@
 # 09 — Deployment guide
 
-Status: future release procedure only. Local Git initialization is authorized for Phase 2. No remote repository, workflow or deployment has been created. Explicit approval is required before remote creation, pushing code or public deployment; Phase 3 UI is also pending.
+Status: future release procedure only. Local Git initialization is authorized for Phase 2. No remote repository, workflow or deployment has been created. Explicit approval is required before remote creation, pushing code or public deployment; Phase 3 UI is complete; Phase 4 and release authorization are pending.
 
 ## Destination and static artifact
 
@@ -55,4 +55,4 @@ Re-run relevant audits on the live site and record discrepancies from local lab 
 
 Retain the previous known-good commit/deployment identity. For a failed release, restore a reviewed known-good artifact/commit through the protected release process and verify it. Do not force-push or delete history as a routine rollback. For a privacy exposure, coordinate removal of public access and content, rotate any affected credentials and plan history cleanup explicitly; deleting the latest file alone is insufficient.
 
-Current release blockers: no Phase 3 UI authorization/full portfolio implementation, no approved résumé, no full-product acceptance/audit evidence and no publication authorization. Reference/content/portrait/title decisions are resolved. URL rechecks remain required; approved D-06 defines the unavailable-link fallback, and LinkedIn needs manual verification. A Phase 2 foundation build is not a release candidate.
+Current release blockers: no approved résumé, outstanding later-phase optimization/comprehensive acceptance/audits and no publication authorization. Phase 3 UI and Chromium checks are complete; see 14. Reference/content/portrait/title decisions are resolved. URL rechecks remain required; approved D-06 defines the unavailable-link fallback, and LinkedIn needs manual verification. A Phase 2 foundation build is not a release candidate.
