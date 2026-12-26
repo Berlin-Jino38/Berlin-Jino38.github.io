@@ -43,9 +43,7 @@ async function completeContent(page) {
   }
 }
 
-test('sections, anchors, project ownership, public links and unavailable actions', async ({
-  page,
-}) => {
+test('sections, anchors, project ownership, public links and resume actions', async ({ page }) => {
   await ready(page);
   await completeContent(page);
   await expect(page.getByText(experience.description, { exact: true })).toHaveCount(1);
@@ -81,6 +79,7 @@ test('sections, anchors, project ownership, public links and unavailable actions
       await expect(link).toHaveAttribute('href', project.website.url);
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link).toHaveAccessibleName(`Visit Website — ${project.name}`);
     } else await expect(link).toHaveCount(0);
   }
   expect(professionalProjects.find((project) => project.id === 'nearshop').website.url).toBe(
@@ -103,16 +102,10 @@ test('sections, anchors, project ownership, public links and unavailable actions
   await expect(page.locator('#independent-project')).not.toContainText(
     /Hostinger|Cloudflare|private repository|family/i,
   );
-  await expect(
-    page.getByRole('button', { name: 'Download Resume (not yet available)', exact: true }),
-  ).toHaveCount(3);
-  for (const button of await page
-    .getByRole('button', { name: 'Download Resume (not yet available)', exact: true })
-    .all())
-    await expect(button).toBeDisabled();
-  await expect(
-    page.locator('a[href*=".pdf"], a[download], a[href^="tel:"], a[href*="placeholder"], form'),
-  ).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Download Resume', exact: true })).toHaveCount(3);
+  for (const link of await page.getByRole('link', { name: 'Download Resume', exact: true }).all())
+    await expect(link).toHaveAttribute('href', profile.resume.href);
+  await expect(page.locator('a[href^="tel:"], a[href*="placeholder"], form')).toHaveCount(0);
   await expect(page.getByText('Senior Software Developer', { exact: true })).toHaveCount(0);
   for (const link of profile.socialLinks)
     await expect(page.locator('#contact').locator(`a[href="${link.href}"]`)).toBeVisible();
@@ -217,8 +210,8 @@ test('fonts, image proportions, all local assets and browser errors', async ({ p
     height: element.naturalHeight,
     ratio: element.getBoundingClientRect().width / element.getBoundingClientRect().height,
   }));
-  expect(metrics.width).toBe(1091);
-  expect(metrics.height).toBe(1154);
+  // srcset natural dimensions are density-corrected by the browser.
+  expect(metrics.width / metrics.height).toBeCloseTo(1091 / 1154, 2);
   expect(metrics.ratio).toBeCloseTo(1091 / 1154, 3);
   expect(
     await page.evaluate(
@@ -243,7 +236,9 @@ test('approved content and native navigation are present without JavaScript', as
 
 for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
   test(`complete responsive layout and screenshot at ${width}px`, async ({ page }) => {
-    const height = width === 768 ? 1024 : width < 768 ? 844 : 1000;
+    const height = { 320: 812, 375: 812, 390: 844, 768: 1024, 1024: 768, 1440: 1000, 1920: 1080 }[
+      width
+    ];
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await ready(page);

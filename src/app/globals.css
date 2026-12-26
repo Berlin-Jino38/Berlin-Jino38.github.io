@@ -1186,12 +1186,26 @@ section[id],
 .mobile-drawer a:hover:not([aria-current]) {
   color: var(--color-on-surface);
 }
+.mobile-drawer {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
 .mobile-drawer[data-open='true'] {
-  animation: menu-open 240ms ease-out both;
+  opacity: 1;
+  transform: translateY(0);
+  transition-duration: 240ms;
 }
 .mobile-drawer[data-open='false']:not([hidden]) {
   pointer-events: none;
-  animation: menu-close 200ms ease-out both;
+}
+@starting-style {
+  .mobile-drawer[data-open='true'] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 .project-card {
   transition:
@@ -1207,6 +1221,12 @@ section[id],
   animation: section-reveal var(--duration-surface-enter) var(--reveal-delay, 0ms)
     var(--ease-surface-enter) both;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-target[data-reveal='pending'] {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
 @keyframes section-reveal {
   from {
     opacity: 0;
@@ -1215,26 +1235,6 @@ section[id],
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-@keyframes menu-open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes menu-close {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
   }
 }
 @media (hover: hover) {

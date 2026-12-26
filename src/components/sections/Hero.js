@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { preload } from 'react-dom';
 import { profile } from '../../data/profile';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
@@ -7,6 +7,12 @@ import SocialLinks from '../ui/SocialLinks';
 import Icon from '../ui/Icon';
 
 export default function Hero() {
+  preload(profile.portrait.src, {
+    as: 'image',
+    imageSrcSet: profile.portrait.srcSet,
+    imageSizes: profile.portrait.sizes,
+    fetchPriority: 'high',
+  });
   return (
     <section id="home" className="section hero" aria-labelledby="hero-title" tabIndex={-1}>
       <Container className="hero-layout">
@@ -16,11 +22,9 @@ export default function Hero() {
           <p className="hero-role">{profile.role}</p>
         </div>
         <figure className="hero-portrait">
-          <Image
-            {...profile.portrait}
-            sizes="(min-width: 1200px) 400px, (min-width: 768px) 40vw, calc(100vw - 32px)"
-            preload
-          />
+          {/* Static export uses prebuilt responsive files; no image optimization server. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img {...profile.portrait} loading="eager" fetchPriority="high" decoding="async" />
         </figure>
         <div className="hero-description">
           <p className="hero-tagline">{profile.hero.tagline}</p>

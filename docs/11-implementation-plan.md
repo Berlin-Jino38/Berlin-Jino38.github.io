@@ -1,6 +1,6 @@
 # 11 — Implementation plan
 
-Status: Phase 2 approved and **Phase 3 UI implementation plus owner-requested refinements complete** as of 26 December 2026. Development is active; main remains the initialization baseline. **Phase 4 is not authorized.** No remote creation, push or deployment. See [current refinements and 23-test evidence](15-phase-3-refinements.md) and the [initial UI record](14-phase-3-implementation.md), retaining Firefox/WebKit and résumé blockers.
+Status: **Phase 5 approved; Phase 6 release preparation complete for owner review** on 26 December 2026. Workflow/gate/packaging checks and exact future release steps are in [18](18-phase-6-release-preparation.md). The approved 99-test/measurement evidence in [17](17-phase-5-testing.md) is retained; no application change requires regression testing. Development remains active; main is unchanged. Stop here: production merge, remote creation, pushing, deployment and Phase 7 require explicit approval.
 
 ## Review decisions
 
@@ -76,25 +76,31 @@ Check reference compositions at 390/768/1440 during development and adapt the ot
 
 Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, NearShop has no external action, Orange uses its verified replacement, and Firefox/WebKit remain open. Stop for Phase 4 approval.
 
-## Phase 4 — Optimization
+## Phase 4 — Optimization, authorized 26 December 2026
 
-Measure delivery/performance and accessibility on the refined static export, review client boundaries/requests and verify layout stability/export paths. Local fonts/icons/social assets, URL-independent metadata, JSON-LD and robots foundation are already complete. Production canonical/absolute sharing/data URLs and sitemap integration remain conditional on approved deployment configuration. Review dependencies/privacy and essential control contrast. Investigate actual measurements rather than adding speculative optimization packages.
+Measure the current static export before changes, then optimize demonstrated issues. Run three Lighthouse measurements for each mobile/desktop default profile before and after; report medians against the requested 95+ scores, LCP ≤2.5s, CLS ≤0.1 and TBT ≤200ms. Investigate reveal/card flicker, retain once-only animation, reduced motion, visible no-JavaScript content, stable scroll spy and clean URLs. Generate responsive portrait WebPs without cropping or retouching, review fonts/client bundles and preserve design and stack versions.
 
-Exit evidence: production export works through a static server, no runtime optimization/server dependency, local assets/metadata present and pre-release privacy review complete for included inputs.
+The owner approved `https://berlin-jino38.github.io/` as the intended production origin for centralized canonical, Open Graph/Twitter, structured data, robots and single-page sitemap configuration. Verify local image export/MIME/dimensions and initial HTML; external sharing remains pending deployment.
 
-## Phase 5 — Testing
+The supplied résumé was reviewed for readability, basic PDF accessibility and privacy. After being informed of personal information and outdated wording/metadata, the owner explicitly directed unchanged download integration and prohibited taking any portfolio content from it; an updated PDF will follow. This supersedes D-05 for this one file only. Verify byte identity, download behavior and static export.
 
-Execute [08](08-testing-strategy.md): explicit lint/format/build, all meaningful functional tests, required widths, three browser engines where supported, asset/console checks, accessibility automation/manual checks, visual comparison and production Lighthouse audits. Capture screenshots/reports outside Git. Repeat external URL checks with manual destination validation.
+Run lint, format, production export, the existing Chromium suite plus focused motion/download/SEO regressions, all seven widths, asset/console checks and npm audit. Retain Firefox/WebKit host limitations for Phase 5. Record commands, actual results, asset sizes, Git status and remaining blockers in [16](16-phase-4-optimization.md), restore the local preview and stop for review.
 
-Fix defects and rerun affected checks; broaden reruns when a fix changes shared behavior. Record actual commands, versions, measurements, unsupported/skipped cases and remaining failures. Résumé absence cannot be waived by a passing local-preview unavailable-state test.
+Completion: production export, lint, 31 Chromium tests, all seven widths, scoped accessibility/SEO/asset/download checks and 12 Lighthouse runs passed. Mobile/desktop performance medians improved 70/97 → 99/100; LCP, CLS and TBT meet targets. The supplied older PDF is downloadable unchanged under the owner's explicit exception. Production-origin SEO is complete locally; external sharing and supported-host Firefox/WebKit remain pending. Exact evidence and local preview are in [16](16-phase-4-optimization.md). Stop for Phase 5 approval.
 
-Exit evidence: required checks pass or unresolved failures are explicitly reviewed; target scores are measured, not assumed. An approved résumé remains mandatory for release. Recheck project URLs; apply D-06 to hide NearShop/Orange Insurance website actions if still unavailable and verify retained content/records.
+## Phase 5 — Testing, authorized 26 December 2026
 
-## Phase 6 — Release preparation
+Execute [08](08-testing-strategy.md) against the final production export, reusing existing scripts/configurations/suites and Phase 4 evidence. Cover all tests, seven widths, navigation/motion, keyboard/reduced motion, axe, approved résumé/PDF integrity, links/content/SEO/assets, runtime errors, security/privacy and static Pages compatibility. Attempt Firefox/WebKit on a supported available host without repeated identical launch failures; defer unresolved engine validation to CI during Phase 6. Reuse Phase 4 Lighthouse measurements if no performance-affecting changes occur.
+
+Fix confirmed defects only; no redesign/refactoring/features or stack upgrades. Record actual commands/results, fixes and limitations in [17](17-phase-5-testing.md), with detailed reports ignored locally. The supplied unchanged résumé is explicitly approved; validate its recorded hash rather than importing its content. NearShop never has a website action; recheck Orange's approved replacement and other displayed destinations. Production OG previews/live-origin validation remain pending deployment.
+
+Completion: all 99 final tests pass across three engines, all seven sizes pass, axe has zero violations in ten states, and the approved PDF/SEO/assets/security checks pass. Both accessible-name and Firefox scroll-spy defects are fixed. Lighthouse confirmation medians meet targets; initial misses and host variance are retained. Exact commands, browser-host resolution and manual/live limits are in [17](17-phase-5-testing.md). Stop after Phase 5 and await explicit Phase 6 approval. No workflow/remote/push/deployment is authorized.
+
+## Phase 6 — Release preparation, authorized 26 December 2026
 
 Prepare GitHub Actions validation/deployment workflow and document current reviewed action pins. Test workflow logic as far as possible locally without publication. Review intended public files/history, content, résumé, assets and licenses. Verify root-path deployment assumptions. Prepare a reviewable release candidate with commit/artifact identity, screenshots, test/audit results and exact proposed remote/push/deploy actions.
 
-Exit evidence: candidate ready for owner approval; no remote creation, push or public release performed implicitly.
+Completion: manually gated Pages workflow prepared with exact Node/npm and immutable action pins; local actionlint, shell/permission/authorization, artifact/404/SEO and public-candidate checks recorded in [18](18-phase-6-release-preparation.md). Approved application/evidence and supplied PDF remain unchanged. The reviewable candidate stays on development. Main is not merged; no remote, push, deployment or Phase 7 execution occurs. Stop for explicit deployment approval and outstanding manual/settings review.
 
 ## Phase 7 — Deployment, separately authorized
 
@@ -105,7 +111,7 @@ After explicit authorization, create or integrate the approved remote repository
 | Risk/blocker                                   | Owner               | Mitigation / closure evidence                                                                                |
 | ---------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Reference/content/portrait/title decisions     | Owner + implementer | Resolved by approved D-01–D-04; implement and verify within the authorized future phase                      |
-| No approved résumé                             | Owner               | Explicit public selection, privacy review, successful PDF open/download checks                               |
+| Temporary older résumé                         | Owner               | Supplied PDF explicitly approved unchanged after review; replace when updated PDF is supplied                |
 | Project outages and profile restriction        | Implementer         | Recheck before release; apply approved D-06 fallback for NearShop/Orange Insurance; manually verify LinkedIn |
 | Legacy prototype utilities vs current Tailwind | Implementer         | Explicit token mapping and same-browser visual comparison                                                    |
 | Narrow tablet header/long contact labels       | Implementer         | Test 768 px and breakpoint-adjacent widths; adjust within approved composition                               |
@@ -120,4 +126,4 @@ Phase 1 documentation and input analysis are complete and were explicitly approv
 
 The full project is complete only when the approved design/content, responsive behavior, verified links/résumé, static production build, executed tests/audits, documentation, privacy review, approved deployment and live verification satisfy the brief. No later-phase completion is claimed.
 
-Approval record: on 25 December 2026 the user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. The user authorized Phase 2 initialization/validation, then approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. The later refinement request explicitly added R-01–R-06 before finalizing Phase 3; these are complete as of 26 December 2026. Phase 4, remote creation, pushes and deployment remain unauthorized.
+Approval record: on 25 December 2026 the user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. The user authorized Phase 2 initialization/validation, then approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. The later refinement request added R-01–R-06, completed 26 December 2026. Phase 3 approval authorized Phase 4, production-origin SEO and scoped regression/Lighthouse checks. A subsequent reply explicitly authorized unchanged download of the supplied old PDF after privacy/content issues were flagged; no PDF-derived portfolio changes are authorized. Phase 4 approval authorized Phase 5 comprehensive testing, evidence reuse and confirmed-defect fixes. The latest request approves Phase 5 and authorizes Phase 6 release preparation only, including the locally prepared workflow and release instructions. Production merge, remote creation, public pushing/deployment and Phase 7 remain unauthorized.

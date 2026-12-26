@@ -8,6 +8,7 @@ import IndependentProject from '../components/sections/IndependentProject';
 import Skills from '../components/sections/Skills';
 import Contact from '../components/sections/Contact';
 import PageInteractions from '../components/layout/PageInteractions';
+import { profile } from '../data/profile';
 
 export default function HomePage() {
   return (
@@ -15,9 +16,11 @@ export default function HomePage() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <p id="resume-status" className="sr-only">
-        The résumé is not available yet.
-      </p>
+      {!profile.resume.available && (
+        <p id="resume-status" className="sr-only">
+          The résumé is not available yet.
+        </p>
+      )}
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />

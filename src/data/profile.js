@@ -5,12 +5,17 @@ export const profile = {
   location: 'Kanyakumari, Tamil Nadu, India',
   email: 'berlinjino55@gmail.com',
   portrait: {
-    src: '/images/berlin-jino.webp',
+    src: '/images/berlin-jino-800.webp',
+    srcSet: [320, 400, 640, 800, 1091]
+      .map((width) => `/images/berlin-jino-${width}.webp ${width}w`)
+      .join(', '),
+    sizes:
+      '(min-width: 1040px) 398px, (min-width: 768px) calc((100vw - 72px) * 5 / 12 - 2px), (min-width: 432px) 398px, calc(100vw - 34px)',
     width: 1091,
     height: 1154,
     alt: 'Berlin Jino — Full Stack Developer',
   },
-  resume: { available: false, href: null },
+  resume: { available: true, href: '/documents/Berlin-Jino-Resume.pdf' },
   hero: {
     eyebrow: "HELLO, I'M",
     tagline: 'Building reliable digital solutions with purpose.',

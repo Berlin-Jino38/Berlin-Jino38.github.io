@@ -163,7 +163,7 @@ test('internal links keep path, query and history clean while preserving fallbac
   expect(await page.evaluate(() => history.length)).toBe(originalLength);
 });
 
-test('favicon, Apple icons, sharing image and URL-independent metadata are exported locally', async ({
+test('favicon, Apple icons, sharing image and production metadata are exported locally', async ({
   page,
   request,
 }) => {
@@ -186,7 +186,7 @@ test('favicon, Apple icons, sharing image and URL-independent metadata are expor
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    site.socialImage.path,
+    new URL(site.socialImage.path, site.productionUrl).href,
   );
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
@@ -196,13 +196,15 @@ test('favicon, Apple icons, sharing image and URL-independent metadata are expor
   );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
-    site.socialImage.path,
+    new URL(site.socialImage.path, site.productionUrl).href,
   );
-  await expect(page.locator('link[rel="canonical"], meta[property="og:url"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site.productionUrl);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    site.productionUrl,
+  );
   const seoMarkup = await page.locator('head').innerHTML();
-  expect(seoMarkup).not.toMatch(
-    /localhost|127\.0\.0\.1|https:\/\/berlin-jino38\.github\.io|https:\/\/example\./,
-  );
+  expect(seoMarkup).not.toMatch(/localhost|127\.0\.0\.1|https:\/\/example\./);
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
     'href',
     '/icons/apple-touch-icon.png',
@@ -223,16 +225,22 @@ test('favicon, Apple icons, sharing image and URL-independent metadata are expor
   expect(bytes.readUInt16LE(4)).toBe(3);
   const social = await request.get(site.socialImage.path);
   expect(social.status()).toBe(200);
+  expect(social.headers()['content-type']).toContain('image/png');
   const socialMetadata = await sharp(await social.body()).metadata();
   expect([socialMetadata.width, socialMetadata.height]).toEqual([1200, 630]);
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
   expect(await robots.text()).toContain('User-Agent: *');
-  expect(await robots.text()).not.toMatch(/sitemap:|localhost|github\.io/i);
-  expect((await request.get('/sitemap.xml')).status()).toBe(404);
+  expect(await robots.text()).toContain(`Sitemap: ${site.productionUrl}sitemap.xml`);
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  const xml = await sitemap.text();
+  expect(xml.match(/<loc>/g)).toHaveLength(1);
+  expect(xml).toContain(`<loc>${site.productionUrl}</loc>`);
+  expect(xml).not.toMatch(/localhost|127\.0\.0\.1|#|_not-found|404|documents/);
 });
 
-test('JSON-LD is valid, accurate and free of unconfigured production URLs', async ({ page }) => {
+test('JSON-LD uses accurate profile data and the approved production origin', async ({ page }) => {
   await ready(page);
   const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(data['@context']).toBe('https://schema.org');
@@ -249,16 +257,17 @@ test('JSON-LD is valid, accurate and free of unconfigured production URLs', asyn
   expect(website.name).toBe(profile.name);
   expect(website.inLanguage).toBe('en');
   expect(JSON.stringify(data)).not.toMatch(
-    /telephone|birthDate|aggregateRating|localhost|127\.0\.0\.1|berlin-jino38\.github\.io/,
+    /telephone|birthDate|aggregateRating|localhost|127\.0\.0\.1/,
   );
-  expect(person.url).toBeUndefined();
-  expect(profilePage.url).toBeUndefined();
-  expect(website.url).toBeUndefined();
-  expect(site.productionUrl).toBeNull();
-  expect(createMetadata().metadataBase).toBeUndefined();
-  expect(createMetadata().alternates).toBeUndefined();
-  expect(createRobots().sitemap).toBeUndefined();
-  expect(createSitemapEntries()).toEqual([]);
+  expect(person.url).toBe(site.productionUrl);
+  expect(profilePage.url).toBe(site.productionUrl);
+  expect(website.url).toBe(site.productionUrl);
+  expect(person.image).toBe(new URL(profile.portrait.src, site.productionUrl).href);
+  expect(website.author['@id']).toBe(person['@id']);
+  expect(createMetadata().metadataBase.href).toBe(site.productionUrl);
+  expect(createMetadata().alternates.canonical).toBe(site.productionUrl);
+  expect(createRobots().sitemap).toBe(`${site.productionUrl}sitemap.xml`);
+  expect(createSitemapEntries()).toEqual([{ url: site.productionUrl, changeFrequency: 'monthly' }]);
   const approvedDeploymentFixture = 'https://berlin-jino38.github.io/';
   expect(createSitemapEntries(approvedDeploymentFixture)[0].url).toBe(approvedDeploymentFixture);
   expect(createMetadata(approvedDeploymentFixture).openGraph.images[0].url).toBe(
@@ -280,20 +289,23 @@ test('scroll reveals run once with restrained card staggering and stable layout'
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await ready(page);
   const card = page.getByRole('article', { name: '4Labs Technologies', exact: true });
+  await card.evaluate((element) => {
+    window.revealStarts = 0;
+    element.addEventListener('animationstart', (event) => {
+      if (event.animationName === 'section-reveal') window.revealStarts++;
+    });
+  });
+  const before = await card.evaluate((element) => ({
+    height: element.offsetHeight,
+    top: element.offsetTop,
+  }));
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveAttribute('data-reveal', 'revealed');
   await expect(card).toHaveAttribute('data-reveal-count', '1');
-  await expect(card).toHaveCSS('animation-duration', '0.36s');
-  const before = await card.evaluate(async (element) => {
-    await Promise.all(element.getAnimations().map((animation) => animation.finished));
-    return {
-      start: element.getAnimations()[0].startTime,
-      height: element.offsetHeight,
-      top: element.offsetTop,
-      delay: element.style.getPropertyValue('--reveal-delay'),
-    };
-  });
-  expect(before.delay).toBe('0ms');
+  await expect.poll(() => page.evaluate(() => window.revealStarts)).toBe(1);
+  await expect(card).not.toHaveClass(/is-revealed/);
+  await expect(card).toHaveCSS('opacity', '1');
+  expect(await card.evaluate((element) => element.getAnimations().length)).toBe(0);
   expect(
     await page
       .getByRole('article', { name: 'NearShop', exact: true })
@@ -302,11 +314,11 @@ test('scroll reveals run once with restrained card staggering and stable layout'
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await card.scrollIntoViewIfNeeded();
   const after = await card.evaluate((element) => ({
-    start: element.getAnimations()[0].startTime,
     height: element.offsetHeight,
     top: element.offsetTop,
   }));
-  expect(after).toEqual({ start: before.start, height: before.height, top: before.top });
+  expect(after).toEqual(before);
+  expect(await page.evaluate(() => window.revealStarts)).toBe(1);
   await expect(card).toHaveAttribute('data-reveal-count', '1');
 });
 
@@ -334,17 +346,20 @@ test('mobile menu opening and closing transition retains immediate accessibility
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await ready(page);
   await page.locator('#mobile-navigation').evaluate((element) => {
-    window.menuAnimationNames = [];
-    element.addEventListener('animationstart', (event) =>
-      window.menuAnimationNames.push(event.animationName),
+    window.menuTransitions = [];
+    element.addEventListener('transitionrun', (event) =>
+      window.menuTransitions.push(event.propertyName),
     );
   });
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'true');
-  await expect.poll(() => page.evaluate(() => window.menuAnimationNames)).toContain('menu-open');
+  await expect.poll(() => page.evaluate(() => window.menuTransitions)).toContain('opacity');
+  await expect(page.locator('#mobile-navigation')).toHaveCSS('opacity', '1');
   await page.keyboard.press('Escape');
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#mobile-navigation')).toHaveAttribute('inert', '');
-  await expect.poll(() => page.evaluate(() => window.menuAnimationNames)).toContain('menu-close');
+  await expect
+    .poll(() => page.evaluate(() => window.menuTransitions.length))
+    .toBeGreaterThanOrEqual(4);
   await expect(page.locator('#mobile-navigation')).toHaveAttribute('hidden', '');
 });

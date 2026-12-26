@@ -1,0 +1,155 @@
+name: Validate and deploy portfolio
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+    branches: [development, main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy only after the owner explicitly approves this exact main commit
+        required: true
+        type: boolean
+        default: false
+      approved_commit:
+        description: Full 40-character approved main commit SHA (required for deployment)
+        required: false
+        type: string
+        default: ''
+
+permissions: {}
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  CI: 'true'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    name: Validate production static export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check explicit deployment request
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        env:
+          APPROVED_COMMIT: ${{ inputs.approved_commit }}
+        run: |
+          test "${GITHUB_REPOSITORY,,}" = 'berlin-jino38/berlin-jino38.github.io'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$APPROVED_COMMIT" = "$GITHUB_SHA"
+
+      - name: Check out the event commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select pinned Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Verify pinned runtime
+        run: |
+          test "$(node --version)" = "v$(tr -d '\r\n' < .nvmrc)"
+          test "$(npm --version)" = "$(node -p "require('./package.json').packageManager.replace('npm@', '')")"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=low
+
+      - name: Build the production static export
+        run: npm run build
+
+      - name: Check Pages files and approved resume
+        run: |
+          test -s out/index.html
+          test -s out/404.html
+          test -f out/.nojekyll
+          test -d out/_next/static
+          test -s out/robots.txt
+          test -s out/sitemap.xml
+          test -s out/images/berlin-jino-social.png
+          test -z "$(find out -type l -print -quit)"
+          test -z "$(find out \( -name '.git' -o -name '.github' -o -name '.env*' \) -print -quit)"
+          printf '%s\n' '5b4a30c883802a206532578985f8c258bcb447ad537bea08dfc360a3efc73f4c  out/documents/Berlin-Jino-Resume.pdf' | sha256sum --check --strict
+
+      - name: Install matching browsers and supported host dependencies
+        run: npm run test:e2e:install -- --with-deps
+
+      - name: Test the export in all three engines
+        run: npm run test:e2e -- --retries=0
+
+      - name: Upload the tested Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out
+          include-hidden-files: true # Preserve .nojekyll; only the reviewed export is uploaded.
+          retention-days: 7
+
+      - name: Retain browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+            .cache/phase3/screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    name: Deploy the explicitly approved main commit
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.deploy == true &&
+      github.repository == 'Berlin-Jino38/Berlin-Jino38.github.io' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.approved_commit == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages-production
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read configured Pages destination
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: false
+
+      - name: Verify the approved root destination
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          test "${PAGES_URL%/}/" = 'https://berlin-jino38.github.io/'
+          test -z "$PAGES_BASE_PATH"
+
+      - name: Deploy the same tested artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

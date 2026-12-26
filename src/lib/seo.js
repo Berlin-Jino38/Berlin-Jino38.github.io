@@ -61,6 +61,7 @@ export function createMetadata(value = site.productionUrl) {
             url: absoluteSiteUrl(site.socialImage.path, origin),
             width: site.socialImage.width,
             height: site.socialImage.height,
+            type: site.socialImage.type,
             alt: site.socialImage.alt,
           },
         ],
@@ -125,12 +126,14 @@ export function serializeStructuredData(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-// Ready for the deployment metadata route; do not emit an empty/placeholder sitemap now.
+// A single canonical document; section anchors are not separate pages.
 export function createSitemapEntries(value = site.productionUrl) {
   const origin = productionOrigin(value);
   return origin ? [{ url: origin, changeFrequency: 'monthly' }] : [];
 }
 
-export function createRobots(sitemapUrl = null) {
+export function createRobots(
+  sitemapUrl = site.productionUrl && absoluteSiteUrl('/sitemap.xml', productionOrigin()),
+) {
   return { rules: { userAgent: '*', allow: '/' }, ...(sitemapUrl && { sitemap: sitemapUrl }) };
 }

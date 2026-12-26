@@ -37,7 +37,7 @@ export default function ProjectCard({ project }) {
           <ExternalLink
             href={project.website.url}
             className="project-link"
-            aria-label={`Visit ${project.name} website`}
+            aria-label={`Visit Website — ${project.name}`}
           >
             Visit Website
             <Icon name="external" />

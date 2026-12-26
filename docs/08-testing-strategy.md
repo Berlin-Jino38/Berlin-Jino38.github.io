@@ -1,6 +1,6 @@
 # 08 — Testing strategy
 
-Status: approved full-product test strategy plus historical Phase 1 results. Phase 2 initialization smoke/audit/build checks are recorded separately in [13](13-phase-2-initialization.md). Initial Phase 3 results (14 tests) remain in [14](14-phase-3-implementation.md). The refinement run passed 23/23 Chromium tests across seven widths on 26 December 2026, including scroll spy/clean URLs, owner project corrections, metadata/icons/JSON-LD and one-time/reduced-motion animations; current evidence is in [15](15-phase-3-refinements.md). Remaining release/Firefox/WebKit/PDF/audit coverage below is not claimed as passed.
+Status: approved full-product strategy. Current comprehensive results, the confirmed accessibility fix and unexecuted/limited coverage are in [17 — Phase 5 testing](17-phase-5-testing.md). [16](16-phase-4-optimization.md) retains the reused Lighthouse evidence. Earlier results below and in [13](13-phase-2-initialization.md), [14](14-phase-3-implementation.md) and [15](15-phase-3-refinements.md) remain historical; the report distinguishes them from new execution.
 
 ## Test environment and workflow
 

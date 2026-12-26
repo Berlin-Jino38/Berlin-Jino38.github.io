@@ -9,7 +9,7 @@ export default function ResumeAction({ variant = 'primary', compact = false }) {
       disabled={!profile.resume.available}
       variant={variant}
       className={compact ? 'resume-action compact-resume' : 'resume-action'}
-      download={profile.resume.available || undefined}
+      download={profile.resume.available ? 'Berlin-Jino-Resume.pdf' : undefined}
       aria-label={
         profile.resume.available ? 'Download Resume' : 'Download Resume (not yet available)'
       }

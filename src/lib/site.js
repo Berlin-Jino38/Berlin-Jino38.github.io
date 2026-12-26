@@ -1,9 +1,9 @@
 export const site = {
-  // Set only after the actual deployment origin/path has been approved.
-  productionUrl: null,
-  title: 'Berlin Jino | Full Stack Developer',
+  // Approved intended root origin; this does not authorize publication.
+  productionUrl: 'https://berlin-jino38.github.io/',
+  title: 'Berlin Jino | Full Stack Developer & Software Engineer',
   description:
-    'Berlin Jino is a Full Stack Developer with 3+ years of professional experience in React.js, Next.js, Node.js, Express.js, Strapi, WordPress and API integration.',
+    "Full Stack Developer with 3+ years of experience in React, Next.js, Node.js, Strapi and WordPress. Explore Berlin Jino's projects, skills and experience.",
   keywords: [
     'Berlin Jino',
     'Full Stack Developer',
@@ -17,6 +17,7 @@ export const site = {
   ],
   socialImage: {
     path: '/images/berlin-jino-social.png',
+    type: 'image/png',
     width: 1200,
     height: 630,
     alt: 'Berlin Jino — Full Stack Developer',

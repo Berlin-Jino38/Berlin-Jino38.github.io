@@ -14,6 +14,16 @@ export default function PageInteractions() {
     let frame = 0;
     let scrollTimer;
     let navigationTarget = null;
+    let navigationTop = 0;
+    let geometry = null;
+
+    const measure = () => {
+      geometry = {
+        line: header.getBoundingClientRect().height + 24,
+        tops: sections.map((section) => window.scrollY + section.getBoundingClientRect().top),
+        height: document.documentElement.scrollHeight,
+      };
+    };
 
     const hrefFor = (section) =>
       section.id === 'independent-project' ? '#projects' : `#${section.id}`;
@@ -33,21 +43,22 @@ export default function PageInteractions() {
     const updateActive = (force = false) => {
       frame = 0;
       if (navigationTarget && !force) return;
-      const line = header.getBoundingClientRect().height + 24;
-      const atTop = window.scrollY <= 2;
-      const atBottom =
-        Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+      if (!geometry) measure();
+      const { line, tops, height } = geometry;
+      const scrollY = window.scrollY;
+      const atTop = scrollY <= 2;
+      const atBottom = Math.ceil(scrollY + window.innerHeight) >= height - 2;
       let candidate = sections[0];
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= line + 1) candidate = section;
+      for (const [index, section] of sections.entries()) {
+        if (tops[index] - scrollY <= line + 1) candidate = section;
       }
       if (atTop) candidate = sections[0];
       else if (atBottom) candidate = sections.at(-1);
       if (!force && !atTop && !atBottom && activeSection && candidate !== activeSection) {
         const forward = sections.indexOf(candidate) > sections.indexOf(activeSection);
         // An 8px dead band avoids alternating states at subpixel section boundaries.
-        if (forward && candidate.getBoundingClientRect().top > line - 8) return;
-        if (!forward && activeSection.getBoundingClientRect().top < line + 8) return;
+        if (forward && tops[sections.indexOf(candidate)] - scrollY > line - 8) return;
+        if (!forward && tops[sections.indexOf(activeSection)] - scrollY < line + 8) return;
       }
       activate(candidate);
     };
@@ -55,12 +66,17 @@ export default function PageInteractions() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(() => updateActive());
     };
+    const invalidateGeometry = () => {
+      geometry = null;
+      schedule();
+    };
     const onScroll = () => {
       schedule();
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
+        if (navigationTarget && Math.abs(window.scrollY - navigationTop) > 2) return;
         navigationTarget = null;
-        updateActive(true);
+        updateActive();
       }, 140);
     };
     const interruptNavigation = () => {
@@ -94,6 +110,10 @@ export default function PageInteractions() {
       const offset = id === 'top' ? 0 : header.getBoundingClientRect().height + 24;
       const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
       navigationTarget = target;
+      navigationTop = Math.min(
+        top,
+        Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+      );
       if (section) activate(section);
       target.focus({ preventScroll: true });
       if (window.location.hash)
@@ -105,8 +125,9 @@ export default function PageInteractions() {
       window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
+        if (navigationTarget && Math.abs(window.scrollY - navigationTop) > 2) return;
         navigationTarget = null;
-        updateActive(true);
+        updateActive();
       }, 160);
     };
 
@@ -124,40 +145,59 @@ export default function PageInteractions() {
       if (animate) element.classList.add('is-revealed');
       revealObserver?.unobserve(element);
     };
-    for (const element of revealTargets) {
-      element.classList.add('reveal-target');
-      if (!element.dataset.reveal) element.dataset.reveal = 'pending';
-      const stagger = element.matches('.project-card, .skill-card')
-        ? (Array.from(element.parentElement.children).indexOf(element) % 3) * 60
-        : 0;
-      element.style.setProperty('--reveal-delay', `${stagger}ms`);
-    }
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
-      revealObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) if (entry.isIntersecting) reveal(entry.target, true);
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
-      );
-      for (const element of revealTargets)
-        if (element.dataset.reveal !== 'revealed') revealObserver.observe(element);
-    } else for (const element of revealTargets) reveal(element, false);
-
-    const onMotionChange = () => {
-      if (reducedMotion.matches) {
+      try {
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) if (entry.isIntersecting) reveal(entry.target, true);
+          },
+          { threshold: 0, rootMargin: '0px 0px 80px 0px' },
+        );
+        // Read positions together before writing styles. Never hide already-painted content,
+        // including the hero, restored scroll positions and deep-link destinations.
+        const positions = revealTargets.map((element) => element.getBoundingClientRect().top);
+        for (const [index, element] of revealTargets.entries()) {
+          if (positions[index] < window.innerHeight + 80) {
+            reveal(element, false);
+            continue;
+          }
+          element.classList.add('reveal-target');
+          if (element.dataset.reveal === 'revealed') continue;
+          const stagger = element.matches('.project-card, .skill-card')
+            ? (Array.from(element.parentElement.children).indexOf(element) % 3) * 60
+            : 0;
+          element.style.setProperty('--reveal-delay', `${stagger}ms`);
+          element.dataset.reveal = 'pending';
+          revealObserver.observe(element);
+        }
+      } catch {
         revealObserver?.disconnect();
         for (const element of revealTargets) reveal(element, false);
       }
+    } else for (const element of revealTargets) reveal(element, false);
+
+    const onAnimationEnd = (event) => {
+      if (event.animationName === 'section-reveal') event.target.classList.remove('is-revealed');
     };
-    const resizeObserver = new ResizeObserver(schedule);
+    const onMotionChange = () => {
+      if (reducedMotion.matches) {
+        revealObserver?.disconnect();
+        for (const element of revealTargets) {
+          reveal(element, false);
+          element.classList.remove('is-revealed');
+        }
+      }
+    };
+    const resizeObserver = new ResizeObserver(invalidateGeometry);
     resizeObserver.observe(header);
     resizeObserver.observe(root);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('resize', invalidateGeometry, { passive: true });
     window.addEventListener('wheel', interruptNavigation, { passive: true });
     window.addEventListener('touchstart', interruptNavigation, { passive: true });
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('click', onClick);
+    document.addEventListener('animationend', onAnimationEnd);
     reducedMotion.addEventListener('change', onMotionChange);
     updateActive(true);
 
@@ -167,12 +207,17 @@ export default function PageInteractions() {
       resizeObserver.disconnect();
       revealObserver?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', invalidateGeometry);
       window.removeEventListener('wheel', interruptNavigation);
       window.removeEventListener('touchstart', interruptNavigation);
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('click', onClick);
+      document.removeEventListener('animationend', onAnimationEnd);
       reducedMotion.removeEventListener('change', onMotionChange);
+      for (const element of revealTargets) {
+        reveal(element, false);
+        element.classList.remove('is-revealed');
+      }
     };
   }, []);
 
