@@ -1,6 +1,6 @@
 # 06 — Technical architecture
 
-Status: architecture approved 25 December 2026; Phase 2 foundation initialized, with actual validation and the final Phase 2 inventory in [13](13-phase-2-initialization.md). Phase 3 sections, shared components, content modules and licensed assets are implemented; see [14](14-phase-3-implementation.md). Full metadata and workflows in the target remain future work. Remote/push/deployment actions are not authorized.
+Status: architecture approved 25 December 2026; Phase 2 foundation initialized, with its inventory in [13](13-phase-2-initialization.md). Phase 3 sections/components/content/assets are implemented in [14](14-phase-3-implementation.md), with navigation, identity, SEO and motion refinements in [15](15-phase-3-refinements.md). Production-dependent SEO and workflows remain future work. Remote/push/deployment actions are not authorized.
 
 ## Architecture and rendering
 
@@ -30,7 +30,7 @@ All direct packages are exactly pinned; npm generated the lock, strict resolutio
 
 ## Approved target directory structure
 
-This is the approved complete-project target, not a claim that all metadata/workflow files exist. The [Phase 2 tree](13-phase-2-initialization.md#final-phase-2-folder-structure) is historical; current sections/components/data/assets are described in [14](14-phase-3-implementation.md). Phase 3 implements the UI and data; full metadata and deployment files remain deferred. The proposed ResumeLink is implemented as ResumeAction to represent unavailable content with a disabled button.
+This is the approved complete-project target, not a claim that all metadata/workflow files exist. The [Phase 2 tree](13-phase-2-initialization.md#final-phase-2-folder-structure) is historical; current components/data/assets are described in [14](14-phase-3-implementation.md) and the [refinement inventory](15-phase-3-refinements.md#changed-file-structure). `robots.js` and `seo.js` now exist; `sitemap.js` and deployment workflows remain deferred. The proposed ResumeLink is implemented as ResumeAction to represent unavailable content with a disabled button.
 
 ```text
 portfolio/
@@ -90,13 +90,13 @@ portfolio/
   package-lock.json
 ```
 
-This retains the brief's approved architecture. Phase 2 added project-local Playwright/portrait scripts and explicit tooling. Phase 3 implemented header/sections/shared UI, all five data modules and licensed local fonts/icons. Full metadata and workflow files await later authorized phases; no dependency/configuration changes were needed for the UI.
+This retains the brief's approved architecture. Phase 2 added project-local Playwright/portrait scripts and explicit tooling. Phase 3 implemented header/sections/shared UI, five data modules and local assets. Refinements add PageInteractions, the static SEO helper/robots route, identity export script and regression tests. No dependencies, lock file or framework/tool configuration changed. Production-origin SEO/workflows await approval.
 
 ## Content model and component boundaries
 
-`profile.js`: public identity, Full Stack Developer role, biography, education, contact destinations and résumé availability; no secondary official designation. `experience.js`: employer, dates and responsibilities. `projects.js`: stable IDs, names, categories, roles, descriptions, contribution groups, labels, original public URLs and separate action visibility. Under D-06, release checks can hide NearShop/Orange Insurance buttons without erasing URL records or project content. Independent work also carries lifecycle/ownership. `skills.js`: ordered categories and item/icon mappings. `navigation.js`: labels and anchor IDs. All five modules are implemented in Phase 3 and consumed by server-rendered sections.
+`profile.js`: public identity, Full Stack Developer role, biography, education, contact destinations and résumé availability; no secondary official designation. `experience.js`: employer, dates and responsibilities. `projects.js`: stable IDs, names, categories, roles, descriptions, contribution groups, labels, original public URLs and separate action visibility. The refinement amendment removes NearShop actions unconditionally and replaces the Orange Insurance URL; release checks can hide an unavailable Orange action without erasing its record/content. Independent work also carries lifecycle/ownership. `skills.js`: ordered categories and item/icon mappings. `navigation.js`: labels and anchor IDs. All five modules are implemented in Phase 3 and consumed by server-rendered sections.
 
-`site.js` centralizes production origin, title, description and canonical/share URLs. Components consume these modules; they do not fetch project websites at runtime. `ExternalLink` applies secure attributes; `ResumeLink` must not create an active anchor when the approved asset is absent. `MobileNavigation` controls disclosure state, selection/Escape closure and resize cleanup. Other content components remain server-rendered unless an actual interaction requires a client boundary.
+`site.js` centralizes title, description, keywords, the local social image and an intentionally null production URL. `seo.js` creates Metadata API/JSON-LD/robots/sitemap-ready records and rejects local/placeholder production configuration. Components do not fetch project websites at runtime. `ExternalLink` applies secure attributes; ResumeAction has no active anchor while the approved PDF is absent. MobileNavigation controls disclosure state and accessibility; PageInteractions is the second small client island for native clean-URL scrolling, scroll spy and one-time reveals. Seven section measurements are coalesced with requestAnimationFrame; IntersectionObserver handles reveals. Other content components remain server-rendered.
 
 Do not maintain independent desktop/mobile data sets that can lose facts or drift. Approved D-02 requires full content at every viewport, without duplicated content/IDs. No analytics script is included.
 
@@ -104,7 +104,7 @@ Do not maintain independent desktop/mobile data sets that can lose facts or drif
 
 Phase 2 configures static-compatible `next/image` with `unoptimized`; the approved lossless WebP is prepared locally. Do not use the default runtime optimizer or an external image service. Phase 3 integrated the natural-ratio portrait with explicit dimensions/sizes and licensed local WOFF2 files. No remote font requests occur. Initialization-only statements above are historical; current implementation evidence is in 14.
 
-Provide Person JSON-LD from approved structured data. Metadata includes canonical, Open Graph, social card and icon URLs. `robots.js` and `sitemap.js` are build-time metadata outputs, not product APIs; make them explicitly static and verify exported `robots.txt`/`sitemap.xml`. If the selected framework version cannot export them reliably, use equivalent static public files with centrally generated URLs and document the change.
+Person/WebSite/ProfilePage JSON-LD is generated from approved modules and safely serialized. Metadata API supplies URL-independent fields and local browser/Apple icons. While the origin is unset, local image meta tags use root-relative paths directly to prevent Next.js from inventing localhost URLs; once approved, the helper supplies absolute images/canonical/Open Graph URL through the Metadata API. `robots.js` uses `force-static` and exports allow-all rules without a sitemap reference. The sitemap helper is ready, but no sitemap route or empty/placeholder sitemap is published. The production checklist records the deferred route/reference and structured-data URLs. See [15](15-phase-3-refinements.md).
 
 Expected user-site origin is `https://berlin-jino38.github.io/`, so `basePath` is empty and no repository-name asset prefix is needed. Set no custom domain. If the repository or hosting path changes, review base path, canonical, sitemap, font/image/document paths and all export tests before publication. Never use local disk paths in public markup.
 

@@ -8,6 +8,7 @@ import { navigation } from '../../src/data/navigation';
 
 async function ready(page) {
   await page.goto('/');
+  await expect(page.locator('#top')).toHaveAttribute('data-active-section', /.+/);
   await page.evaluate(async () => {
     for (const image of document.images) image.loading = 'eager';
     await document.fonts.ready;
@@ -87,7 +88,7 @@ test('sections, anchors, project ownership, public links and unavailable actions
   );
   expect(
     professionalProjects.find((project) => project.id === 'orange-insurance').website.url,
-  ).toBe('https://orangecareweb.com/');
+  ).toBe('https://orangecareplus.com/');
   await expect(page.getByRole('article', { name: 'Manpower', exact: true })).not.toContainText(
     'GraphQL',
   );
@@ -125,13 +126,15 @@ test('desktop section navigation, work action and back to top', async ({ page })
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await ready(page);
   await page.getByRole('link', { name: 'Explore My Work', exact: true }).click();
-  await expect(page).toHaveURL(/#projects$/);
+  await expect(page).toHaveURL('http://127.0.0.1:4173/');
+  await expect(page.locator('#projects')).toBeFocused();
   for (const item of navigation) {
     await page
       .getByRole('navigation', { name: 'Primary navigation', exact: true })
       .getByRole('link', { name: item.label, exact: true })
       .click();
-    await expect(page).toHaveURL(new RegExp(item.href + '$'));
+    await expect(page).toHaveURL('http://127.0.0.1:4173/');
+    await expect(page.locator(item.href)).toBeFocused();
     const top = await page
       .locator(item.href)
       .evaluate((element) => element.getBoundingClientRect().top);
@@ -162,7 +165,8 @@ test('mobile disclosure supports keyboard, selection, Escape and resizing', asyn
   await toggle.click();
   await menu.getByRole('link', { name: 'Skills', exact: true }).click();
   await expect(menu).toBeHidden();
-  await expect(page).toHaveURL(/#skills$/);
+  await expect(page).toHaveURL('http://127.0.0.1:4173/');
+  await expect(page.locator('#skills')).toBeFocused();
   await toggle.click();
   await page.setViewportSize({ width: 768, height: 1024 });
   await expect(page.locator('.menu-toggle')).toBeHidden();

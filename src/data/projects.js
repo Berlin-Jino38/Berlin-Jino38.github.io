@@ -1,5 +1,6 @@
-// Preserve supplied URLs even when the approved unavailable-link policy hides an action.
-// Observed 2026-12-25; repeat these checks before any release.
+// Latest owner corrections override earlier URL/category records.
+// NearShop's action remains removed regardless of future availability.
+// Other availability observations are point-in-time; recheck before release.
 export const projectsSection = {
   eyebrow: 'SELECTED WORK',
   heading: 'Professional Projects',
@@ -66,6 +67,7 @@ export const professionalProjects = [
     website: {
       url: 'https://nearshopz.com/',
       showAction: false,
+      visibility: 'removed-by-owner',
       checkedAt: '2026-12-25',
       status: 502,
     },
@@ -92,10 +94,10 @@ export const professionalProjects = [
     ],
     technologies: ['Next.js', 'React.js', 'JavaScript', 'API Integration'],
     website: {
-      url: 'https://orangecareweb.com/',
-      showAction: false,
+      url: 'https://orangecareplus.com/',
+      showAction: true,
       checkedAt: '2026-12-25',
-      status: 'ENOTFOUND',
+      status: 200,
     },
   },
   {
@@ -129,7 +131,7 @@ export const professionalProjects = [
   {
     id: 'avina-naturale',
     name: 'Avina Naturale',
-    category: 'Content Management Website',
+    category: 'Business Website',
     role: 'WordPress Development',
     icon: 'article',
     description:
@@ -156,7 +158,7 @@ export const professionalProjects = [
   {
     id: 'focp-zakat',
     name: 'FOCP Zakat',
-    category: 'WordPress Website',
+    category: 'Donation Website',
     role: 'WordPress Development',
     icon: 'globe',
     description:

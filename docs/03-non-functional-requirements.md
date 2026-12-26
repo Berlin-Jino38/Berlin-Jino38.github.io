@@ -1,6 +1,6 @@
 # 03 — Non-functional requirements
 
-Status: approved implementation and release criteria. Phase 3 functional/responsive checks are in [14](14-phase-3-implementation.md). Full performance/accessibility audits remain deferred; no scores or conformance are asserted. Initialization history is in [13](13-phase-2-initialization.md).
+Status: approved implementation and release criteria. Current Phase 3 refinement/functional/responsive checks are in [15](15-phase-3-refinements.md); initial results remain in [14](14-phase-3-implementation.md). Full performance/accessibility audits remain deferred; no scores or conformance are asserted. Initialization history is in [13](13-phase-2-initialization.md).
 
 ## NFR-01 — Static architecture and maintainability
 
@@ -32,9 +32,9 @@ Serve local WebP portrait variants without altering appearance or proportions, e
 
 ## NFR-05 — SEO
 
-Use the title `Berlin Jino | Full Stack Developer`. Proposed description: “Berlin Jino is a Full Stack Developer with 3+ years of experience building web applications, integrating APIs and developing content management solutions.” This metadata is a draft derived from approved copy and can be reviewed with the plan.
+Use the title `Berlin Jino | Full Stack Developer`. The owner's Phase 3 description is implemented: “Berlin Jino is a Full Stack Developer with 3+ years of professional experience in React.js, Next.js, Node.js, Express.js, Strapi, WordPress and API integration.” Keywords contain only relevant approved technologies/name/role.
 
-Set canonical origin to the approved user-site URL, provisionally `https://berlin-jino38.github.io/`, with consistent trailing-slash handling. Provide Open Graph title, description, URL, type and a valid local share image; social card metadata; favicon; absolute-URL sitemap; robots sitemap reference; semantic HTML and alt text. Use build-time metadata and static metadata files, avoiding runtime generation dependencies.
+The owner's refinement explicitly defers production URL configuration until deployment approval. Keep `site.productionUrl` unset; do not publish the provisional destination or localhost in SEO. Current export includes title/description, author/robots, Open Graph and Twitter fields, root-relative local social-image paths, local favicon/Apple icons, static robots rules and semantic HTML/alt text. Canonical, Open Graph URL, absolute social images, URL-dependent structured data, sitemap.xml and the robots sitemap reference remain release tasks in [09](09-deployment-guide.md#pending-production-seo-configuration). Use build-time static metadata, avoiding runtime generation dependencies.
 
 Person JSON-LD may include name, public role, public location, email, profile URLs and education from approved data. Do not include phone, home address, unverified claims or private project details. Use Full Stack Developer as the public role without adding an official-designation label (approved D-04). Verify JSON validity, metadata URLs and exported assets. Do not submit to external indexing services without authorization.
 
@@ -50,7 +50,7 @@ Exclude dependencies, `.next/`, `out/`, temporary files, environment files and t
 
 ## NFR-07 — Reliability and verifiability
 
-Local assets and internal anchors must all resolve. Check external project URLs with redirects followed, record HTTP/DNS outcomes and manually verify destination identity before release. Preserve supplied URL records. Under approved D-06, hide NearShop/Orange Insurance Visit Website actions if still unavailable at release while retaining project information. Treat bot restrictions separately from outages. Availability observations expire; repeat checks for the release candidate and live site.
+Local assets and internal anchors must all resolve. Check displayed external URLs with redirects followed, record HTTP/DNS outcomes and manually verify destination identity before release. Preserve content/URL records. The latest owner instruction permanently removes NearShop's external action; Orange Insurance uses the approved replacement `https://orangecareplus.com/` and retains the unavailable-action fallback at release. Treat bot restrictions separately from outages. Availability observations expire; repeat checks for the release candidate and live site.
 
 Use reproducible locked installs and explicit lint, formatting, production build and Playwright commands. Never claim a test passed without running it. Document failures, skipped engines and missing release assets. Approval must precede remote repository creation, pushes and public deployment; documentation approval is a separate gate.
 

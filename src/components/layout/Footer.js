@@ -12,7 +12,6 @@ export default function Footer() {
           <div>
             <a href="#home" className="brand">
               {profile.name}
-              <span>.</span>
             </a>
             <p className="footer-tagline">{profile.footer.tagline}</p>
           </div>

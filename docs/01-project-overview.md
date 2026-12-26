@@ -1,6 +1,6 @@
 # 01 — Project overview
 
-Status: Phase 2 approved and Phase 3 UI implementation completed on 25 December 2026. Chromium results and screenshots are in [14](14-phase-3-implementation.md); Firefox/WebKit limits remain open. Phase 4 and publication require explicit approval.
+Status: Phase 3 UI implementation and owner-requested refinements complete as of 26 December 2026. Current navigation/project/SEO/motion changes and 23-test Chromium results are in [15](15-phase-3-refinements.md); the initial implementation remains in [14](14-phase-3-implementation.md). Firefox/WebKit limits remain open. Phase 4 and publication require explicit approval.
 
 ## Purpose and audience
 

@@ -1,6 +1,8 @@
 # 14 — Phase 3 implementation
 
-Status: **Phase 3 UI implementation and Chromium validation complete**, 25 December 2026. The user approved Phase 2 and authorized Phase 3 in the attached follow-up request, then instructed continuation. Phase 4 optimization, remote creation, pushes and deployment are not authorized. All earlier documentation is retained.
+Status: **Phase 3 implementation and owner-requested refinements complete**, 26 December 2026. Current evidence is in [15 — Phase 3 refinements](15-phase-3-refinements.md): consistent name, scroll spy/clean URLs, corrected projects, local identity/social assets, SEO/JSON-LD/robots foundation, one-time motion and **23/23 Chromium tests**. Production URL configuration remains deferred. Phase 4, remote creation, pushes and deployment are not authorized.
+
+This document retains the initial 25 December implementation record below. Its original URL availability, native hash navigation, single-client-component description and 14-test result are historical. The refinement report supersedes those details and updates the review preview process to `.cache/refinements/preview-process.json`. Current seven-width/full-page/top screenshots are regenerated at the paths below; focused reference-comparison images remain the initial capture.
 
 ## Local preview and review assets
 
@@ -138,12 +140,12 @@ Sources: [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrot
 
 Work is on `development`; `main` remains the initialization baseline. No remote exists and nothing has been pushed or deployed. Source, license notices and maintained documentation are included in the local Phase 3 commit; caches, screenshots, reports, source reference copies and generated output are excluded. Final branch/working-tree status is verified after committing the completion documentation.
 
-Release remains blocked by the missing approved résumé and outstanding later-phase acceptance work. Firefox/WebKit need a verified supported host. LinkedIn needs manual verification; project URLs must be rechecked before release and D-06 reapplied. Complete SEO/social metadata, favicon/robots/sitemap/Person data, comprehensive accessibility and measured performance targets belong to subsequent authorized work. This UI preview is not a public release or a claim of WCAG conformance/Lighthouse scores.
+Release remains blocked by the missing approved résumé and outstanding later-phase acceptance work. Firefox/WebKit need a verified supported host. LinkedIn needs manual verification and displayed project URLs need release rechecks using the amended action policy. SEO/social metadata, favicon, robots and Person/WebSite/ProfilePage foundation are now complete in [15](15-phase-3-refinements.md); production URLs/sitemap remain deferred in the [release checklist](09-deployment-guide.md#pending-production-seo-configuration). Comprehensive accessibility and measured performance targets remain outstanding. This UI preview is not a public release or a claim of WCAG conformance/Lighthouse scores.
 
 ## Proposed Phase 4 plan — not started
 
 1. Measure the final production export with approved mobile/desktop Lighthouse runs and retain actual reports; identify causes before changing assets or bundles.
-2. Finish canonical/Open Graph/social metadata, favicon, static robots/sitemap and approved Person structured data; verify every exported URL.
+2. When deployment configuration is approved, finalize canonical/absolute sharing/data URLs and static sitemap/robots reference using the implemented SEO foundation; verify every exported URL. Icons, social image, URL-independent metadata and structured data are already complete.
 3. Review generated font/image/JavaScript delivery and layout stability, prioritization and cache behavior; optimize only measured needs without changing the approved appearance or introducing tracking.
 4. Extend accessibility automation/manual keyboard, zoom/reflow, contrast and assistive-technology checks; resolve findings and verify supported browser coverage.
 5. Repeat content/privacy/dependency review and project availability checks, integrate only the owner's later-approved public résumé, and prepare the subsequent comprehensive test/release candidate without publication.

@@ -26,7 +26,7 @@ Review dependency findings for actual exposure; do not blindly apply forced upgr
 
 Run targeted checks for small changes and the full release suite for framework/layout/navigation changes or a new release candidate. Update actual results in [08](08-testing-strategy.md), including failed/skipped checks and fixes. Keep reports/screenshots as local or CI artifacts outside Git; link their verified locations in the record.
 
-Repeat public URL checks before releases and when notified of failures. An outage is not permission to substitute a domain. Record status, redirects, date and manual destination identity. Under approved D-06, hide NearShop/Orange Insurance Visit Website buttons if still unavailable, retaining project information and supplied URL records. Any replacement domain needs owner confirmation. LinkedIn bot restrictions require manual validation rather than claiming a broken profile.
+Repeat public URL checks before releases and when notified of failures. An outage is not permission to substitute a domain. Record status, redirects, date and manual destination identity. The latest owner amendment removes NearShop actions permanently while retaining content/URL records. Orange Insurance uses the approved replacement https://orangecareplus.com/; hide its action if unavailable. Any further replacement domain needs owner confirmation. LinkedIn bot restrictions require manual validation rather than claiming a broken profile.
 
 Follow [09](09-deployment-guide.md). Until the user grants a standing publication policy, obtain explicit approval for public pushes/deployments. Prefer protected production releases of the tested artifact and retain the previous known-good commit for rollback.
 

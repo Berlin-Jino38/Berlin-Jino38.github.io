@@ -1,5 +1,11 @@
 import { site } from '../lib/site';
 import localFont from 'next/font/local';
+import {
+  createMetadata,
+  createStructuredData,
+  productionOrigin,
+  serializeStructuredData,
+} from '../lib/seo';
 import './globals.css';
 
 const spaceGrotesk = localFont({
@@ -21,11 +27,7 @@ const jetBrainsMono = localFont({
   display: 'swap',
 });
 
-export const metadata = {
-  metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
-};
+export const metadata = createMetadata();
 
 export default function RootLayout({ children }) {
   return (
@@ -33,7 +35,26 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <head>
+        {!productionOrigin() && (
+          <>
+            {/* Keep image paths local; Metadata API would synthesize localhost absolute URLs here. */}
+            <meta property="og:image" content={site.socialImage.path} />
+            <meta property="og:image:width" content={String(site.socialImage.width)} />
+            <meta property="og:image:height" content={String(site.socialImage.height)} />
+            <meta property="og:image:type" content="image/png" />
+            <meta property="og:image:alt" content={site.socialImage.alt} />
+            <meta name="twitter:image" content={site.socialImage.path} />
+            <meta name="twitter:image:alt" content={site.socialImage.alt} />
+          </>
+        )}
+      </head>
+      <body>
+        {children}
+        <script id="profile-structured-data" type="application/ld+json">
+          {serializeStructuredData(createStructuredData())}
+        </script>
+      </body>
     </html>
   );
 }

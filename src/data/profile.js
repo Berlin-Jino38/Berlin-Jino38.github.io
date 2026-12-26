@@ -68,6 +68,6 @@ export const profile = {
   },
   footer: {
     tagline: 'Building with purpose. Learning continuously.',
-    copyright: '© 2026 Berlin Jino. All rights reserved.',
+    copyright: '© 2026 Berlin Jino — All rights reserved.',
   },
 };

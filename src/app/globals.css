@@ -90,8 +90,8 @@
 }
 
 :root {
-  --duration-state-change: 150ms;
-  --duration-surface-enter: 250ms;
+  --duration-state-change: 200ms;
+  --duration-surface-enter: 360ms;
   color-scheme: dark;
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -289,9 +289,6 @@ section[id],
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--color-on-surface);
-}
-.brand span {
-  color: var(--color-accent);
 }
 .header-actions {
   display: flex;
@@ -949,8 +946,7 @@ section[id],
     font-weight: 600;
     color: var(--color-on-surface-variant);
   }
-  .desktop-navigation a:hover,
-  .desktop-navigation .home-link {
+  .desktop-navigation a[aria-current='location'] {
     color: var(--color-accent);
   }
   .mobile-navigation {
@@ -1183,6 +1179,73 @@ section[id],
   }
 }
 
+.mobile-drawer a[aria-current='location'] {
+  color: var(--color-accent);
+}
+.desktop-navigation a:hover:not([aria-current]),
+.mobile-drawer a:hover:not([aria-current]) {
+  color: var(--color-on-surface);
+}
+.mobile-drawer[data-open='true'] {
+  animation: menu-open 240ms ease-out both;
+}
+.mobile-drawer[data-open='false']:not([hidden]) {
+  pointer-events: none;
+  animation: menu-close 200ms ease-out both;
+}
+.project-card {
+  transition:
+    border-color 200ms ease-out,
+    transform 240ms ease-out;
+}
+.technology-badge {
+  transition:
+    border-color 200ms ease-out,
+    background-color 200ms ease-out;
+}
+.reveal-target.is-revealed {
+  animation: section-reveal var(--duration-surface-enter) var(--reveal-delay, 0ms)
+    var(--ease-surface-enter) both;
+}
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes menu-close {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
+  .technology-badge:hover {
+    border-color: var(--color-accent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -1193,5 +1256,15 @@ section[id],
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal-target.is-revealed,
+  .mobile-drawer {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+  }
+  .project-card:hover {
+    transform: none;
   }
 }

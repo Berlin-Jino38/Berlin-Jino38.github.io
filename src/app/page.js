@@ -7,6 +7,7 @@ import ProfessionalProjects from '../components/sections/ProfessionalProjects';
 import IndependentProject from '../components/sections/IndependentProject';
 import Skills from '../components/sections/Skills';
 import Contact from '../components/sections/Contact';
+import PageInteractions from '../components/layout/PageInteractions';
 
 export default function HomePage() {
   return (
@@ -28,6 +29,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <PageInteractions />
     </div>
   );
 }

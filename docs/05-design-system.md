@@ -50,7 +50,7 @@ Spacing scale: 4, 8, 16, 24 and 32 px. Section tokens: 64 and 96 px. Mobile sour
 
 Radius tokens: small 4 px, default 8 px, medium 12 px, large/card 16 px and pill 9999 px. Borders are generally 1 px. Cards use reference-specific 16/24/32 px padding rather than a universal new spacing value.
 
-State changes: 150 ms ease-out. Surface-entry token: 250 ms `cubic-bezier(0.2, 0, 0, 1)`; its existence does not require entrance animations. Reduced motion disables smooth scrolling and minimizes transitions. Do not add autoplay effects.
+The owner's Phase 3 refinement updates state changes to 200 ms ease-out and surface entry to 360 ms `cubic-bezier(0.2, 0, 0, 1)`. IntersectionObserver triggers one-time opacity/10 px upward reveals; project/skill cards use 0/60/120 ms delays. Mobile disclosure opens in 240 ms and closes in 200 ms, with immediate accessibility-state changes. Hover cards lift only 2 px on hover-capable devices. Reduced motion disables reveal/menu animations, hover movement and smooth scrolling. Base content is visible without JavaScript; no animation library, autoplay loop, parallax or layout-affecting transition is used. See [15](15-phase-3-refinements.md).
 
 ## Layout observations and proposed adaptations
 

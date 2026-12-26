@@ -1,6 +1,6 @@
 # 04 — Content specification
 
-Status: approved content baseline, 25 December 2026. The development brief supplies authoritative personal facts, project names, destinations and privacy rules. Detailed prose below is transcribed from the authoritative desktop reference unless marked as metadata draft. Do not rewrite it unnecessarily. Approved D-02 requires complete content on every device; mobile/tablet references guide layout only. See [approved decisions](11-implementation-plan.md#review-decisions).
+Status: approved content baseline, 25 December 2026, amended by the owner's Phase 3 refinements completed 26 December 2026. The development brief supplies authoritative personal facts, project names, destinations and privacy rules. Detailed prose below is transcribed from the authoritative desktop reference except for the explicit name, project and SEO corrections recorded in [15](15-phase-3-refinements.md). Do not rewrite it unnecessarily. Approved D-02 requires complete content on every device; mobile/tablet references guide layout only. See [approved decisions](11-implementation-plan.md#review-decisions).
 
 ## Public profile
 
@@ -24,6 +24,8 @@ Status: approved content baseline, 25 December 2026. The development brief suppl
 | LinkedIn                    | `https://www.linkedin.com/in/berlin-jino-0089b2246`                              |
 
 Approved D-04: display “Full Stack Developer” only. Do not add a secondary official-designation label in the UI or structured data.
+
+Display “Berlin Jino” consistently, without a trailing decorative dot or a separately styled dot element.
 
 ## Navigation and section copy
 
@@ -105,11 +107,11 @@ Category: E-commerce Platform. Role: Frontend Development. URL: `https://nearsho
 - Integrated GraphQL APIs.
 - Supported responsive and consistent user experiences across different user roles.
 
-Reference tags: React.js, JavaScript, GraphQL, CSS. Phase 1 URL check returned HTTP 502. Retain the supplied URL in content records; recheck before release and hide the Visit Website button if still unavailable (approved D-06), without removing project information.
+Reference tags: React.js, JavaScript, GraphQL, CSS. Retain the supplied URL in content records and all contributions, but display no Visit Website button or other external action. The latest owner instruction overrides the earlier availability-based D-06 policy for NearShop regardless of future availability.
 
 ### Orange Insurance
 
-Category: Insurance Platform. Role: Frontend & CMS Portal. URL: `https://orangecareweb.com/`.
+Category: Insurance Platform. Role: Frontend & CMS Portal. URL: `https://orangecareplus.com/`.
 
 “Contributed to the development of an insurance-related web application using Next.js.”
 
@@ -119,7 +121,7 @@ Category: Insurance Platform. Role: Frontend & CMS Portal. URL: `https://orangec
 - Independently developed the complete CMS administration portal using Next.js.
 - Implemented data retrieval, submission and API integrations throughout the CMS portal.
 
-Reference tags: Next.js, React.js, JavaScript, API Integration. Independent ownership applies to the CMS portal, not the entire insurance platform. Phase 1 URL check failed DNS resolution. Retain the supplied URL in records; recheck before release and hide the Visit Website button if still unavailable (approved D-06), retaining all project information.
+Reference tags: Next.js, React.js, JavaScript, API Integration. Independent ownership applies to the CMS portal, not the entire insurance platform. The owner supplied the replacement URL above; GET returned HTTP 200 and Orange insurance/wellness content on 25 December 2026. The action is shown. Earlier-domain diagnostics are historical; recheck the replacement before release and hide its action if unavailable, retaining the project.
 
 ### Manpower
 
@@ -142,7 +144,7 @@ Reference tags: Next.js, React.js, Node.js, JavaScript, API Integration. Do not 
 
 ### Avina Naturale
 
-Category: Content Management Website. Role: WordPress Development. URL: `https://avinanaturale.com/`.
+Category: Business Website. Role: WordPress Development. URL: `https://avinanaturale.com/`.
 
 “Contributed to the development of a WordPress website using Advanced Custom Fields for structured content management.”
 
@@ -155,7 +157,7 @@ Reference tags: WordPress, Advanced Custom Fields (ACF), CMS. Use the brief's fu
 
 ### FOCP Zakat
 
-Category: WordPress Website. Role: WordPress Development. URL: `https://focp.ae/zakat/`.
+Category: Donation Website. Role: WordPress Development. URL: `https://focp.ae/zakat/`.
 
 “Contributed to the modernization of an existing WordPress website and its payment-related functionality.”
 
@@ -221,7 +223,7 @@ Eyebrow: `GET IN TOUCH`. Heading: `Let's Build Something Meaningful.`
 
 Contact cards: `EMAIL` / `Send Me an Email`; `LINKEDIN` / `Connect on LinkedIn`; `GITHUB` / `Explore My GitHub`. Replace all bracketed reference placeholders with approved public contact values. Show location and résumé action as in the desktop reference once the PDF is approved. No contact form.
 
-Footer: `Berlin Jino.` with violet punctuation; `Building with purpose. Learning continuously.`; navigation; professional social links; `© 2026 Berlin Jino. All rights reserved.`; `Back to Top` → `#top`. Use a build-time year if maintaining copyright automatically; avoid hydration-dependent date differences.
+Footer: `Berlin Jino` without decorative punctuation; `Building with purpose. Learning continuously.`; navigation; professional social links; `© 2026 Berlin Jino — All rights reserved.`; `Back to Top` → `#top`. Use a build-time year if maintaining copyright automatically; avoid hydration-dependent date differences.
 
 ## Résumé and content review
 
@@ -229,4 +231,4 @@ No PDF has been explicitly selected for this portfolio or privacy-reviewed. Cand
 
 Before release, compare rendered content against this baseline and the approved references, verify team/independent wording, validate all approved links, remove placeholders and review public asset metadata. Any approved changes must update this document and the plan's decision record.
 
-Phase 3 implementation applies this baseline without editorial changes. Source checks and Chromium rendering confirm all approved contribution lists, descriptions, responsibilities and skills, including complete content at seven widths. Résumé absence and unavailable project actions follow D-05/D-06. Actual checks and screenshots are in [14](14-phase-3-implementation.md).
+Phase 3 preserves approved contribution lists, descriptions, responsibilities and skills, including complete content at seven widths. Only the owner's explicit corrections above amend the original baseline. Résumé absence follows D-05; project action policy follows the latest amendment. Initial checks are in [14](14-phase-3-implementation.md); current 23-test evidence and screenshots are in [15](15-phase-3-refinements.md).

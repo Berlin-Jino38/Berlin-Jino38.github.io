@@ -1,6 +1,6 @@
 # 11 — Implementation plan
 
-Status: Phase 2 approved and **Phase 3 UI implementation complete** on 25 December 2026. Development is active; main remains the initialization baseline. **Phase 4 is not authorized.** No remote creation, push or deployment. See [Phase 3 completion, screenshots and evidence](14-phase-3-implementation.md), retaining Firefox/WebKit and résumé blockers.
+Status: Phase 2 approved and **Phase 3 UI implementation plus owner-requested refinements complete** as of 26 December 2026. Development is active; main remains the initialization baseline. **Phase 4 is not authorized.** No remote creation, push or deployment. See [current refinements and 23-test evidence](15-phase-3-refinements.md) and the [initial UI record](14-phase-3-implementation.md), retaining Firefox/WebKit and résumé blockers.
 
 ## Review decisions
 
@@ -13,7 +13,20 @@ Status: Phase 2 approved and **Phase 3 UI implementation complete** on 25 Decemb
 | D-05 | Continue development without a résumé; owner will provide an approved PDF later.                                                                                                        | No candidate PDF is selected or published. Missing approved PDF remains a release blocker, not an initialization blocker.                               |
 | D-06 | Preserve supplied URLs in content records and recheck before release. If NearShop/Orange Insurance remain unavailable, hide their Visit Website buttons and retain project information. | Approved fallback resolves the presentation decision; validate visibility against the recorded release check. LinkedIn still needs manual verification. |
 
-These decisions are approved, not pending questions. Phase 2 approval includes installation, configuration, local Git and initialization validation only. Stop after its completion report and wait for explicit Phase 3 authorization.
+These decisions were approved, not pending questions. D-06 is amended by the later owner instruction below. Phase 2 approval covered initialization; the owner subsequently approved Phase 2 and authorized Phase 3 and its refinements.
+
+### Phase 3 refinement amendment — completed 26 December 2026
+
+| ID   | Owner instruction and implementation                                                                                                                                                                                                                                                         |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-01 | Display Berlin Jino without a trailing decorative dot, including separate styled elements.                                                                                                                                                                                                   |
+| R-02 | Required scroll spy for desktop/mobile, one violet active item, sticky-header offset, first/last handling and stable boundaries; Projects includes the independent project.                                                                                                                  |
+| R-03 | Enhanced section navigation keeps path/query/history clean, scrolls smoothly, focuses destinations and closes mobile selection; preserve href/IDs for native no-JavaScript fallback.                                                                                                         |
+| R-04 | Replace Orange Insurance URL with https://orangecareplus.com/ and verify identity/availability. NearShop has no external action regardless of availability. Avina Naturale is Business Website; FOCP Zakat is Donation Website. Preserve all contributions and other URLs.                   |
+| R-05 | Implement local BJ/browser/Apple assets, 1200 × 630 social image, Metadata API fields, static robots and accurate Person/WebSite/ProfilePage JSON-LD. Keep production URL null; defer canonical, absolute sharing/data URLs, sitemap and robots sitemap reference until deployment approval. |
+| R-06 | Add one-time native/CSS reveals, restrained card staggering and interactive/menu transitions; respect reduced motion and keep no-JavaScript content visible. Preserve stack/design and stop before Phase 4.                                                                                  |
+
+These refinements are implemented and verified in [15](15-phase-3-refinements.md), with 23 Chromium tests passed. No new dependency or configuration upgrade was introduced.
 
 ## Recorded minor engineering decisions
 
@@ -61,11 +74,11 @@ Implement content modules and shared primitives first, then header/mobile disclo
 
 Check reference compositions at 390/768/1440 during development and adapt the other required widths. Establish visible focus, skip navigation, anchor offsets, menu keyboard behavior and reduced-motion support as part of the components. No backend, runtime APIs or tracking.
 
-Completion: all approved content/sections and interactions implemented; 14 Chromium tests passed across seven widths; local assets and scoped privacy checks passed; working preview and screenshots provided in [14](14-phase-3-implementation.md). Résumé remains unavailable, two website actions are hidden under D-06, and Firefox/WebKit remain open. Stop for Phase 4 approval.
+Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, NearShop has no external action, Orange uses its verified replacement, and Firefox/WebKit remain open. Stop for Phase 4 approval.
 
 ## Phase 4 — Optimization
 
-Finalize local fonts/icons/images and attribution, minimize client boundaries and requests, verify image dimensions/layout stability, add canonical/social/Person metadata, icon, robots and sitemap, and confirm export paths. Review dependencies/privacy and essential control contrast. Investigate actual measurements rather than adding speculative optimization packages.
+Measure delivery/performance and accessibility on the refined static export, review client boundaries/requests and verify layout stability/export paths. Local fonts/icons/social assets, URL-independent metadata, JSON-LD and robots foundation are already complete. Production canonical/absolute sharing/data URLs and sitemap integration remain conditional on approved deployment configuration. Review dependencies/privacy and essential control contrast. Investigate actual measurements rather than adding speculative optimization packages.
 
 Exit evidence: production export works through a static server, no runtime optimization/server dependency, local assets/metadata present and pre-release privacy review complete for included inputs.
 
@@ -107,4 +120,4 @@ Phase 1 documentation and input analysis are complete and were explicitly approv
 
 The full project is complete only when the approved design/content, responsive behavior, verified links/résumé, static production build, executed tests/audits, documentation, privacy review, approved deployment and live verification satisfy the brief. No later-phase completion is claimed.
 
-Approval record, 25 December 2026: user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. User explicitly authorized Phase 2 initialization and validation only. The owner subsequently approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. Phase 3 is complete. Phase 4, remote creation, pushes and deployment remain unauthorized.
+Approval record: on 25 December 2026 the user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. The user authorized Phase 2 initialization/validation, then approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. The later refinement request explicitly added R-01–R-06 before finalizing Phase 3; these are complete as of 26 December 2026. Phase 4, remote creation, pushes and deployment remain unauthorized.

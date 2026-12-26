@@ -10,14 +10,13 @@ export default function Header() {
       <Container className="header-inner">
         <a href="#home" className="brand">
           {profile.name}
-          <span>.</span>
         </a>
-        <nav className="desktop-navigation" aria-label="Primary navigation">
+        <nav className="desktop-navigation" aria-label="Primary navigation" data-scrollspy>
           {navigation.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={link.href === '#home' ? 'home-link' : undefined}
+              aria-current={link.href === '#home' ? 'location' : undefined}
             >
               {link.label}
             </a>

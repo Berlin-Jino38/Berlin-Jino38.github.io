@@ -6,8 +6,16 @@ import Icon from '../ui/Icon';
 
 export default function MobileNavigation() {
   const [open, setOpen] = useState(false);
+  const [present, setPresent] = useState(false);
   const buttonRef = useRef(null);
   const navRef = useRef(null);
+
+  useEffect(() => {
+    if (open || !present) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = setTimeout(() => setPresent(false), reduced ? 0 : 200);
+    return () => clearTimeout(timer);
+  }, [open, present]);
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 768px)');
@@ -47,7 +55,10 @@ export default function MobileNavigation() {
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) setPresent(true);
+          setOpen(!open);
+        }}
       >
         <Icon name={open ? 'close' : 'menu'} />
       </button>
@@ -56,10 +67,19 @@ export default function MobileNavigation() {
         id="mobile-navigation"
         className="mobile-drawer"
         aria-label="Mobile navigation"
-        hidden={!open}
+        data-scrollspy
+        data-open={open}
+        aria-hidden={!open}
+        inert={!open}
+        hidden={!present}
       >
         {navigation.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <a
+            key={link.href}
+            href={link.href}
+            aria-current={link.href === '#home' ? 'location' : undefined}
+            onClick={() => setOpen(false)}
+          >
             {link.label}
           </a>
         ))}
