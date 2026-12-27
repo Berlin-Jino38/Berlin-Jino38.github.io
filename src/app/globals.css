@@ -824,10 +824,14 @@ section[id],
   align-items: flex-start;
   gap: 8px;
 }
-.contact-actions > p {
+.contact-actions > p,
+.contact-phone {
   font-size: 14px;
   line-height: 22px;
   color: var(--color-on-surface-variant);
+}
+.contact-phone {
+  min-height: 44px;
 }
 .contact-actions .icon {
   color: var(--color-accent);

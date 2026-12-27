@@ -4,6 +4,7 @@ export const profile = {
   experience: '3+ Years of Professional Experience',
   location: 'Kanyakumari, Tamil Nadu, India',
   email: 'berlinjino55@gmail.com',
+  phone: { display: '+91 63839 46523', href: 'tel:+916383946523' },
   portrait: {
     src: '/images/berlin-jino-800.webp',
     srcSet: [320, 400, 640, 800, 1091]

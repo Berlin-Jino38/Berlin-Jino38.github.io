@@ -1,19 +1,21 @@
 # 14 — Phase 3 implementation
 
+Historical phase report. Its results and limitations describe that phase, not the current release. See [19](19-phase-7-production-deployment.md) for production and post-launch status.
+
 Status: **Phase 3 implementation and owner-requested refinements complete**, 26 December 2026. Current evidence is in [15 — Phase 3 refinements](15-phase-3-refinements.md): consistent name, scroll spy/clean URLs, corrected projects, local identity/social assets, SEO/JSON-LD/robots foundation, one-time motion and **23/23 Chromium tests**. Production URL configuration remains deferred. Phase 4, remote creation, pushes and deployment are not authorized.
 
-This document retains the initial 25 December implementation record below. Its original URL availability, native hash navigation, single-client-component description and 14-test result are historical. The refinement report supersedes those details and updates the review preview process to `.cache/refinements/preview-process.json`. Current seven-width/full-page/top screenshots are regenerated at the paths below; focused reference-comparison images remain the initial capture.
+The production export was served locally for this phase. Tests own port 4173; stop only a verified project preview before running them. Detailed process diagnostics are excluded from public documentation.
 
 ## Local preview and review assets
 
-Working local preview: **http://127.0.0.1:4173/**. It serves the production `out/` export, not a Next.js runtime. A hidden background process was started and its actual HTTP 200 response and portfolio markup verified. Local process record: `.cache/phase3/preview-process.json`; logs: `.cache/phase3/preview.stdout.log` and `.cache/phase3/preview.stderr.log`. Stop only the PID in that record when finished reviewing. Automated Playwright tests own port 4173 and intentionally refuse to reuse an existing server, so stop this review process before rerunning them.
+The production export was served locally for this phase. Tests own port 4173; stop only a verified project preview before running them. Detailed process diagnostics are excluded from public documentation.
 
 Primary visual review:
 
-- [Desktop full page, 1440 px](../.cache/phase3/screenshots/portfolio-1440.png) · [desktop top](../.cache/phase3/screenshots/portfolio-1440-top.png)
-- [Tablet full page, 768 px](../.cache/phase3/screenshots/portfolio-768.png) · [tablet top](../.cache/phase3/screenshots/portfolio-768-top.png)
-- [Mobile full page, 390 px](../.cache/phase3/screenshots/portfolio-390.png) · [mobile top](../.cache/phase3/screenshots/portfolio-390-top.png)
-- [Professional project cards](../.cache/phase3/screenshots/portfolio-1440-projects.png) · [independent project](../.cache/phase3/screenshots/portfolio-1440-independent.png) · [mobile contact](../.cache/phase3/screenshots/portfolio-390-contact.png)
+- Desktop full page, 1440 px (local evidence, excluded from Git) · desktop top (local evidence, excluded from Git)
+- Tablet full page, 768 px (local evidence, excluded from Git) · tablet top (local evidence, excluded from Git)
+- Mobile full page, 390 px (local evidence, excluded from Git) · mobile top (local evidence, excluded from Git)
+- Professional project cards (local evidence, excluded from Git) · independent project (local evidence, excluded from Git) · mobile contact (local evidence, excluded from Git)
 
 Screenshots and reports are local review artifacts in ignored `.cache/`; they are not committed or deployed. Links work in this workspace; a fresh checkout must generate the artifacts again.
 
@@ -140,7 +142,7 @@ Sources: [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrot
 
 Work is on `development`; `main` remains the initialization baseline. No remote exists and nothing has been pushed or deployed. Source, license notices and maintained documentation are included in the local Phase 3 commit; caches, screenshots, reports, source reference copies and generated output are excluded. Final branch/working-tree status is verified after committing the completion documentation.
 
-Release remains blocked by the missing approved résumé and outstanding later-phase acceptance work. Firefox/WebKit need a verified supported host. LinkedIn needs manual verification and displayed project URLs need release rechecks using the amended action policy. SEO/social metadata, favicon, robots and Person/WebSite/ProfilePage foundation are now complete in [15](15-phase-3-refinements.md); production URLs/sitemap remain deferred in the [release checklist](09-deployment-guide.md#pending-production-seo-configuration). Comprehensive accessibility and measured performance targets remain outstanding. This UI preview is not a public release or a claim of WCAG conformance/Lighthouse scores.
+Release remains blocked by the missing approved résumé and outstanding later-phase acceptance work. Firefox/WebKit need a verified supported host. LinkedIn needs manual verification and displayed project URLs need release rechecks using the amended action policy. SEO/social metadata, favicon, robots and Person/WebSite/ProfilePage foundation are now complete in [15](15-phase-3-refinements.md); production URLs/sitemap remain deferred in the [release checklist](09-deployment-guide.md#production-seo-configuration). Comprehensive accessibility and measured performance targets remain outstanding. This UI preview is not a public release or a claim of WCAG conformance/Lighthouse scores.
 
 ## Proposed Phase 4 plan — not started
 
@@ -149,5 +151,3 @@ Release remains blocked by the missing approved résumé and outstanding later-p
 3. Review generated font/image/JavaScript delivery and layout stability, prioritization and cache behavior; optimize only measured needs without changing the approved appearance or introducing tracking.
 4. Extend accessibility automation/manual keyboard, zoom/reflow, contrast and assistive-technology checks; resolve findings and verify supported browser coverage.
 5. Repeat content/privacy/dependency review and project availability checks, integrate only the owner's later-approved public résumé, and prepare the subsequent comprehensive test/release candidate without publication.
-
-Stop after Phase 3 and wait for explicit Phase 4 authorization.

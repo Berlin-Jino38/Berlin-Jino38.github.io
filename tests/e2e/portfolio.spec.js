@@ -41,6 +41,12 @@ async function completeContent(page) {
     for (const label of group.items)
       await expect(page.locator('#skills').getByText(label, { exact: true })).toBeVisible();
   }
+  const phone = page.locator('#contact a[href^="tel:"]');
+  await expect(phone).toBeVisible();
+  await expect(phone).toHaveText(profile.phone.display);
+  await expect(phone).toHaveAttribute('href', profile.phone.href);
+  await expect(phone).toHaveAccessibleName(`Call ${profile.name} at ${profile.phone.display}`);
+  expect((await phone.boundingBox()).height).toBeGreaterThanOrEqual(44);
 }
 
 test('sections, anchors, project ownership, public links and resume actions', async ({ page }) => {
@@ -105,7 +111,26 @@ test('sections, anchors, project ownership, public links and resume actions', as
   await expect(page.getByRole('link', { name: 'Download Resume', exact: true })).toHaveCount(3);
   for (const link of await page.getByRole('link', { name: 'Download Resume', exact: true }).all())
     await expect(link).toHaveAttribute('href', profile.resume.href);
-  await expect(page.locator('a[href^="tel:"], a[href*="placeholder"], form')).toHaveCount(0);
+  await expect(page.locator('a[href*="placeholder"], form')).toHaveCount(0);
+  const phone = page.locator('a[href^="tel:"]');
+  await expect(phone).toHaveCount(1);
+  expect(profile.phone.href).toMatch(/^tel:\+91\d{10}$/);
+  expect(profile.phone.display.replace(/\s/g, '')).toBe(profile.phone.href.slice(4));
+  await phone.evaluate((element) => {
+    element.addEventListener('click', (event) => {
+      element.dataset.activation = event.defaultPrevented ? 'blocked' : 'native';
+      event.preventDefault(); // Observe native activation without launching an external dialer.
+    });
+  });
+  await phone.click();
+  await expect(phone).toHaveAttribute('data-activation', 'native');
+  await phone.evaluate((element) => delete element.dataset.activation);
+  await phone.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(phone).toBeFocused();
+  await expect(phone).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Enter');
+  await expect(phone).toHaveAttribute('data-activation', 'native');
   await expect(page.getByText('Senior Software Developer', { exact: true })).toHaveCount(0);
   for (const link of profile.socialLinks)
     await expect(page.locator('#contact').locator(`a[href="${link.href}"]`)).toBeVisible();

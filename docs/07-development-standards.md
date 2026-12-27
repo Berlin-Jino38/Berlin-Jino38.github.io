@@ -1,10 +1,10 @@
 # 07 — Development standards
 
-Status: approved standards. Phase 3 UI is authorized and complete; Phase 4 and publication are not. Exact initialization configuration and results are in [13](13-phase-2-initialization.md).
+Status: Current development standards. See [19](19-phase-7-production-deployment.md) for release status.
 
-## Authorization and documentation
+## Scope and documentation
 
-The user approved the plan, D-01–D-06 and Phase 2 results, then authorized Phase 3 UI with preserved versions/configuration. Implementation and Chromium checks are complete on development. Stop before Phase 4; do not create a remote, push or deploy. Approval history is in [11](11-implementation-plan.md).
+Preserve the architecture, design decisions and pinned versions. Document changes and actual checks; prepare a reviewable result before publication.
 
 Maintain requirements, content, design decisions, progress and test results with each material change. Record the reason and consequences of architecture changes. Minor engineering choices can be made within approved scope; major design, architecture, privacy or scope changes require user review.
 
@@ -26,7 +26,7 @@ Use mobile-first adaptations with approved breakpoint/composition changes. Fix i
 
 Use [04](04-content-specification.md) as the approved-content ledger once reviewed. Correct reference placeholders using supplied public data; do not invent facts, business outcomes, technology labels or URLs. Preserve team context. Review changes to résumé, metadata, structured data, asset names and repository documents for private information.
 
-An approved public résumé is required before release. Other PDFs in the user's Downloads folder are not publication authorization. Do not copy private documents into the repository as temporary working files. Keep local absolute input paths out of public application output.
+An approved public résumé is required before release. Other local PDFs are not publication inputs. Do not copy private documents into the repository as temporary working files. Keep local absolute input paths out of public application output.
 
 ## Dependencies and tooling
 
@@ -34,7 +34,7 @@ At initialization, check current stable package releases, peer dependencies, Nod
 
 Use ESLint flat configuration with Next.js/React accessibility guidance and Prettier for formatting. Proposed formatting: two spaces, semicolons, single quotes, trailing commas where supported and 100-character print width. These are minor conventions; actual formatted output may wrap prose and markup differently without changing content.
 
-Available script definitions are centralized in [package.json](../package.json) and documented in [README](../README.md). They cover dev/build/static preview, explicit lint/format, Playwright discovery/installation/smoke and approved portrait conversion. Lighthouse and axe are deferred until needed by an authorized testing phase. Preview serves `out/` without SPA fallback. Development conveniences must not silently publish or enable tracking.
+Available script definitions are centralized in [package.json](../package.json) and documented in [README](../README.md). They cover dev/build/static preview, explicit lint/format, Playwright discovery/installation/testing and approved portrait conversion. Reuse the historical Lighthouse baseline when no performance-affecting changes require new measurement; run accessibility checks for UI changes. Preview serves `out/` without SPA fallback. Follow the main-push release policy in [09](09-deployment-guide.md); development validation must not publish or enable tracking.
 
 Windows observation: `npm.ps1` is blocked by execution policy. Use `npm.cmd` and `npx.cmd`; do not weaken system execution policy. No Python dependency is needed for this project.
 

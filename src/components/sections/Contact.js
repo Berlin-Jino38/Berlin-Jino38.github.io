@@ -27,6 +27,14 @@ export default function Contact() {
               <Icon name="location" />
               {profile.location}
             </p>
+            <a
+              className="icon-label contact-phone"
+              href={profile.phone.href}
+              aria-label={`Call ${profile.name} at ${profile.phone.display}`}
+            >
+              <Icon name="phone" />
+              <span>{profile.phone.display}</span>
+            </a>
             <ResumeAction />
           </div>
         </div>

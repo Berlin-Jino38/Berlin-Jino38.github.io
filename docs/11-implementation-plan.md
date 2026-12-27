@@ -1,6 +1,6 @@
 # 11 — Implementation plan
 
-Status: **Phase 5 approved; Phase 6 release preparation and authorized Git identity cleanup complete for owner review** on 26 December 2026. Workflow/gate/packaging checks, the replacement candidate and exact future release steps are in [18](18-phase-6-release-preparation.md). The approved 99-test/measurement evidence in [17](17-phase-5-testing.md) is retained; application files are unchanged. Development remains active; main's file tree is unchanged and its identity-only replacement commit is recorded. Stop here: production merge, remote creation, pushing, deployment and Phase 7 require explicit approval.
+Status: Initial production deployment and all ten manual production checks are reported complete. Post-launch refinements are prepared on development; this updated version has not been deployed. See [19](19-phase-7-production-deployment.md) for historical results, current validation and remaining verification.
 
 ## Review decisions
 
@@ -55,7 +55,7 @@ These refinements are implemented and verified in [15](15-phase-3-refinements.md
 | Validate document links, required coverage and absence of application changes | Complete: 14 Markdown files, 45 local links/fragments, 16 functional IDs, 13 planned test IDs, seven viewport widths; no unexpected workspace files; source fingerprints unchanged |
 | Obtain owner review and development approval                                  | Complete: documentation/architecture/plan approved; Phase 2 only authorized on 25 December 2026                                                                                    |
 
-## Phase 2 — Project initialization, authorized
+## Phase 2 — Project initialization
 
 1. Record authorized scope, approved reference decisions and remaining dependencies.
 2. Initialize local Git with main/development branches, preserving all documentation and user changes. Add ignore rules before staging anything. Do not create a remote or push.
@@ -64,19 +64,19 @@ These refinements are implemented and verified in [15](15-phase-3-refinements.md
 5. Configure static export, local preview, formatting/lint scripts, build-time metadata paths and Playwright JavaScript setup.
 6. Establish data/component directories and approved asset handling, without adding unapproved/private files.
 
-Exit evidence: clean locked installation, documented exact versions/security review, minimal static export, dev/preview startup, lint/format and browser smoke results, main/development branches and final status. Report actual failures or limitations. Stop at the Phase 2 exit; Phase 3 requires explicit approval.
+Exit evidence: clean locked installation, documented exact versions/security review, minimal static export, dev/preview startup, lint/format and browser smoke results, main/development branches and final status. Report actual failures or limitations.
 
-Completion: the initialization requirements are fulfilled; exact versions, configuration, folder tree, validation commands/results, known browser limitations, security audits and local Git evidence are in [13](13-phase-2-initialization.md). Chromium provides the successful minimal smoke test. The full three-engine attempt had Firefox/WebKit launch failures, retained as outstanding platform checks. No Phase 3 UI or publication work has started.
+Completion: the initialization requirements are fulfilled; exact versions, configuration, folder tree, validation commands/results, known browser limitations, security audits and local Git evidence are in [13](13-phase-2-initialization.md). Chromium provides the successful minimal smoke test. The full three-engine attempt had Firefox/WebKit launch failures, retained as outstanding platform checks. Phase 3 UI and publication had not started at that point.
 
-## Phase 3 — Implementation, approved and completed
+## Phase 3 — Implementation, completed
 
 Implement content modules and shared primitives first, then header/mobile disclosure, hero, About/education/location, experience, six professional project cards, prominent independent project, skills, contact and footer. Preserve contribution accuracy and approved order. Integrate portrait only using approved fit. Integrate the résumé only after explicit selection/privacy review; use no active broken action meanwhile.
 
 Check reference compositions at 390/768/1440 during development and adapt the other required widths. Establish visible focus, skip navigation, anchor offsets, menu keyboard behavior and reduced-motion support as part of the components. No backend, runtime APIs or tracking.
 
-Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, NearShop has no external action, Orange uses its verified replacement, and Firefox/WebKit remain open. Stop for Phase 4 approval.
+Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, NearShop has no external action, Orange uses its verified replacement, and Firefox/WebKit remain open.
 
-## Phase 4 — Optimization, authorized 26 December 2026
+## Phase 4 — Optimization
 
 Measure the current static export before changes, then optimize demonstrated issues. Run three Lighthouse measurements for each mobile/desktop default profile before and after; report medians against the requested 95+ scores, LCP ≤2.5s, CLS ≤0.1 and TBT ≤200ms. Investigate reveal/card flicker, retain once-only animation, reduced motion, visible no-JavaScript content, stable scroll spy and clean URLs. Generate responsive portrait WebPs without cropping or retouching, review fonts/client bundles and preserve design and stack versions.
 
@@ -86,25 +86,25 @@ The supplied résumé was reviewed for readability, basic PDF accessibility and 
 
 Run lint, format, production export, the existing Chromium suite plus focused motion/download/SEO regressions, all seven widths, asset/console checks and npm audit. Retain Firefox/WebKit host limitations for Phase 5. Record commands, actual results, asset sizes, Git status and remaining blockers in [16](16-phase-4-optimization.md), restore the local preview and stop for review.
 
-Completion: production export, lint, 31 Chromium tests, all seven widths, scoped accessibility/SEO/asset/download checks and 12 Lighthouse runs passed. Mobile/desktop performance medians improved 70/97 → 99/100; LCP, CLS and TBT meet targets. The supplied older PDF is downloadable unchanged under the owner's explicit exception. Production-origin SEO is complete locally; external sharing and supported-host Firefox/WebKit remain pending. Exact evidence and local preview are in [16](16-phase-4-optimization.md). Stop for Phase 5 approval.
+Completion: production export, lint, 31 Chromium tests, all seven widths, scoped accessibility/SEO/asset/download checks and 12 Lighthouse runs passed. Mobile/desktop performance medians improved 70/97 → 99/100; LCP, CLS and TBT meet targets. The supplied older PDF is downloadable unchanged under the owner's explicit exception. Production-origin SEO is complete locally; external sharing and supported-host Firefox/WebKit remain pending. Exact evidence and local preview are in [16](16-phase-4-optimization.md).
 
-## Phase 5 — Testing, authorized 26 December 2026
+## Phase 5 — Testing
 
 Execute [08](08-testing-strategy.md) against the final production export, reusing existing scripts/configurations/suites and Phase 4 evidence. Cover all tests, seven widths, navigation/motion, keyboard/reduced motion, axe, approved résumé/PDF integrity, links/content/SEO/assets, runtime errors, security/privacy and static Pages compatibility. Attempt Firefox/WebKit on a supported available host without repeated identical launch failures; defer unresolved engine validation to CI during Phase 6. Reuse Phase 4 Lighthouse measurements if no performance-affecting changes occur.
 
 Fix confirmed defects only; no redesign/refactoring/features or stack upgrades. Record actual commands/results, fixes and limitations in [17](17-phase-5-testing.md), with detailed reports ignored locally. The supplied unchanged résumé is explicitly approved; validate its recorded hash rather than importing its content. NearShop never has a website action; recheck Orange's approved replacement and other displayed destinations. Production OG previews/live-origin validation remain pending deployment.
 
-Completion: all 99 final tests pass across three engines, all seven sizes pass, axe has zero violations in ten states, and the approved PDF/SEO/assets/security checks pass. Both accessible-name and Firefox scroll-spy defects are fixed. Lighthouse confirmation medians meet targets; initial misses and host variance are retained. Exact commands, browser-host resolution and manual/live limits are in [17](17-phase-5-testing.md). Stop after Phase 5 and await explicit Phase 6 approval. No workflow/remote/push/deployment is authorized.
+Completion: all 99 final tests pass across three engines, all seven sizes pass, axe has zero violations in ten states, and the approved PDF/SEO/assets/security checks pass. Both accessible-name and Firefox scroll-spy defects are fixed. Lighthouse confirmation medians meet targets; initial misses and host variance are retained. Exact commands, browser-host resolution and manual/live limits are in [17](17-phase-5-testing.md). No workflow/remote/push/deployment is authorized.
 
-## Phase 6 — Release preparation, authorized 26 December 2026
+## Phase 6 — Release preparation
 
 Prepare GitHub Actions validation/deployment workflow and document current reviewed action pins. Test workflow logic as far as possible locally without publication. Review intended public files/history, content, résumé, assets and licenses. Verify root-path deployment assumptions. Prepare a reviewable release candidate with commit/artifact identity, screenshots, test/audit results and exact proposed remote/push/deploy actions.
 
 Completion: manually gated Pages workflow prepared with exact Node/npm and immutable action pins; local actionlint, shell/permission/authorization, artifact/404/SEO and public-candidate checks recorded in [18](18-phase-6-release-preparation.md). Approved application/evidence and supplied PDF remain unchanged. The reviewable candidate stays on development. Main is not merged; no remote, push, deployment or Phase 7 execution occurs. Stop for explicit deployment approval and outstanding manual/settings review.
 
-## Phase 7 — Deployment, separately authorized
+## Phase 7 — Production deployment and post-launch refinements
 
-After explicit authorization, create or integrate the approved remote repository, push reviewed commits, configure Pages/Actions/environment protections, deploy the tested `out/` artifact and verify the live site. Record deployment identity, live checks and rollback reference. Obtain approval for any future standing automatic-publication policy.
+The owner reports successful initial GitHub Pages deployment and all ten manual production checks complete. Post-launch work adds the designated contact number, main-push deployment after validation, public documentation cleanup and final reporting. Preserve historical test evidence, document new checks separately and do not describe the changed version as deployed. See [19](19-phase-7-production-deployment.md).
 
 ## Risks and release blockers
 
@@ -120,12 +120,6 @@ After explicit authorization, create or integrate the approved remote repository
 | Public privacy exposure                        | Owner + implementer | Review selected assets, source, docs, metadata and history before any push                                   |
 | Deployment without consent                     | Implementer         | Separate release gate and restricted workflow; no current external mutations                                 |
 
-## Definition of completion and approval record
+## Definition of completion
 
-Phase 1 documentation and input analysis are complete and were explicitly approved on 25 December 2026. Phase 2 completion is recorded in [13](13-phase-2-initialization.md), including executed checks and limitations.
-
-The full project is complete only when the approved design/content, responsive behavior, verified links/résumé, static production build, executed tests/audits, documentation, privacy review, approved deployment and live verification satisfy the brief. No later-phase completion is claimed.
-
-Approval record: on 25 December 2026 the user approved Phase 1 documentation, architecture, plan and D-01–D-06, with the natural-ratio portrait container and no secondary designation label. The user authorized Phase 2 initialization/validation, then approved Phase 2 and authorized Phase 3 UI, validation, screenshots and local preview. The later refinement request added R-01–R-06, completed 26 December 2026. Phase 3 approval authorized Phase 4, production-origin SEO and scoped regression/Lighthouse checks. A subsequent reply explicitly authorized unchanged download of the supplied old PDF after privacy/content issues were flagged; no PDF-derived portfolio changes are authorized. Phase 4 approval authorized Phase 5 comprehensive testing, evidence reuse and confirmed-defect fixes. The latest request approves Phase 5 and authorizes Phase 6 release preparation only, including the locally prepared workflow and release instructions. Production merge, remote creation, public pushing/deployment and Phase 7 remain unauthorized.
-
-The subsequent owner request explicitly authorizes resolving the workplace-email history blocker using the updated repository-local identity, with a recoverable private external backup first. That narrow cleanup preserves existing trees/messages/timestamps/branch relationships and local/global Git configuration, updates release records and leaves a clean development working tree. No application retesting is required because application files are unchanged. This authorization does not include a branch merge, remote creation, push, deployment or Phase 7.
+The initial delivery is reported deployed and manually verified. Each later version is complete only after accurate content, accessible responsive behavior, static build, tests, privacy review, approved publication and live verification. Historical design decisions and phase evidence remain above; current post-launch results and limits are in [19](19-phase-7-production-deployment.md).

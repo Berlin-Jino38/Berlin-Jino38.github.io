@@ -1,6 +1,6 @@
 # 06 — Technical architecture
 
-Status: architecture approved 25 December 2026; Phase 2 foundation initialized, with its inventory in [13](13-phase-2-initialization.md). Phase 3 sections/components/content/assets are implemented in [14](14-phase-3-implementation.md), with navigation, identity, SEO and motion refinements in [15](15-phase-3-refinements.md). Production-dependent SEO and workflows remain future work. Remote/push/deployment actions are not authorized.
+Status: Implemented static architecture. Initialization details remain in [13](13-phase-2-initialization.md); current production and post-launch status is in [19](19-phase-7-production-deployment.md).
 
 ## Architecture and rendering
 
@@ -34,7 +34,7 @@ This is the approved complete-project target, not a claim that all metadata/work
 
 ```text
 portfolio/
-  .github/workflows/deploy.yml       # added only during authorized implementation
+  .github/workflows/deploy.yml       # validation and Pages deployment
   docs/                             # current documentation and evidence
   public/
     images/                         # approved portrait/WebP and share image
@@ -104,12 +104,12 @@ Do not maintain independent desktop/mobile data sets that can lose facts or drif
 
 Phase 2 configures static-compatible `next/image` with `unoptimized`; the approved lossless WebP is prepared locally. Do not use the default runtime optimizer or an external image service. Phase 3 integrated the natural-ratio portrait with explicit dimensions/sizes and licensed local WOFF2 files. No remote font requests occur. Initialization-only statements above are historical; current implementation evidence is in 14.
 
-Person/WebSite/ProfilePage JSON-LD is generated from approved modules and safely serialized. Metadata API supplies URL-independent fields and local browser/Apple icons. While the origin is unset, local image meta tags use root-relative paths directly to prevent Next.js from inventing localhost URLs; once approved, the helper supplies absolute images/canonical/Open Graph URL through the Metadata API. `robots.js` uses `force-static` and exports allow-all rules without a sitemap reference. The sitemap helper is ready, but no sitemap route or empty/placeholder sitemap is published. The production checklist records the deferred route/reference and structured-data URLs. See [15](15-phase-3-refinements.md).
+Person/WebSite/ProfilePage JSON-LD is generated from approved modules and safely serialized. The Metadata API supplies canonical, Open Graph and absolute image URLs using the production origin in `src/lib/site.js`, alongside local browser/Apple icons. Static robots and sitemap routes export the production sitemap reference and single canonical page. The earlier URL-independent foundation is historical in [15](15-phase-3-refinements.md); completed production metadata is recorded in [16](16-phase-4-optimization.md).
 
 Expected user-site origin is `https://berlin-jino38.github.io/`, so `basePath` is empty and no repository-name asset prefix is needed. Set no custom domain. If the repository or hosting path changes, review base path, canonical, sitemap, font/image/document paths and all export tests before publication. Never use local disk paths in public markup.
 
 ## Continuous integration and security boundaries
 
-Plan a validation/build job with read-only repository access: locked install, explicit lint/format, production export, static preview, browser tests and audit evidence. A separate approved deployment job consumes that exact artifact, uses `pages: write` and `id-token: write`, and targets the `github-pages` environment. Branch/environment protections and a manual release gate prevent unapproved publication. Recheck current official action releases and pin reviewed immutable commits when implementation begins.
+The validation/build job has read-only repository access: locked install, explicit lint/format, dependency audit, production export guards, static preview and all three browser engines. Development pushes validate only; main pushes deploy automatically after successful validation. A separate deployment job consumes that exact artifact, uses only `pages: write` and `id-token: write`, and targets the main-restricted `github-pages` environment. Immutable action pins and non-cancelling main/deployment concurrency preserve release controls. Pull requests and manual runs validate only. See [09](09-deployment-guide.md) for the full policy and repository-setting checks.
 
 No secrets belong in client code. Static export cannot implement custom runtime headers; document only headers actually supported and verified at the destination. Publication authorization is defined in [09](09-deployment-guide.md).

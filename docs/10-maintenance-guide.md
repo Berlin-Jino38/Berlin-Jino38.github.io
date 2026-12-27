@@ -37,3 +37,7 @@ For broken assets or layout regressions, reproduce against the static export and
 A contact form, CMS, authentication, database, analytics, AI integration, custom domain or hosting migration is a scope change requiring a new architecture/privacy review and authorization. Historical analytics work in a project description does not authorize portfolio tracking.
 
 Keep the README, deployment assumptions and AGENTS.md current after approved changes. Record what was actually deployed and measured rather than carrying forward stale success claims.
+
+## Post-launch releases
+
+Develop on development and review changes before publication. Development pushes validate; main pushes automatically validate and deploy the exact tested export. Follow [09](09-deployment-guide.md) for release, live verification and history-preserving rollback. Keep only the designated contact number in profile data; verify replacement résumé bytes and update the workflow hash after review. Retain detailed diagnostics outside public documentation and distinguish historical measurements from new checks. Current production and refinement status is in [19](19-phase-7-production-deployment.md).

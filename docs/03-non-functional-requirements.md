@@ -1,6 +1,6 @@
 # 03 — Non-functional requirements
 
-Status: approved implementation and release criteria. Current Phase 3 refinement/functional/responsive checks are in [15](15-phase-3-refinements.md); initial results remain in [14](14-phase-3-implementation.md). Full performance/accessibility audits remain deferred; no scores or conformance are asserted. Initialization history is in [13](13-phase-2-initialization.md).
+Status: Current implementation and release criteria. Historical performance/accessibility results remain in [16](16-phase-4-optimization.md) and [17](17-phase-5-testing.md). Current production and post-launch validation is in [19](19-phase-7-production-deployment.md).
 
 ## NFR-01 — Static architecture and maintainability
 
@@ -34,13 +34,13 @@ Serve local WebP portrait variants without altering appearance or proportions, e
 
 Use the title `Berlin Jino | Full Stack Developer`. The owner's Phase 3 description is implemented: “Berlin Jino is a Full Stack Developer with 3+ years of professional experience in React.js, Next.js, Node.js, Express.js, Strapi, WordPress and API integration.” Keywords contain only relevant approved technologies/name/role.
 
-The owner's refinement explicitly defers production URL configuration until deployment approval. Keep `site.productionUrl` unset; do not publish the provisional destination or localhost in SEO. Current export includes title/description, author/robots, Open Graph and Twitter fields, root-relative local social-image paths, local favicon/Apple icons, static robots rules and semantic HTML/alt text. Canonical, Open Graph URL, absolute social images, URL-dependent structured data, sitemap.xml and the robots sitemap reference remain release tasks in [09](09-deployment-guide.md#pending-production-seo-configuration). Use build-time static metadata, avoiding runtime generation dependencies.
+The owner's refinement explicitly defers production URL configuration until deployment approval. Keep `site.productionUrl` unset; do not publish the provisional destination or localhost in SEO. Current export includes title/description, author/robots, Open Graph and Twitter fields, root-relative local social-image paths, local favicon/Apple icons, static robots rules and semantic HTML/alt text. Canonical, Open Graph URL, absolute social images, URL-dependent structured data, sitemap.xml and the robots sitemap reference remain release tasks in [09](09-deployment-guide.md#production-seo-configuration). Use build-time static metadata, avoiding runtime generation dependencies.
 
 Person JSON-LD may include name, public role, public location, email, profile URLs and education from approved data. Do not include phone, home address, unverified claims or private project details. Use Full Stack Developer as the public role without adding an official-designation label (approved D-04). Verify JSON validity, metadata URLs and exported assets. Do not submit to external indexing services without authorization.
 
 ## NFR-06 — Privacy and security
 
-The future repository is public. Publish no credentials, tokens, API keys, personal phone numbers, private documents, confidential client information or private source-repository links. David Welding Works must not expose personal relationships or its hosting provider in content, code, docs, asset metadata or Git history. Its public URL is permitted. Names of hosting tools remain permitted in the general skills section only.
+The repository is public. Publish no credentials, tokens, API keys, unapproved personal numbers, private documents, confidential client information or private source-repository links. David Welding Works must not expose personal relationships or its hosting provider in content, code, docs, asset metadata or Git history. Its public URL is permitted. Names of hosting tools remain permitted in the general skills section only.
 
 Review the explicitly selected résumé's text, metadata, annotations, attachments and links for sensitive material before copying it into `public/`. Never silently redact or publish an alternative. Ask for an approved public version if needed. Review portrait metadata and do not redistribute unnecessary embedded personal information.
 

@@ -1,14 +1,16 @@
 # 15 — Phase 3 refinements and SEO foundation
 
+Historical phase report. Its results and limitations describe that phase, not the current release. See [19](19-phase-7-production-deployment.md) for production and post-launch status.
+
 Status: **complete for review, 26 December 2026**. The owner requested these changes before finalizing Phase 3 and instructed continuation. This report amends the [initial implementation record](14-phase-3-implementation.md). The Midnight & Violet composition, complete approved content, portrait, static architecture and dependency versions are preserved. Phase 4, remote creation, pushes and deployment remain unauthorized.
 
 ## Local preview and screenshots
 
-Review **http://127.0.0.1:4173/**. The hidden local process serves the production `out/` export; HTTP 200 and updated portfolio markup were verified. Process identity and logs are in `.cache/refinements/preview-process.json`, `preview.stdout.log` and `preview.stderr.log`. Stop only the verified recorded process before rerunning Playwright, which owns port 4173 and refuses to reuse an existing server.
+Review **http://127.0.0.1:4173/**. The hidden local process serves the production `out/` export; HTTP 200 and updated portfolio markup were verified. Detailed diagnostics remain excluded from Git.
 
-- [Desktop, 1440 px](../.cache/refinements/screenshots/portfolio-1440.png) · [desktop top](../.cache/refinements/screenshots/portfolio-1440-top.png)
-- [Tablet, 768 px](../.cache/refinements/screenshots/portfolio-768.png) · [tablet top](../.cache/refinements/screenshots/portfolio-768-top.png)
-- [Mobile, 390 px](../.cache/refinements/screenshots/portfolio-390.png) · [mobile top](../.cache/refinements/screenshots/portfolio-390-top.png)
+- Desktop, 1440 px (local evidence, excluded from Git) · desktop top (local evidence, excluded from Git)
+- Tablet, 768 px (local evidence, excluded from Git) · tablet top (local evidence, excluded from Git)
+- Mobile, 390 px (local evidence, excluded from Git) · mobile top (local evidence, excluded from Git)
 
 Full-page screenshots were regenerated at all seven required widths, with reduced motion and loaded local fonts/images. The desktop/tablet/mobile top captures, final social image and 32 px BJ icon were visually inspected. Screenshot/report/cache/build artifacts remain ignored by Git. The original tests also retain their screenshot paths under `.cache/phase3/` for existing review links.
 
@@ -62,7 +64,7 @@ Person is nested as ProfilePage.mainEntity alongside a WebSite record in one val
 
 While the origin is unset, social image meta tags use the local root-relative path directly in the head. This avoids Next.js synthesizing a localhost absolute image URL. Once an origin is approved, the Metadata API helper supplies absolute sharing fields and those conditional relative tags cease to render. Relative images are a preview foundation; production sharing must be verified after the pending absolute URLs are configured.
 
-The [production SEO release checklist](09-deployment-guide.md#pending-production-seo-configuration) tracks origin/base path approval, canonical/OG URL, absolute sharing/portrait URLs, structured-data IDs, a static sitemap route, the robots sitemap reference and exported/live verification. No empty sitemap or placeholder domain is published; `/sitemap.xml` currently returns the expected 404.
+The [production SEO release checklist](09-deployment-guide.md#production-seo-configuration) tracks origin/base path approval, canonical/OG URL, absolute sharing/portrait URLs, structured-data IDs, a static sitemap route, the robots sitemap reference and exported/live verification. No empty sitemap or placeholder domain is published; `/sitemap.xml` currently returns the expected 404.
 
 Implementation references: [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), [static robots metadata](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [Schema.org ProfilePage](https://schema.org/ProfilePage), and the [owner-supplied Orange destination](https://orangecareplus.com/). These were consulted during implementation; no third-party code or site content was copied into the portfolio.
 
@@ -137,12 +139,11 @@ Final social-image prompt:
 Use case: ads-marketing. Asset type: production-ready Open Graph website social-sharing artwork for a developer portfolio. Landscape aspect 1200:630 (approximately 1.905:1), desired canvas 1200 by 630 pixels. Clean restrained Midnight & Violet identity. Midnight #101019 background, very subtle broad violet glow #241E3D near the right edge, lots of clean negative space. Large, crisp, high-contrast geometric sans-serif text inspired by Space Grotesk, left aligned with generous 90 pixel safe margins, visually centered vertically. Text verbatim on two lines: "Berlin Jino" and "Full Stack Developer". Name #F5F3FF very prominent, role #A78BFA smaller. A professional typographic composition, readable at thumbnail size. No trailing dot, no extra slogan or claims, no code snippets, no portrait or people, no logos, no UI/window frame, no watermark, no decorative objects.
 ```
 
-## Remaining blockers and next authorized gate
+## Historical remaining blockers
 
 - Approved public résumé PDF is still missing; disabled controls remain and release is blocked.
 - Production-origin SEO configuration and sitemap/reference are deferred as explicitly requested.
 - Firefox/WebKit require supported-host validation; LinkedIn requires manual verification and displayed destinations require a release recheck.
 - Later-phase measured performance/accessibility/comprehensive release checks and a fresh dependency advisory review remain open.
-- Publication and Phase 4 are not authorized. No remote was added, code pushed or site deployed.
 
-The proposed Phase 4 sequence is to measure the refined export, address demonstrated delivery/accessibility issues, verify browser coverage and refresh content/privacy/advisory checks. Integrate only an owner-approved résumé. Complete origin-dependent SEO when deployment configuration is approved, then prepare a reviewable release candidate under the later testing/release gates. **Stop here and wait for explicit Phase 4 approval.**
+The proposed Phase 4 sequence is to measure the refined export, address demonstrated delivery/accessibility issues, verify browser coverage and refresh content/privacy/advisory checks. Integrate only an owner-approved résumé. Complete origin-dependent SEO when deployment configuration is approved, then prepare a reviewable release candidate under the later testing/release gates.

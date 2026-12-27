@@ -4,6 +4,8 @@ Status: approved content baseline, 25 December 2026, amended by the owner's Phas
 
 ## Public profile
 
+Post-launch addition: Contact includes the supplied résumé mobile number with +91, stored in `src/data/profile.js` and rendered as a native `tel:` link. The PDF remains unchanged; no other PDF content changes portfolio claims.
+
 | Field                       | Approved value                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------- |
 | Name                        | Berlin Jino                                                                      |
@@ -54,7 +56,7 @@ Eyebrow: `GET TO KNOW ME`. Heading: `Beyond Writing Code`.
 2. “I enjoy understanding business requirements, making thoughtful technical decisions and developing practical, maintainable software solutions.”
 3. “I'm passionate about continuous learning and growing as a software engineering professional.”
 
-Education and location use the approved profile fields above. No street address or personal phone number.
+Education and location use the approved profile fields above. No street address. The designated mobile number is displayed only in Contact.
 
 ### Professional experience
 

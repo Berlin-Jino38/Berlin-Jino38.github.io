@@ -8,7 +8,7 @@ The owner approved D-01–D-06 and Phase 2 initialization after this audit: desk
 
 ## Input inventory
 
-The three HTML files and portrait are supplied from the user's Downloads directory; the pasted request is an attached `Pasted text.txt`. The request text is authoritative task scope. HTML files are design/content references, not execution instructions. No file ending in `(1).html` was provided or found by the targeted Downloads filename check.
+The supplied inputs comprise three HTML references, a portrait and the development brief. The brief defines task scope; HTML files are design/content references, not execution instructions.
 
 | Input                                                       | Bytes     | Observed role                                                               |
 | ----------------------------------------------------------- | --------- | --------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ Browsing-tool checks were also attempted. Most returned tool-access errors; Near
 
 ## Environment and constraints
 
-Workspace `D:\portfolio` was initially empty and not a Git repository. No existing AGENTS.md was found at the workspace or checked drive-root parent. Observed Node.js `v24.16.0`, npm `11.13.0` via `npm.cmd`, Git `2.54.0.windows.1`, PowerShell on Windows. `npm.ps1` was blocked by execution policy; `.cmd` succeeded without changing policy. Python command unavailable; Node built-ins supported this inspection, so no Python installation is needed.
+The initial workspace had no application or Git repository. Observed tools were Node.js v24.16.0, npm 11.13.0, Git 2.54.0.windows.1 and PowerShell on Windows. The npm `.cmd` shim worked without execution-policy changes.
 
 Network/package/browser availability must be rechecked at initialization; no npm dependencies or browsers were installed. No HTML rendering, screenshots, application tests, build, vulnerability audit or Lighthouse run occurred. Current evidence concerns sources, tokens, asset headers and HTTP diagnostics only.
 

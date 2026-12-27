@@ -6,19 +6,12 @@ on:
   pull_request:
     branches: [development, main]
   workflow_dispatch:
-    inputs:
-      deploy:
-        description: Deploy only after the owner explicitly approves this exact main commit
-        required: true
-        type: boolean
-        default: false
-      approved_commit:
-        description: Full 40-character approved main commit SHA (required for deployment)
-        required: false
-        type: string
-        default: ''
 
 permissions: {}
+
+concurrency:
+  group: portfolio-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   NEXT_TELEMETRY_DISABLED: '1'
@@ -36,15 +29,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check explicit deployment request
-        if: github.event_name == 'workflow_dispatch' && inputs.deploy
-        env:
-          APPROVED_COMMIT: ${{ inputs.approved_commit }}
-        run: |
-          test "${GITHUB_REPOSITORY,,}" = 'berlin-jino38/berlin-jino38.github.io'
-          test "$GITHUB_REF" = 'refs/heads/main'
-          test "$APPROVED_COMMIT" = "$GITHUB_SHA"
-
       - name: Check out the event commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -116,14 +100,12 @@ jobs:
           retention-days: 7
 
   deploy:
-    name: Deploy the explicitly approved main commit
+    name: Deploy validated main build
     needs: validate
     if: >-
-      github.event_name == 'workflow_dispatch' &&
-      inputs.deploy == true &&
+      github.event_name == 'push' &&
       github.repository == 'Berlin-Jino38/Berlin-Jino38.github.io' &&
-      github.ref == 'refs/heads/main' &&
-      inputs.approved_commit == github.sha
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

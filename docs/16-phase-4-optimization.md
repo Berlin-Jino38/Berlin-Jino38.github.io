@@ -1,10 +1,10 @@
 ﻿# 16 — Phase 4 optimization
 
-Date: 26 December 2026. Phase 3 was approved and Phase 4 explicitly authorized by the owner's pasted request. Work stays on `development`, preserving the Midnight & Violet design, approved portfolio copy, static architecture and exact project dependency versions. Phase 5 and publication are not authorized.
+Date: 26 December 2026. Phase 4 optimization preserved the Midnight & Violet design, portfolio copy, static architecture and existing dependency versions.
 
 ## Review preview
 
-Open **http://127.0.0.1:4173/**. The hidden local preview serves the production `out/` directory. Its identity is recorded in `.cache/phase4/preview-process.json`; logs are `preview.stdout.log` and `preview.stderr.log` in the same directory. Before future tests, verify that recorded PID's executable and command line still match this workspace's static server, then stop only that process. Playwright requires exclusive use of port 4173.
+Open **http://127.0.0.1:4173/**. The hidden local preview serves the production `out/` directory. Detailed diagnostics remain excluded from Git.
 
 Full-page screenshots were regenerated at 320, 375, 390, 768, 1024, 1440 and 1920 px in `.cache/phase3/screenshots/`. The 390/768/1440 top screenshots and the responsive portrait/social image were visually inspected. Reports, screenshots, caches and PDF inspection material remain ignored by Git.
 
@@ -107,7 +107,7 @@ Reproduction commands are `node .cache/phase4/lighthouse.mjs before` and `node .
 
 ## Executed regression evidence
 
-Commands select the existing portable runtime using `$env:PATH = "$PWD\.cache\runtime\node-v24.24.0-win-x64;$env:PATH"` and disable Next telemetry. No reinitialization, runtime upgrade or project dependency installation was performed. The framework's upgrade/feedback/agent-rule helpers remain disabled.
+Commands used the pinned Node/npm versions and disabled Next telemetry. No project dependency installation was performed; framework upgrade/feedback/agent-rule helpers remained disabled.
 
 | Check                                          | Actual result                                                                                                                                                                                              |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,7 +134,6 @@ The first sandboxed build hit `spawn EPERM`; the same build passed with approved
 - Firefox launch timeout and WebKit missing-host-library validation remain unchanged from [13](13-phase-2-initialization.md). These engines were not rerun; supported-host verification belongs to Phase 5.
 - Full screen-reader/WCAG/PDF accessibility certification, comprehensive release testing and release-time external destination checks are not claimed. LinkedIn still needs manual verification.
 - Actual deployed canonical/image/sitemap responses and external sharing previews remain pending deployment.
-- Phase 5, remote creation, pushes and public deployment require explicit authorization. No such actions were performed.
 
 ## Final review and Git state
 
@@ -142,6 +141,6 @@ Final explicit ESLint and Prettier checks passed. Reused documentation validatio
 
 The restored persistent preview returned HTTP 200 for `/`, the 50,684-byte PDF, the PNG, robots.txt and sitemap.xml, with the expected HTML/PDF/PNG/plain-text/XML MIME types. Evidence: `.cache/phase4/preview-http.json`. The recorded preview process is the pinned Node executable serving only this workspace's `out/` on loopback port 4173.
 
-Git remains on **development**, based on existing commit `e88e97b` (`feat: refine portfolio navigation and SEO foundation`). The final working tree has **18 modified tracked files and 10 new files**, with nothing staged. New files are this report, the explicitly approved PDF, five responsive WebPs, the responsive asset script, static sitemap route and focused regression tests. Modified files cover authorization/docs, social recompression, motion/portrait/download/SEO implementation and updated existing assertions. No new commit was made. `package.json`, `package-lock.json`, Next/Playwright configuration and the approved lossless portrait master are unchanged.
+Phase 4 retained the existing application history and recorded 18 modified and 10 new files. Build output, tools and detailed reports remained excluded from Git.
 
 Reviewed source changes contain no newly exposed phone text or confidential project details; the supplied unchanged PDF is the owner's explicit exception. Dependency/runtime files, private inspection outputs, build output, screenshots and test/audit logs are ignored. No remote is configured, and no remote creation, push, deployment or Phase 5 comprehensive testing occurred. **Phase 4 is complete for owner review; stop here.**
