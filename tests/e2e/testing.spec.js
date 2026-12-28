@@ -46,27 +46,35 @@ test('keyboard traversal keeps focus visible, reaches all controls and supports 
     const visited = new Set();
     for (let index = 0; index < expected; index++) {
       await page.keyboard.press('Tab');
-      const focus = await page.evaluate(() => {
-        const element = document.activeElement;
-        const rect = element.getBoundingClientRect();
-        const visibleTop = Math.max(0, rect.top);
-        const visibleBottom = Math.min(innerHeight, rect.bottom);
-        const x = Math.max(1, Math.min(innerWidth - 1, rect.left + rect.width / 2));
-        const ys = [visibleTop + 1, (visibleTop + visibleBottom) / 2, visibleBottom - 1];
-        return {
-          index: [...document.querySelectorAll('a, button')].indexOf(element),
-          name: element.getAttribute('aria-label') || element.textContent.trim(),
-          outline: getComputedStyle(element).outlineStyle,
-          unobscured:
-            visibleBottom > visibleTop &&
-            ys.some((y) => element.contains(document.elementFromPoint(x, y))),
-          hidden: Boolean(element.closest('[inert], [hidden]')),
-        };
-      });
+      const readFocus = () =>
+        page.evaluate(() => {
+          const element = document.activeElement;
+          const rect = element.getBoundingClientRect();
+          const visibleTop = Math.max(0, rect.top);
+          const visibleBottom = Math.min(innerHeight, rect.bottom);
+          const x = Math.max(1, Math.min(innerWidth - 1, rect.left + rect.width / 2));
+          const ys = [visibleTop + 1, (visibleTop + visibleBottom) / 2, visibleBottom - 1];
+          return {
+            index: [...document.querySelectorAll('a, button')].indexOf(element),
+            name: element.getAttribute('aria-label') || element.textContent.trim(),
+            outline: getComputedStyle(element).outlineStyle,
+            unobscured:
+              visibleBottom > visibleTop &&
+              ys.some((y) => element.contains(document.elementFromPoint(x, y))),
+            hidden: Boolean(element.closest('[inert], [hidden]')),
+          };
+        });
+      const focus = await readFocus();
       expect(focus.index, focus.name).toBeGreaterThanOrEqual(0);
       expect(focus.hidden, focus.name).toBe(false);
       expect(focus.outline, focus.name).toBe('solid');
-      expect(focus.unobscured, focus.name).toBe(true);
+      // WebKit can finish native keyboard scrolling after the Tab command returns.
+      await expect.poll(readFocus, { message: focus.name }).toMatchObject({
+        index: focus.index,
+        hidden: false,
+        outline: 'solid',
+        unobscured: true,
+      });
       visited.add(focus.index);
     }
     expect(visited.size).toBe(expected);

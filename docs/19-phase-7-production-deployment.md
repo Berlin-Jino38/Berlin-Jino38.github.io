@@ -77,6 +77,8 @@ Documentation is sanitized in place. No report is moved or deleted, and no Git h
 
 ## Final status and maintenance
 
+The subsequent [WebKit intermittency investigation](20-webkit-intermittency-investigation.md) records fresh targeted testing and distinguishes confirmed observations from unresolved root-cause hypotheses.
+
 The initial portfolio is reported deployed and manually verified. Local implementation and validation are complete. This update remains local pending review, publication and hosted/live verification. Preserve existing Windows engine limitations and do not interpret automated accessibility results as full WCAG or PDF conformance.
 
 For maintenance, use the pinned runtime and `npm ci`; review dependency advisories and action pins in dedicated updates. Keep contact data centralized, review replacement résumé content and update its workflow hash only with matching reviewed bytes. Retain failed WebKit traces and compare failures before drawing a root-cause conclusion. Recheck responsive content, keyboard navigation, downloads, production metadata and sharing after each release. Roll back through a reviewed revert and the normal validated main release process; preserve history.
