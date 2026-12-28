@@ -191,6 +191,8 @@ test('mobile disclosure supports keyboard, selection, Escape and resizing', asyn
   await expect(
     page.getByRole('navigation', { name: 'Primary navigation', exact: true }),
   ).toBeVisible();
+  // CSS visibility can update before the media-query listener closes the disclosure.
+  await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
