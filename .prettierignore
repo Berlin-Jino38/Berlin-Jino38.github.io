@@ -15,3 +15,5 @@ public/fonts/
 public/documents/
 *.log
 .env*
+# Google Search Console ownership verification
+/public/google0276a4692ef8cb59.html
