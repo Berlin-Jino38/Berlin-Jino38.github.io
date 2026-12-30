@@ -1,5 +1,7 @@
 # 09 — Deployment guide
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Initial production deployment and all ten manual production checks are reported complete. Post-launch refinements are prepared on development; this updated version has not been deployed. See [19](19-phase-7-production-deployment.md) for historical results, current validation and remaining verification.
 
 ## Destination and static artifact
@@ -13,8 +15,8 @@ Next.js configuration uses `output: 'export'`; `next build` produces `out/`. Use
 ## Local release preparation
 
 1. Complete the application and content against the approved requirements and reference decisions.
-2. Obtain an explicitly selected, privacy-reviewed public résumé; verify every résumé control opens/downloads it. Missing résumé blocks release.
-3. Repeat displayed project/profile URL checks and manually verify LinkedIn. Orange Insurance now uses the owner-approved https://orangecareplus.com/ (200 and intended Orange insurance/wellness identity verified during refinements); hide its action if unavailable at release. NearShop must retain its record/contributions with no external action regardless of availability. Do not restore that action based on a later availability check or invent replacement URLs.
+2. Keep the original restricted PDF private. Include only the reviewed replacement and verify its approved SHA-256, successful PDF response and all three downloads with/without JavaScript. Any future replacement needs separate review and matching data/test/workflow changes.
+3. Confirm every professional project has a generic business-domain name/identifier and no URL or website action. Repeat checks for the independent public project and profile links; manually verify LinkedIn.
 4. Run locked install, explicit lint/format checks, production build, Playwright, accessibility review and Lighthouse on the static export. Record results and limits in [08](08-testing-strategy.md).
 5. Inspect `out/` for expected metadata/assets and check that runtime image optimization, APIs, unapproved analytics and remote fonts/scripts are absent.
 6. Review prospective public source/assets/docs and Git history for secrets, unapproved personal numbers, private PDFs, confidential project details and unnecessary personal metadata. Confirm asset licenses and no unapproved code license has been assigned.
@@ -51,7 +53,7 @@ Workflow concurrency separates event/ref groups. Main runs are serialized withou
 
 ## Future release sequence
 
-1. Prepare and review changes on development; run lint, formatting, audit, production build and all three browser engines. Check the designated contact number, résumé hash, static assets and modified-file privacy.
+1. Prepare and review changes on development; run lint, formatting, audit, production build and all three browser engines. Check the designated contact number, approved resume actions and PDF bytes, static assets and modified-file privacy.
 2. After release approval, commit and push development; wait for successful hosted validation.
 3. Promote the reviewed change to main using the repository release process and push main. This push triggers production deployment after the same checks pass.
 4. In repository Settings → Pages, retain **GitHub Actions** as the publishing source. Restrict the `github-pages` environment to main. Review actual repository/environment rules before enabling the updated policy; any required reviewer still adds a manual gate and must be reconciled with the intended automatic release behavior. YAML does not prove settings are active.
@@ -60,7 +62,7 @@ Workflow concurrency separates event/ref groups. Main runs are serialized withou
 
 ## Live verification
 
-Check HTTPS response, root route and 404; all `_next` CSS/JS, images, fonts, icons and PDF; mobile/desktop navigation and anchor offsets; external destinations; valid résumé viewing/download; canonical/Open Graph/social metadata; robots/sitemap and Person JSON-LD. Check console/network errors and obvious layout regressions. Verify any claimed hosting headers directly; Next.js runtime header configuration cannot establish them on static Pages.
+Check HTTPS response, root route and 404; all `_next` CSS/JS, images, fonts and icons; mobile/desktop navigation and anchor offsets; permitted external destinations; enabled resume actions and HTTP 200/PDF MIME for the unchanged reviewed replacement; canonical/Open Graph/social metadata; robots/sitemap and Person JSON-LD. Confirm professional project identifiers/URLs remain absent. Check console/network errors and obvious layout regressions. Verify any claimed hosting headers directly; Next.js runtime header configuration cannot establish them on static Pages.
 
 Re-run relevant audits on the live site and record discrepancies from local lab measurements. Updating search-console ownership or submitting to indexing services is a separate authorized action, not implied by creating metadata.
 
@@ -68,4 +70,4 @@ Re-run relevant audits on the live site and record discrepancies from local lab 
 
 Retain the previous known-good commit/deployment identity. For a failed release, restore a reviewed known-good artifact/commit through the protected release process and verify it. Do not force-push or delete history as a routine rollback. For a privacy exposure, coordinate removal of public access and content, rotate any affected credentials and plan history cleanup explicitly; deleting the latest file alone is insufficient.
 
-Current refinements await review, publication and hosted/live verification. The updated workflow has not run on GitHub yet. Keep the supplied résumé unchanged until a reviewed replacement is available. Full assistive-technology and PDF conformance testing are not established by automated results.
+Current refinements await review, publication and hosted/live verification. The updated workflow has not run on GitHub yet. Keep the original restricted PDF privately unchanged and include only the reviewed replacement in the public build. Full assistive-technology and PDF conformance testing are not established by automated results.

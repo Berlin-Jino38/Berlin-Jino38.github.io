@@ -1,5 +1,7 @@
 # 10 — Maintenance guide
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: proposed operations for the future deployed site. No live deployment exists from this work.
 
 ## Content changes
@@ -26,7 +28,7 @@ Review dependency findings for actual exposure; do not blindly apply forced upgr
 
 Run targeted checks for small changes and the full release suite for framework/layout/navigation changes or a new release candidate. Update actual results in [08](08-testing-strategy.md), including failed/skipped checks and fixes. Keep reports/screenshots as local or CI artifacts outside Git; link their verified locations in the record.
 
-Repeat public URL checks before releases and when notified of failures. An outage is not permission to substitute a domain. Record status, redirects, date and manual destination identity. The latest owner amendment removes NearShop actions permanently while retaining content/URL records. Orange Insurance uses the approved replacement https://orangecareplus.com/; hide its action if unavailable. Any further replacement domain needs owner confirmation. LinkedIn bot restrictions require manual validation rather than claiming a broken profile.
+Professional project URLs and website actions are prohibited. Repeat only permitted public link checks before releases. Do not infer replacement destinations. The original résumé remains withheld pending separate replacement approval. LinkedIn bot restrictions require manual validation.
 
 Follow [09](09-deployment-guide.md). Until the user grants a standing publication policy, obtain explicit approval for public pushes/deployments. Prefer protected production releases of the tested artifact and retain the previous known-good commit for rollback.
 
@@ -40,4 +42,4 @@ Keep the README, deployment assumptions and AGENTS.md current after approved cha
 
 ## Post-launch releases
 
-Develop on development and review changes before publication. Development pushes validate; main pushes automatically validate and deploy the exact tested export. Follow [09](09-deployment-guide.md) for release, live verification and history-preserving rollback. Keep only the designated contact number in profile data; verify replacement résumé bytes and update the workflow hash after review. Retain detailed diagnostics outside public documentation and distinguish historical measurements from new checks. Current production and refinement status is in [19](19-phase-7-production-deployment.md).
+Develop on development and review changes before publication. Development pushes validate; main pushes automatically validate and deploy the exact tested export. Follow [09](09-deployment-guide.md) for release, live verification and history-preserving rollback. Keep only the designated contact number in profile data; review a replacement separately and coordinate availability, regression and workflow changes before enabling downloads. Retain detailed diagnostics outside public documentation and distinguish historical measurements from new checks. Current confidentiality status and validation are in [21](21-confidentiality-remediation.md).

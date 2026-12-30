@@ -1,5 +1,7 @@
 # 20 — WebKit intermittent failure investigation
 
+> Historical report: current confidentiality policy withholds the original résumé and all professional project URLs/actions. Earlier download/link evidence below is superseded. See [the remediation report](21-confidentiality-remediation.md) for current implementation and validation.
+
 Investigation started **27 December 2026**; follow-up finalized **28 December 2026**. Work is limited to `development`. No commit, push, merge, deployment or deployment-setting change is authorized or performed.
 
 ## Findings and implementation decision

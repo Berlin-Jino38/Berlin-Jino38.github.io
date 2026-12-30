@@ -1,5 +1,7 @@
 # 06 — Technical architecture
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Implemented static architecture. Initialization details remain in [13](13-phase-2-initialization.md); current production and post-launch status is in [19](19-phase-7-production-deployment.md).
 
 ## Architecture and rendering
@@ -94,7 +96,7 @@ This retains the brief's approved architecture. Phase 2 added project-local Play
 
 ## Content model and component boundaries
 
-`profile.js`: public identity, Full Stack Developer role, biography, education, contact destinations and résumé availability; no secondary official designation. `experience.js`: employer, dates and responsibilities. `projects.js`: stable IDs, names, categories, roles, descriptions, contribution groups, labels, original public URLs and separate action visibility. The refinement amendment removes NearShop actions unconditionally and replaces the Orange Insurance URL; release checks can hide an unavailable Orange action without erasing its record/content. Independent work also carries lifecycle/ownership. `skills.js`: ordered categories and item/icon mappings. `navigation.js`: labels and anchor IDs. All five modules are implemented in Phase 3 and consumed by server-rendered sections.
+`profile.js`: public identity, role, biography, education, contact destinations and reviewed resume download availability. `experience.js`: employer, dates and responsibilities. `projects.js`: generic business-domain IDs/names, categories, roles, descriptions, contribution groups and technology stacks; no professional project URLs or action records. Independent work retains its approved public URL and lifecycle/ownership. `skills.js` and `navigation.js` retain their existing roles.
 
 `site.js` centralizes title, description, keywords, the local social image and an intentionally null production URL. `seo.js` creates Metadata API/JSON-LD/robots/sitemap-ready records and rejects local/placeholder production configuration. Components do not fetch project websites at runtime. `ExternalLink` applies secure attributes; ResumeAction has no active anchor while the approved PDF is absent. MobileNavigation controls disclosure state and accessibility; PageInteractions is the second small client island for native clean-URL scrolling, scroll spy and one-time reveals. Seven section measurements are coalesced with requestAnimationFrame; IntersectionObserver handles reveals. Other content components remain server-rendered.
 

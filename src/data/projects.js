@@ -1,6 +1,4 @@
-// Latest owner corrections override earlier URL/category records.
-// NearShop's action remains removed regardless of future availability.
-// Other availability observations are point-in-time; recheck before release.
+// Professional work is described by business domain without client identifiers or URLs.
 export const projectsSection = {
   eyebrow: 'SELECTED WORK',
   heading: 'Professional Projects',
@@ -10,20 +8,20 @@ export const projectsSection = {
 
 export const professionalProjects = [
   {
-    id: '4labs',
-    name: '4Labs Technologies',
-    category: 'Corporate Website',
+    id: 'corporate-website',
+    name: 'Corporate Website',
+    category: 'INFORMATION TECHNOLOGY',
     role: 'Full Stack Development',
     icon: 'corporate',
     description:
-      'Developed a corporate website from the ground up alongside a development team, using Next.js for the frontend and Strapi as the backend content management system.',
+      'Contributed to the development of a corporate website alongside a development team.',
     contributionGroups: [
       {
         title: 'Key Contributions',
         items: [
           'Developed responsive frontend pages and reusable components.',
-          'Created and configured Strapi collection types and single types.',
-          'Implemented dynamic and static content management functionality.',
+          'Configured content management features in Strapi.',
+          'Implemented content management functionality.',
           'Integrated frontend pages with backend content APIs.',
           'Supported website maintenance and technical improvements.',
         ],
@@ -37,45 +35,31 @@ export const professionalProjects = [
       'Headless CMS',
       'API Integration',
     ],
-    website: {
-      url: 'https://4labsinc.com/',
-      showAction: true,
-      checkedAt: '2026-12-25',
-      status: 200,
-    },
   },
   {
-    id: 'nearshop',
-    name: 'NearShop',
-    category: 'E-commerce Platform',
+    id: 'e-commerce-platform',
+    name: 'E-commerce Platform',
+    category: 'RETAIL & E-COMMERCE',
     role: 'Frontend Development',
     icon: 'store',
-    description:
-      'Contributed to the modernization of an existing React-based e-commerce platform consisting of customer, seller and administrator portals.',
+    description: 'Contributed to the modernization of an existing React-based e-commerce platform.',
     contributionGroups: [
       {
         title: 'Key Contributions',
         items: [
-          'Revamped existing user interfaces across all three portals alongside the development team.',
+          'Revamped existing user interfaces alongside the development team.',
           'Reintegrated application data into the redesigned interfaces.',
           'Integrated GraphQL APIs.',
-          'Supported responsive and consistent user experiences across different user roles.',
+          'Supported responsive and consistent user experiences.',
         ],
       },
     ],
     technologies: ['React.js', 'JavaScript', 'GraphQL', 'CSS'],
-    website: {
-      url: 'https://nearshopz.com/',
-      showAction: false,
-      visibility: 'removed-by-owner',
-      checkedAt: '2026-12-25',
-      status: 502,
-    },
   },
   {
-    id: 'orange-insurance',
-    name: 'Orange Insurance',
-    category: 'Insurance Platform',
+    id: 'insurance-platform',
+    name: 'Insurance Platform',
+    category: 'INSURANCE SERVICES',
     role: 'Frontend & CMS Portal',
     icon: 'shield',
     description:
@@ -84,30 +68,24 @@ export const professionalProjects = [
       {
         title: 'Key Contributions',
         items: [
-          'Developed insurance policy listing pages.',
-          'Developed policy comparison interfaces.',
+          'Developed listing interfaces.',
+          'Developed comparison interfaces.',
           'Created static website pages.',
-          'Independently developed the complete CMS administration portal using Next.js.',
-          'Implemented data retrieval, submission and API integrations throughout the CMS portal.',
+          'Independently developed CMS administration interfaces using Next.js.',
+          'Integrated APIs for content retrieval and submission.',
         ],
       },
     ],
     technologies: ['Next.js', 'React.js', 'JavaScript', 'API Integration'],
-    website: {
-      url: 'https://orangecareplus.com/',
-      showAction: true,
-      checkedAt: '2026-12-25',
-      status: 200,
-    },
   },
   {
-    id: 'manpower',
-    name: 'Manpower',
-    category: 'Workforce Management Platform',
+    id: 'workforce-management-platform',
+    name: 'Workforce Management Platform',
+    category: 'HUMAN RESOURCES & RECRUITMENT',
     role: 'Frontend & Backend',
     icon: 'users',
     description:
-      'Contributed to the development of a workforce management application, including administration interfaces and backend business functionality.',
+      'Contributed to frontend and backend development for a workforce management application.',
     contributionGroups: [
       {
         title: 'Frontend Contributions',
@@ -120,18 +98,17 @@ export const professionalProjects = [
         title: 'Backend Contributions',
         items: [
           'Implemented authentication and authorization functionality.',
-          'Developed worker listing functionality.',
-          'Contributed to the worker job-application workflow.',
+          'Developed data listing functionality.',
+          'Contributed to backend application functionality.',
         ],
       },
     ],
     technologies: ['Next.js', 'React.js', 'Node.js', 'JavaScript', 'API Integration'],
-    website: null,
   },
   {
-    id: 'avina-naturale',
-    name: 'Avina Naturale',
-    category: 'Business Website',
+    id: 'business-website',
+    name: 'Business Website',
+    category: 'CONSUMER GOODS',
     role: 'WordPress Development',
     icon: 'article',
     description:
@@ -140,7 +117,7 @@ export const professionalProjects = [
       {
         title: 'Key Contributions',
         items: [
-          'Developed approximately four to five website pages.',
+          'Developed website pages.',
           'Created and configured Advanced Custom Fields.',
           'Integrated dynamic content fields into website interfaces.',
           'Supported flexible content administration.',
@@ -148,17 +125,11 @@ export const professionalProjects = [
       },
     ],
     technologies: ['WordPress', 'Advanced Custom Fields (ACF)', 'CMS'],
-    website: {
-      url: 'https://avinanaturale.com/',
-      showAction: true,
-      checkedAt: '2026-12-25',
-      status: 200,
-    },
   },
   {
-    id: 'focp-zakat',
-    name: 'FOCP Zakat',
-    category: 'Donation Website',
+    id: 'donation-platform',
+    name: 'Donation Platform',
+    category: 'NONPROFIT & CHARITY',
     role: 'WordPress Development',
     icon: 'globe',
     description:
@@ -168,18 +139,12 @@ export const professionalProjects = [
         title: 'Key Contributions',
         items: [
           'Revamped existing website user interfaces.',
-          'Implemented auto-pay functionality.',
+          'Implemented payment integration improvements.',
           'Supported improvements to the existing website experience.',
         ],
       },
     ],
     technologies: ['WordPress', 'CMS', 'Payment Integration'],
-    website: {
-      url: 'https://focp.ae/zakat/',
-      showAction: true,
-      checkedAt: '2026-12-25',
-      status: 200,
-    },
   },
 ];
 

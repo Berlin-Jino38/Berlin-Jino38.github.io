@@ -1,5 +1,4 @@
 import Icon from './Icon';
-import ExternalLink from './ExternalLink';
 import TechnologyBadge from './TechnologyBadge';
 import ContributionList from './ContributionList';
 
@@ -33,16 +32,6 @@ export default function ProjectCard({ project }) {
             <TechnologyBadge key={label} label={label} compact />
           ))}
         </div>
-        {project.website?.showAction && (
-          <ExternalLink
-            href={project.website.url}
-            className="project-link"
-            aria-label={`Visit Website — ${project.name}`}
-          >
-            Visit Website
-            <Icon name="external" />
-          </ExternalLink>
-        )}
       </footer>
     </article>
   );

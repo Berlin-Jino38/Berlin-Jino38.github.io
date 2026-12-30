@@ -1,5 +1,7 @@
 # 07 — Development standards
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Current development standards. See [19](19-phase-7-production-deployment.md) for release status.
 
 ## Scope and documentation
@@ -26,7 +28,7 @@ Use mobile-first adaptations with approved breakpoint/composition changes. Fix i
 
 Use [04](04-content-specification.md) as the approved-content ledger once reviewed. Correct reference placeholders using supplied public data; do not invent facts, business outcomes, technology labels or URLs. Preserve team context. Review changes to résumé, metadata, structured data, asset names and repository documents for private information.
 
-An approved public résumé is required before release. Other local PDFs are not publication inputs. Do not copy private documents into the repository as temporary working files. Keep local absolute input paths out of public application output.
+The original restricted resume remains private. The user has supplied a separately reviewed replacement and approved enabling its unchanged download. Other local PDFs are not publication inputs. Do not copy private documents into the repository as temporary working files. Keep local absolute input paths out of public application output.
 
 ## Dependencies and tooling
 
@@ -48,4 +50,4 @@ Do not assign an open-source license to the user's code or assets without author
 
 ## Verification and completion
 
-Run checks appropriate to each change and the full release suite before publication. Do not write redundant tests that only mirror markup; test meaningful user flows, export behavior and failure conditions. Do not disable failing checks or mark missing résumé/unsupported engines as passes. Record command, environment, result and evidence location. A successful build does not substitute for accessibility, responsive, link or download testing.
+Run checks appropriate to each change and the full release suite before publication. Do not write redundant tests that only mirror markup; test meaningful user flows, export behavior and failure conditions. Do not disable failing checks or mark an unapproved public PDF or unsupported engine as passing. Verify approved PDF bytes and download behavior explicitly. Record command, environment, result and evidence location. A successful build does not substitute for accessibility, responsive, link or download testing.

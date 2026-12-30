@@ -1,5 +1,7 @@
 # 19 — Phase 7 production deployment
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Date: **27 December 2026**. Initial production delivery is complete according to the owner's release confirmation. Post-launch refinements are prepared on `development`; **the changed version has not been committed, pushed, merged or deployed**.
 
 ## Production deployment and historical verification
@@ -81,4 +83,4 @@ The subsequent [WebKit intermittency investigation](20-webkit-intermittency-inve
 
 The initial portfolio is reported deployed and manually verified. Local implementation and validation are complete. This update remains local pending review, publication and hosted/live verification. Preserve existing Windows engine limitations and do not interpret automated accessibility results as full WCAG or PDF conformance.
 
-For maintenance, use the pinned runtime and `npm ci`; review dependency advisories and action pins in dedicated updates. Keep contact data centralized, review replacement résumé content and update its workflow hash only with matching reviewed bytes. Retain failed WebKit traces and compare failures before drawing a root-cause conclusion. Recheck responsive content, keyboard navigation, downloads, production metadata and sharing after each release. Roll back through a reviewed revert and the normal validated main release process; preserve history.
+For maintenance, use the pinned runtime and `npm ci`; review dependency advisories and action pins in dedicated updates. Keep contact data centralized. The original résumé is now withheld; a reviewed replacement requires matching availability, test and workflow changes before downloads are re-enabled. Retain failed WebKit traces and compare failures before drawing a root-cause conclusion. Recheck responsive content, keyboard navigation, downloads, production metadata and sharing after each release. Roll back through a reviewed revert and the normal validated main release process; preserve history.

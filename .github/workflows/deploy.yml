@@ -72,7 +72,8 @@ jobs:
           test -s out/images/berlin-jino-social.png
           test -z "$(find out -type l -print -quit)"
           test -z "$(find out \( -name '.git' -o -name '.github' -o -name '.env*' \) -print -quit)"
-          printf '%s\n' '5b4a30c883802a206532578985f8c258bcb447ad537bea08dfc360a3efc73f4c  out/documents/Berlin-Jino-Resume.pdf' | sha256sum --check --strict
+          test "$(find out -type f -iname '*.pdf' | wc -l)" -eq 1
+          printf '%s\n' '6fbfcb96ecaadb8f9796e54d64124eb27e868ee84bf608d544b7039d5bfec6d5  out/documents/Berlin-Jino-Resume.pdf' | sha256sum --check --strict
 
       - name: Install matching browsers and supported host dependencies
         run: npm run test:e2e:install -- --with-deps

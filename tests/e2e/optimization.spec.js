@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
 import sharp from 'sharp';
 import { profile } from '../../src/data/profile';
 import { site } from '../../src/lib/site';
@@ -155,34 +156,59 @@ test('responsive portrait selects one preloaded local file and keeps its reserve
   }
 });
 
-test('resume downloads exact approved bytes through all actions and without JavaScript', async ({
-  page,
+test('approved resume downloads exact bytes through all actions and without JavaScript', async ({
   request,
   browser,
 }) => {
-  const approved = await readFile('public/documents/Berlin-Jino-Resume.pdf');
   test.setTimeout(90_000);
+  expect(profile.resume.available).toBe(true);
+  expect(profile.resume.href).toBe('/documents/Berlin-Jino-Resume.pdf');
+  const approved = await readFile('public/documents/Berlin-Jino-Resume.pdf');
+  expect(createHash('sha256').update(approved).digest('hex')).toBe(
+    '6fbfcb96ecaadb8f9796e54d64124eb27e868ee84bf608d544b7039d5bfec6d5',
+  );
   const response = await request.get(profile.resume.href);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/pdf');
   expect((await response.body()).equals(approved)).toBe(true);
-  expect(approved.subarray(0, 5).toString()).toBe('%PDF-');
-  await page.goto('/');
-  for (const link of await page.getByRole('link', { name: 'Download Resume', exact: true }).all()) {
-    const promise = page.waitForEvent('download');
-    await link.click();
-    const download = await promise;
-    expect(download.suggestedFilename()).toBe('Berlin-Jino-Resume.pdf');
-    expect(await download.failure()).toBeNull();
-    expect((await readFile(await download.path())).equals(approved)).toBe(true);
+  expect((await request.get('/documents/unapproved.pdf')).status()).toBe(404);
+  for (const directory of ['public', 'out']) {
+    expect(
+      (await readdir(directory, { recursive: true }))
+        .filter((file) => /\.pdf$/i.test(file))
+        .map((file) => file.replaceAll('\\', '/')),
+    ).toEqual(['documents/Berlin-Jino-Resume.pdf']);
   }
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const native = await context.newPage();
-  await native.goto('http://127.0.0.1:4173/');
-  const promise = native.waitForEvent('download');
-  await native.getByRole('link', { name: 'Download Resume', exact: true }).first().click();
-  expect(await (await promise).failure()).toBeNull();
-  await context.close();
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({ javaScriptEnabled });
+    const page = await context.newPage();
+    try {
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 1000 });
+        await page.goto('http://127.0.0.1:4173/');
+        if (javaScriptEnabled)
+          await expect(page.locator('#top')).toHaveAttribute('data-active-section', /.+/);
+        await expect(page.locator('.resume-action')).toHaveCount(3);
+        await expect(page.locator('a[download]')).toHaveCount(3);
+        for (const action of await page.locator('.resume-action').all()) {
+          await expect(action).toBeEnabled();
+          await expect(action).toHaveAccessibleName('Download Resume');
+          await expect(action).toHaveAttribute('href', profile.resume.href);
+          await expect(action).toHaveAttribute('download', 'Berlin-Jino-Resume.pdf');
+          const pending = page.waitForEvent('download');
+          await action.click();
+          const download = await pending;
+          expect(download.suggestedFilename()).toBe('Berlin-Jino-Resume.pdf');
+          expect(await download.failure()).toBeNull();
+          expect((await readFile(await download.path())).equals(approved)).toBe(true);
+        }
+        await expect(page.locator('#resume-status')).toHaveCount(0);
+        await expect(page.locator('#projects a')).toHaveCount(0);
+      }
+    } finally {
+      await context.close();
+    }
+  }
 });
 
 test('production sharing metadata is present in exported HTML before hydration', async ({

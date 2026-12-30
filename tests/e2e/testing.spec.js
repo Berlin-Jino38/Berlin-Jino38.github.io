@@ -40,8 +40,12 @@ test('keyboard traversal keeps focus visible, reaches all controls and supports 
       .locator('a, button')
       .evaluateAll(
         (elements) =>
-          elements.filter((element) => element.checkVisibility() && !element.closest('[inert]'))
-            .length,
+          elements.filter(
+            (element) =>
+              element.checkVisibility() &&
+              !element.matches(':disabled') &&
+              !element.closest('[inert]'),
+          ).length,
       );
     const visited = new Set();
     for (let index = 0; index < expected; index++) {

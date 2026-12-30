@@ -1,10 +1,12 @@
 # 04 — Content specification
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original restricted PDF remains private; the separately reviewed replacement is approved for unchanged downloads. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: approved content baseline, 25 December 2026, amended by the owner's Phase 3 refinements completed 26 December 2026. The development brief supplies authoritative personal facts, project names, destinations and privacy rules. Detailed prose below is transcribed from the authoritative desktop reference except for the explicit name, project and SEO corrections recorded in [15](15-phase-3-refinements.md). Do not rewrite it unnecessarily. Approved D-02 requires complete content on every device; mobile/tablet references guide layout only. See [approved decisions](11-implementation-plan.md#review-decisions).
 
 ## Public profile
 
-Post-launch addition: Contact includes the supplied résumé mobile number with +91, stored in `src/data/profile.js` and rendered as a native `tel:` link. The PDF remains unchanged; no other PDF content changes portfolio claims.
+Post-launch addition: Contact includes the supplied résumé mobile number with +91, stored in `src/data/profile.js` and rendered as a native `tel:` link. The original PDF is preserved privately and withheld publicly; no other PDF content changes portfolio claims.
 
 | Field                       | Approved value                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------- |
@@ -84,52 +86,58 @@ Eyebrow: `SELECTED WORK`. Heading: `Professional Projects`.
 
 These are professional contributions, not claims of complete individual project ownership. Use text, suitable icons and technology badges without screenshots or empty image slots.
 
-### 4Labs Technologies
+### Corporate Website
 
-Category: Corporate Website. Role: Full Stack Development. URL: `https://4labsinc.com/`.
+Domain subtitle: INFORMATION TECHNOLOGY. Role: Full Stack Development. No professional project URL or external action.
 
-“Developed a corporate website from the ground up alongside a development team, using Next.js for the frontend and Strapi as the backend content management system.”
+“Contributed to the development of a corporate website alongside a development team.”
+
+Key Contributions:
 
 - Developed responsive frontend pages and reusable components.
-- Created and configured Strapi collection types and single types.
-- Implemented dynamic and static content management functionality.
+- Configured content management features in Strapi.
+- Implemented content management functionality.
 - Integrated frontend pages with backend content APIs.
 - Supported website maintenance and technical improvements.
 
 Reference tags: Next.js, React.js, Strapi, JavaScript, Headless CMS, API Integration.
 
-### NearShop
+### E-commerce Platform
 
-Category: E-commerce Platform. Role: Frontend Development. URL: `https://nearshopz.com/`.
+Domain subtitle: RETAIL & E-COMMERCE. Role: Frontend Development. No professional project URL or external action.
 
-“Contributed to the modernization of an existing React-based e-commerce platform consisting of customer, seller and administrator portals.”
+“Contributed to the modernization of an existing React-based e-commerce platform.”
 
-- Revamped existing user interfaces across all three portals alongside the development team.
+Key Contributions:
+
+- Revamped existing user interfaces alongside the development team.
 - Reintegrated application data into the redesigned interfaces.
 - Integrated GraphQL APIs.
-- Supported responsive and consistent user experiences across different user roles.
+- Supported responsive and consistent user experiences.
 
-Reference tags: React.js, JavaScript, GraphQL, CSS. Retain the supplied URL in content records and all contributions, but display no Visit Website button or other external action. The latest owner instruction overrides the earlier availability-based D-06 policy for NearShop regardless of future availability.
+Reference tags: React.js, JavaScript, GraphQL, CSS.
 
-### Orange Insurance
+### Insurance Platform
 
-Category: Insurance Platform. Role: Frontend & CMS Portal. URL: `https://orangecareplus.com/`.
+Domain subtitle: INSURANCE SERVICES. Role: Frontend & CMS Portal. No professional project URL or external action.
 
 “Contributed to the development of an insurance-related web application using Next.js.”
 
-- Developed insurance policy listing pages.
-- Developed policy comparison interfaces.
+Key Contributions:
+
+- Developed listing interfaces.
+- Developed comparison interfaces.
 - Created static website pages.
-- Independently developed the complete CMS administration portal using Next.js.
-- Implemented data retrieval, submission and API integrations throughout the CMS portal.
+- Independently developed CMS administration interfaces using Next.js.
+- Integrated APIs for content retrieval and submission.
 
-Reference tags: Next.js, React.js, JavaScript, API Integration. Independent ownership applies to the CMS portal, not the entire insurance platform. The owner supplied the replacement URL above; GET returned HTTP 200 and Orange insurance/wellness content on 25 December 2026. The action is shown. Earlier-domain diagnostics are historical; recheck the replacement before release and hide its action if unavailable, retaining the project.
+Reference tags: Next.js, React.js, JavaScript, API Integration.
 
-### Manpower
+### Workforce Management Platform
 
-Category: Workforce Management Platform. Role: Frontend & Backend. **No public URL and no Visit Website action.**
+Domain subtitle: HUMAN RESOURCES & RECRUITMENT. Role: Frontend & Backend. No professional project URL or external action.
 
-“Contributed to the development of a workforce management application, including administration interfaces and backend business functionality.”
+“Contributed to frontend and backend development for a workforce management application.”
 
 Frontend Contributions:
 
@@ -139,35 +147,39 @@ Frontend Contributions:
 Backend Contributions:
 
 - Implemented authentication and authorization functionality.
-- Developed worker listing functionality.
-- Contributed to the worker job-application workflow.
+- Developed data listing functionality.
+- Contributed to backend application functionality.
 
-Reference tags: Next.js, React.js, Node.js, JavaScript, API Integration. Do not add GraphQL or imply sole ownership of the complete backend or application.
+Reference tags: Next.js, React.js, Node.js, JavaScript, API Integration.
 
-### Avina Naturale
+### Business Website
 
-Category: Business Website. Role: WordPress Development. URL: `https://avinanaturale.com/`.
+Domain subtitle: CONSUMER GOODS. Role: WordPress Development. No professional project URL or external action.
 
 “Contributed to the development of a WordPress website using Advanced Custom Fields for structured content management.”
 
-- Developed approximately four to five website pages.
+Key Contributions:
+
+- Developed website pages.
 - Created and configured Advanced Custom Fields.
 - Integrated dynamic content fields into website interfaces.
 - Supported flexible content administration.
 
-Reference tags: WordPress, Advanced Custom Fields (ACF), CMS. Use the brief's full project name rather than the reference's shorter “Avina”.
+Reference tags: WordPress, Advanced Custom Fields (ACF), CMS.
 
-### FOCP Zakat
+### Donation Platform
 
-Category: Donation Website. Role: WordPress Development. URL: `https://focp.ae/zakat/`.
+Domain subtitle: NONPROFIT & CHARITY. Role: WordPress Development. No professional project URL or external action.
 
 “Contributed to the modernization of an existing WordPress website and its payment-related functionality.”
 
+Key Contributions:
+
 - Revamped existing website user interfaces.
-- Implemented auto-pay functionality.
+- Implemented payment integration improvements.
 - Supported improvements to the existing website experience.
 
-Reference tags: WordPress, CMS, Payment Integration. Use the brief's “FOCP Zakat” rather than the reference's “FOCP”. Do not infer or name a payment provider.
+Reference tags: WordPress, CMS, Payment Integration.
 
 ## Featured independent project
 
@@ -229,8 +241,4 @@ Footer: `Berlin Jino` without decorative punctuation; `Building with purpose. Le
 
 ## Résumé and content review
 
-During Phase 4 the owner supplied and explicitly approved unchanged download of the older PDF after its personal information and outdated content/metadata were flagged. It is integrated at `public/documents/Berlin-Jino-Resume.pdf`; none of its content may supply portfolio claims. This narrow exception supersedes the earlier D-05 absence gate for this file only. The owner intends to replace it with an updated PDF, which requires review before replacement. Other candidate PDFs remain unapproved. Hash, parsing and download evidence is in [16](16-phase-4-optimization.md) and [17](17-phase-5-testing.md).
-
-Before release, compare rendered content against this baseline and the approved references, verify team/independent wording, validate all approved links, remove placeholders and review public asset metadata. Any approved changes must update this document and the plan's decision record.
-
-Phase 3 preserves approved contribution lists, descriptions, responsibilities and skills, including complete content at seven widths. Only the owner's explicit corrections amend the original baseline. Project action policy follows the latest amendment; the supplied résumé follows the exception above. Initial checks remain in [14](14-phase-3-implementation.md) and [15](15-phase-3-refinements.md); current testing is in [17](17-phase-5-testing.md).
+The original restricted PDF remains unchanged in private recovery storage outside the repository. The user supplied and approved a replacement on 30 December 2026. Its text, metadata, annotations, links and attachments were reviewed; no restricted project identifiers or client URLs were found, and the permitted employer appears only in employment history. Copy the replacement unchanged to `public/documents/Berlin-Jino-Resume.pdf` and enable all three download actions, including without JavaScript. The CI gate and regression tests require its reviewed SHA-256 and exact bytes. Contact information and all other portfolio claims remain unchanged.

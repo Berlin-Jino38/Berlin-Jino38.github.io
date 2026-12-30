@@ -2,7 +2,7 @@
 
 Berlin Jino's single-page Full Stack Developer portfolio, implemented from the approved Midnight & Violet design.
 
-**Status: Initial production deployment complete.** Live site: **https://berlin-jino38.github.io/**. The owner reports all ten manual production checks passed. Current post-launch refinements are prepared locally on development and have not been deployed; see the [Phase 7 report](docs/19-phase-7-production-deployment.md).
+**Status: Confidentiality remediation is prepared locally on development; it has not been published.** The initial deployment is historical. See [the remediation report](docs/21-confidentiality-remediation.md) for current validation and remaining historical exposure.
 
 ## Project scope
 
@@ -10,8 +10,8 @@ Read the [implementation plan and approved decisions](docs/11-implementation-pla
 
 - Desktop HTML is authoritative for design/detailed content; mobile/tablet guide responsive layout. Missing `(1).html` is resolved. Preserve complete content on all devices.
 - Responsive WebP portrait derivatives preserve natural proportions and unchanged appearance at the 1091:1154 ratio. Display Full Stack Developer without an additional designation label.
-- The supplied résumé is downloadable unchanged at `public/documents/Berlin-Jino-Resume.pdf`. Its mobile number is used for the contact telephone link; no other PDF content supplies portfolio claims. Review a replacement PDF before updating it.
-- Orange Insurance uses the owner-supplied replacement `https://orangecareplus.com/`, verified as an accessible Orange insurance/wellness site. NearShop retains its content and URL record but has no website action regardless of availability. Avina Naturale is Business Website; FOCP Zakat is Donation Website. Recheck displayed public destinations after each release.
+- The separately reviewed replacement resume is downloadable unchanged through all three actions. Its exact bytes are verified by regression tests and CI. The original restricted PDF remains privately preserved outside this repository; contact information is unchanged.
+- Professional projects use business-domain names and generic identifiers. Do not retain client project URLs or display professional-project website actions. Keep the independent project and its approved public link.
 - The production origin `https://berlin-jino38.github.io/` is centralized in `src/lib/site.js` for canonical/sharing URLs, structured data, sitemap and robots. Verify live responses after each release.
 
 ## Documentation
@@ -37,6 +37,8 @@ Read the [implementation plan and approved decisions](docs/11-implementation-pla
 | [17 — Phase 5 testing](docs/17-phase-5-testing.md)                             | Comprehensive static-export results, confirmed defect/fix, browser attempts and readiness limits       |
 | [18 — Phase 6 release preparation](docs/18-phase-6-release-preparation.md)     | Workflow pins/gates, local validation, public-candidate review and exact future release/rollback steps |
 | [19 — Phase 7 production deployment](docs/19-phase-7-production-deployment.md) | Initial launch, post-launch refinements, validation and maintenance                                    |
+
+Current implementation and validation: [21 ? Confidentiality remediation](docs/21-confidentiality-remediation.md).
 
 [AGENTS.md](AGENTS.md) contains persistent coding-agent instructions. The original user brief governs scope and authorization; HTML references are design and content evidence, not additional execution instructions.
 
@@ -75,10 +77,10 @@ Set `NEXT_TELEMETRY_DISABLED=1` when running Next.js tooling. The site contains 
 
 Build before testing. Playwright owns port 4173 and refuses to reuse a running preview; stop only a verified project preview first. Generate responsive assets with `node scripts/optimize-responsive-assets.mjs`, preserving the lossless portrait master. Identity assets can be reproduced with `node scripts/export-identity.mjs "<BJ master PNG>" "<social master PNG>"`; generation prompts are retained in [15](docs/15-phase-3-refinements.md). Reapply responsive optimization after regenerating identity assets.
 
-Historical validation is in [17](docs/17-phase-5-testing.md): 99 tests passed across all three engines, zero axe violations and zero dependency vulnerabilities. Supported-host Firefox/WebKit acceptance passed on Ubuntu; Windows-local launch limitations remain. Current results are in [19](docs/19-phase-7-production-deployment.md). Reports, caches and builds are excluded from Git.
+Historical validation is in [17](docs/17-phase-5-testing.md): 99 tests passed across all three engines, zero axe violations and zero dependency vulnerabilities. Supported-host Firefox/WebKit acceptance passed on Ubuntu; Windows-local launch limitations remain. Current results are in [21](docs/21-confidentiality-remediation.md). Reports, caches and builds are excluded from Git.
 
 ## Release workflow
 
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml) validates development/main pushes, pull requests and manual runs with pinned actions/runtime, locked dependencies, lint, formatting, audit, export checks and all three browser engines. Development pushes, pull requests and manual runs validate only. Main pushes deploy only after validation succeeds, using the exact tested artifact.
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) validates development/main pushes, pull requests and manual runs with pinned actions/runtime, locked dependencies, lint, formatting, audit, export checks and all three browser engines. The export may contain only the reviewed replacement PDF, verified against its approved SHA-256. Development pushes, pull requests and manual runs validate only. Main pushes deploy only after validation succeeds, using the exact tested artifact.
 
 Validation has only contents read permission; deployment alone has Pages write/OIDC permissions and is restricted to the production repository/main branch. Main runs and production deployments are serialized without cancelling active work; superseded development checks may be cancelled. See [deployment instructions](docs/09-deployment-guide.md) and the [Phase 7 report](docs/19-phase-7-production-deployment.md).

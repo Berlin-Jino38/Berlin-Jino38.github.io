@@ -10,11 +10,9 @@ export default function ResumeAction({ variant = 'primary', compact = false }) {
       variant={variant}
       className={compact ? 'resume-action compact-resume' : 'resume-action'}
       download={profile.resume.available ? 'Berlin-Jino-Resume.pdf' : undefined}
-      aria-label={
-        profile.resume.available ? 'Download Resume' : 'Download Resume (not yet available)'
-      }
+      aria-label={profile.resume.available ? 'Download Resume' : 'Download Resume (under review)'}
       aria-describedby={!profile.resume.available ? 'resume-status' : undefined}
-      title={!profile.resume.available ? 'Résumé coming soon' : undefined}
+      title={!profile.resume.available ? 'Résumé under review' : undefined}
     >
       <Icon name={variant === 'secondary' ? 'document' : 'download'} />
       <span className={compact ? 'resume-label-full' : undefined}>Download Resume</span>

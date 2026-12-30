@@ -1,17 +1,19 @@
 # 11 — Implementation plan
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Initial production deployment and all ten manual production checks are reported complete. Post-launch refinements are prepared on development; this updated version has not been deployed. See [19](19-phase-7-production-deployment.md) for historical results, current validation and remaining verification.
 
 ## Review decisions
 
-| ID   | Approved decision — 25 December 2026                                                                                                                                                    | Effect                                                                                                                                                  |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D-01 | Desktop HTML is authoritative for design and detailed content; tablet/mobile references guide responsive layouts.                                                                       | Missing `(1).html` filename is resolved and is no longer a blocker.                                                                                     |
-| D-02 | Preserve complete approved content across every device; adapt layout without removing important information.                                                                            | Detailed desktop/brief content governs all viewport sizes. No abridged claim may remove team or selected-contribution qualifiers.                       |
-| D-03 | Convert the supplied portrait to optimized WebP, preserving natural aspect ratio, facial appearance and proportions; adapt its container accordingly.                                   | Natural-ratio container supersedes the proposed fixed 4:5 containment. Use lossless format conversion without cropping, stretching or retouching.       |
-| D-04 | Display Full Stack Developer only; do not add a Senior Software Developer designation label.                                                                                            | No secondary official-designation text in the portfolio UI.                                                                                             |
-| D-05 | Continue development without a résumé; owner will provide an approved PDF later.                                                                                                        | No candidate PDF is selected or published. Missing approved PDF remains a release blocker, not an initialization blocker.                               |
-| D-06 | Preserve supplied URLs in content records and recheck before release. If NearShop/Orange Insurance remain unavailable, hide their Visit Website buttons and retain project information. | Approved fallback resolves the presentation decision; validate visibility against the recorded release check. LinkedIn still needs manual verification. |
+| ID   | Approved decision — 25 December 2026                                                                                                                  | Effect                                                                                                                                            |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-01 | Desktop HTML is authoritative for design and detailed content; tablet/mobile references guide responsive layouts.                                     | Missing `(1).html` filename is resolved and is no longer a blocker.                                                                               |
+| D-02 | Preserve complete approved content across every device; adapt layout without removing important information.                                          | Detailed desktop/brief content governs all viewport sizes. No abridged claim may remove team or selected-contribution qualifiers.                 |
+| D-03 | Convert the supplied portrait to optimized WebP, preserving natural aspect ratio, facial appearance and proportions; adapt its container accordingly. | Natural-ratio container supersedes the proposed fixed 4:5 containment. Use lossless format conversion without cropping, stretching or retouching. |
+| D-04 | Display Full Stack Developer only; do not add a Senior Software Developer designation label.                                                          | No secondary official-designation text in the portfolio UI.                                                                                       |
+| D-05 | Continue development without a résumé; owner will provide an approved PDF later.                                                                      | No candidate PDF is selected or published. Missing approved PDF remains a release blocker, not an initialization blocker.                         |
+| D-06 | Professional project URL policy is superseded by confidentiality remediation: no project URL records or external actions.                             | Preserve general contributions and technology stacks.                                                                                             |
 
 These decisions were approved, not pending questions. D-06 is amended by the later owner instruction below. Phase 2 approval covered initialization; the owner subsequently approved Phase 2 and authorized Phase 3 and its refinements.
 
@@ -22,7 +24,7 @@ These decisions were approved, not pending questions. D-06 is amended by the lat
 | R-01 | Display Berlin Jino without a trailing decorative dot, including separate styled elements.                                                                                                                                                                                                   |
 | R-02 | Required scroll spy for desktop/mobile, one violet active item, sticky-header offset, first/last handling and stable boundaries; Projects includes the independent project.                                                                                                                  |
 | R-03 | Enhanced section navigation keeps path/query/history clean, scrolls smoothly, focuses destinations and closes mobile selection; preserve href/IDs for native no-JavaScript fallback.                                                                                                         |
-| R-04 | Replace Orange Insurance URL with https://orangecareplus.com/ and verify identity/availability. NearShop has no external action regardless of availability. Avina Naturale is Business Website; FOCP Zakat is Donation Website. Preserve all contributions and other URLs.                   |
+| R-04 | Historical project-link corrections are superseded by the current confidentiality policy. Use the six approved business-domain titles and generic identifiers, with no professional project URLs/actions.                                                                                    |
 | R-05 | Implement local BJ/browser/Apple assets, 1200 × 630 social image, Metadata API fields, static robots and accurate Person/WebSite/ProfilePage JSON-LD. Keep production URL null; defer canonical, absolute sharing/data URLs, sitemap and robots sitemap reference until deployment approval. |
 | R-06 | Add one-time native/CSS reveals, restrained card staggering and interactive/menu transitions; respect reduced motion and keep no-JavaScript content visible. Preserve stack/design and stop before Phase 4.                                                                                  |
 
@@ -74,7 +76,7 @@ Implement content modules and shared primitives first, then header/mobile disclo
 
 Check reference compositions at 390/768/1440 during development and adapt the other required widths. Establish visible focus, skip navigation, anchor offsets, menu keyboard behavior and reduced-motion support as part of the components. No backend, runtime APIs or tracking.
 
-Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, NearShop has no external action, Orange uses its verified replacement, and Firefox/WebKit remain open.
+Completion: all approved content/sections and refinements implemented; 23 Chromium tests passed across seven widths; local assets and scoped privacy checks passed. Current preview, SEO/motion details and screenshots are in [15](15-phase-3-refinements.md); [14](14-phase-3-implementation.md) retains the initial 14-test history. Résumé remains unavailable, E-commerce Platform has no external action, Insurance Platform uses its verified replacement, and Firefox/WebKit remain open.
 
 ## Phase 4 — Optimization
 
@@ -92,7 +94,7 @@ Completion: production export, lint, 31 Chromium tests, all seven widths, scoped
 
 Execute [08](08-testing-strategy.md) against the final production export, reusing existing scripts/configurations/suites and Phase 4 evidence. Cover all tests, seven widths, navigation/motion, keyboard/reduced motion, axe, approved résumé/PDF integrity, links/content/SEO/assets, runtime errors, security/privacy and static Pages compatibility. Attempt Firefox/WebKit on a supported available host without repeated identical launch failures; defer unresolved engine validation to CI during Phase 6. Reuse Phase 4 Lighthouse measurements if no performance-affecting changes occur.
 
-Fix confirmed defects only; no redesign/refactoring/features or stack upgrades. Record actual commands/results, fixes and limitations in [17](17-phase-5-testing.md), with detailed reports ignored locally. The supplied unchanged résumé is explicitly approved; validate its recorded hash rather than importing its content. NearShop never has a website action; recheck Orange's approved replacement and other displayed destinations. Production OG previews/live-origin validation remain pending deployment.
+Fix confirmed defects only; no redesign/refactoring/features or stack upgrades. Record actual commands/results, fixes and limitations in [17](17-phase-5-testing.md), with detailed reports ignored locally. The supplied unchanged résumé is explicitly approved; validate its recorded hash rather than importing its content. E-commerce Platform never has a website action; recheck Insurance Platform's approved replacement and other displayed destinations. Production OG previews/live-origin validation remain pending deployment.
 
 Completion: all 99 final tests pass across three engines, all seven sizes pass, axe has zero violations in ten states, and the approved PDF/SEO/assets/security checks pass. Both accessible-name and Firefox scroll-spy defects are fixed. Lighthouse confirmation medians meet targets; initial misses and host variance are retained. Exact commands, browser-host resolution and manual/live limits are in [17](17-phase-5-testing.md). No workflow/remote/push/deployment is authorized.
 
@@ -108,17 +110,17 @@ The owner reports successful initial GitHub Pages deployment and all ten manual 
 
 ## Risks and release blockers
 
-| Risk/blocker                                   | Owner               | Mitigation / closure evidence                                                                                |
-| ---------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Reference/content/portrait/title decisions     | Owner + implementer | Resolved by approved D-01–D-04; implement and verify within the authorized future phase                      |
-| Temporary older résumé                         | Owner               | Supplied PDF explicitly approved unchanged after review; replace when updated PDF is supplied                |
-| Project outages and profile restriction        | Implementer         | Recheck before release; apply approved D-06 fallback for NearShop/Orange Insurance; manually verify LinkedIn |
-| Legacy prototype utilities vs current Tailwind | Implementer         | Explicit token mapping and same-browser visual comparison                                                    |
-| Narrow tablet header/long contact labels       | Implementer         | Test 768 px and breakpoint-adjacent widths; adjust within approved composition                               |
-| Local browser/platform limits                  | Implementer         | Use compatible CI for required engines; retain truthful skipped/pending results                              |
-| Scores below targets                           | Implementer         | Audit production export, fix measured causes, report actual limits                                           |
-| Public privacy exposure                        | Owner + implementer | Review selected assets, source, docs, metadata and history before any push                                   |
-| Deployment without consent                     | Implementer         | Separate release gate and restricted workflow; no current external mutations                                 |
+| Risk/blocker                                   | Owner               | Mitigation / closure evidence                                                                                             |
+| ---------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Reference/content/portrait/title decisions     | Owner + implementer | Resolved by approved D-01–D-04; implement and verify within the authorized future phase                                   |
+| Withheld résumé                                | Owner               | Original PDF preserved privately; no public PDF or download action pending separately reviewed replacement.               |
+| Project outages and profile restriction        | Implementer         | Recheck before release; apply approved D-06 fallback for E-commerce Platform/Insurance Platform; manually verify LinkedIn |
+| Legacy prototype utilities vs current Tailwind | Implementer         | Explicit token mapping and same-browser visual comparison                                                                 |
+| Narrow tablet header/long contact labels       | Implementer         | Test 768 px and breakpoint-adjacent widths; adjust within approved composition                                            |
+| Local browser/platform limits                  | Implementer         | Use compatible CI for required engines; retain truthful skipped/pending results                                           |
+| Scores below targets                           | Implementer         | Audit production export, fix measured causes, report actual limits                                                        |
+| Public privacy exposure                        | Owner + implementer | Review selected assets, source, docs, metadata and history before any push                                                |
+| Deployment without consent                     | Implementer         | Separate release gate and restricted workflow; no current external mutations                                              |
 
 ## Definition of completion
 

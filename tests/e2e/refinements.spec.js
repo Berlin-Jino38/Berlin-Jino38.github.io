@@ -40,34 +40,43 @@ async function expectActive(page, href) {
   }
 }
 
-test('displayed identity and owner-corrected project information', async ({ page }) => {
+test('displayed identity and anonymized professional project information', async ({ page }) => {
   await ready(page);
   await expect(page.locator('.brand')).toHaveCount(2);
   for (const brand of await page.locator('.brand').all())
     await expect(brand).toHaveText('Berlin Jino');
   await expect(page.locator('.brand span')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('Berlin Jino.');
-  const orange = page.getByRole('article', { name: 'Orange Insurance', exact: true });
-  await expect(orange.getByRole('link')).toHaveAttribute('href', 'https://orangecareplus.com/');
-  await expect(page.locator('a[href*="orangecareweb.com"], a[href*="nearshopz.com"]')).toHaveCount(
-    0,
-  );
-  await expect(
-    page.getByRole('article', { name: 'NearShop', exact: true }).getByRole('link'),
-  ).toHaveCount(0);
-  await expect(
-    page
-      .getByRole('article', { name: 'Avina Naturale', exact: true })
-      .getByText('Business Website', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page
-      .getByRole('article', { name: 'FOCP Zakat', exact: true })
-      .getByText('Donation Website', { exact: true }),
-  ).toBeVisible();
-  expect(professionalProjects.find((project) => project.id === 'nearshop').website.visibility).toBe(
-    'removed-by-owner',
-  );
+  expect(professionalProjects.map((project) => project.name)).toEqual([
+    'Corporate Website',
+    'E-commerce Platform',
+    'Insurance Platform',
+    'Workforce Management Platform',
+    'Business Website',
+    'Donation Platform',
+  ]);
+  expect(professionalProjects.map((project) => project.category)).toEqual([
+    'INFORMATION TECHNOLOGY',
+    'RETAIL & E-COMMERCE',
+    'INSURANCE SERVICES',
+    'HUMAN RESOURCES & RECRUITMENT',
+    'CONSUMER GOODS',
+    'NONPROFIT & CHARITY',
+  ]);
+  await expect(page.locator('#projects article')).toHaveCount(6);
+  await expect(page.locator('#projects a')).toHaveCount(0);
+  for (const project of professionalProjects) {
+    expect(project.id).toBe(project.name.toLowerCase().replaceAll(' ', '-'));
+    const card = page.getByRole('article', { name: project.name, exact: true });
+    await expect(card.getByRole('heading', { name: project.name, exact: true })).toHaveAttribute(
+      'id',
+      `project-${project.id}`,
+    );
+    await expect(card.locator('.eyebrow')).toHaveText(project.category);
+    await expect(card.locator('.project-role')).toHaveText(project.role);
+    await expect(card.locator('.technology-badge')).toHaveText(project.technologies);
+    expect(JSON.stringify(project)).not.toMatch(/https?:\/\//i);
+  }
 });
 
 test('scroll spy tracks first, intermediate, featured and last sections without boundary flicker', async ({
@@ -288,7 +297,7 @@ test('scroll reveals run once with restrained card staggering and stable layout'
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await ready(page);
-  const card = page.getByRole('article', { name: '4Labs Technologies', exact: true });
+  const card = page.getByRole('article', { name: 'Corporate Website', exact: true });
   await card.evaluate((element) => {
     window.revealStarts = 0;
     element.addEventListener('animationstart', (event) => {
@@ -308,7 +317,7 @@ test('scroll reveals run once with restrained card staggering and stable layout'
   expect(await card.evaluate((element) => element.getAnimations().length)).toBe(0);
   expect(
     await page
-      .getByRole('article', { name: 'NearShop', exact: true })
+      .getByRole('article', { name: 'E-commerce Platform', exact: true })
       .evaluate((element) => element.style.getPropertyValue('--reveal-delay')),
   ).toBe('60ms');
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));

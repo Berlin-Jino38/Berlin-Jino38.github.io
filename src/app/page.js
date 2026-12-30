@@ -16,13 +16,13 @@ export default function HomePage() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      {!profile.resume.available && (
-        <p id="resume-status" className="sr-only">
-          The résumé is not available yet.
-        </p>
-      )}
       <Header />
       <main id="main-content" tabIndex={-1}>
+        {!profile.resume.available && (
+          <p id="resume-status" className="sr-only">
+            The résumé is temporarily unavailable while it is under review.
+          </p>
+        )}
         <Hero />
         <About />
         <Experience />

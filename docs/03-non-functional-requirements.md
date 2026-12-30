@@ -1,5 +1,7 @@
 # 03 — Non-functional requirements
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Current implementation and release criteria. Historical performance/accessibility results remain in [16](16-phase-4-optimization.md) and [17](17-phase-5-testing.md). Current production and post-launch validation is in [19](19-phase-7-production-deployment.md).
 
 ## NFR-01 — Static architecture and maintainability
@@ -50,7 +52,7 @@ Exclude dependencies, `.next/`, `out/`, temporary files, environment files and t
 
 ## NFR-07 — Reliability and verifiability
 
-Local assets and internal anchors must all resolve. Check displayed external URLs with redirects followed, record HTTP/DNS outcomes and manually verify destination identity before release. Preserve content/URL records. The latest owner instruction permanently removes NearShop's external action; Orange Insurance uses the approved replacement `https://orangecareplus.com/` and retains the unavailable-action fallback at release. Treat bot restrictions separately from outages. Availability observations expire; repeat checks for the release candidate and live site.
+Local assets and internal anchors must resolve. Professional project URLs and actions are removed for confidentiality. Recheck only the independent project and approved profile links before release; keep email and telephone actions native. The withheld résumé must return 404. Treat profile bot restrictions separately from outages.
 
 Use reproducible locked installs and explicit lint, formatting, production build and Playwright commands. Never claim a test passed without running it. Document failures, skipped engines and missing release assets. Approval must precede remote repository creation, pushes and public deployment; documentation approval is a separate gate.
 

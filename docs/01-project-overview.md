@@ -1,5 +1,7 @@
 # 01 — Project overview
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Status: Initial production deployment and all ten manual production checks are reported complete. Post-launch refinements are prepared on development; this updated version has not been deployed. See [19](19-phase-7-production-deployment.md) for historical results, current validation and remaining verification.
 
 ## Purpose and audience
@@ -17,7 +19,7 @@ Phases 1–6 established requirements, the static application, refinements, opti
 1. Sticky header with desktop and accessible mobile section navigation.
 2. Hero with supplied portrait, introduction, work navigation, social links and approved résumé download.
 3. About section with education and location.
-4. Professional experience at 4Labs Technologies.
+4. Professional experience at Corporate Website.
 5. Six professional project cards with accurate contributions.
 6. Prominent David Welding Works independent project with complete lifecycle ownership.
 7. Technical skills grouped without proficiency percentages.
@@ -32,7 +34,7 @@ The planned stack is Next.js App Router, React, JavaScript, Tailwind CSS, static
 
 The pasted development brief and subsequent Phase 2 approval are the user's instructions. The desktop HTML is authoritative for design and detailed content; tablet/mobile HTML guide responsive layouts. Embedded scripts are prototype details. The portrait is approved for optimized WebP conversion with natural proportions preserved and an adapted container. No résumé is explicitly supplied or approved.
 
-The brief and approved follow-up govern personal facts, restrictions and placeholder corrections. Retain reference wording and complete content across devices. Missing `(1).html` is no longer a blocker. Display Full Stack Developer without an additional designation label. Preserve supplied URL records. NearShop never displays a website action; Orange Insurance uses https://orangecareplus.com/. See [approved decisions](11-implementation-plan.md#review-decisions).
+The brief and approved follow-up govern personal facts and confidentiality restrictions. Preserve complete approved content across devices and display Full Stack Developer without an additional designation label. Use business-domain titles and generic professional project IDs; remove all professional project URLs and external actions. Keep the original résumé withheld pending a separately reviewed replacement. See [approved decisions](11-implementation-plan.md#review-decisions).
 
 ## Delivery status
 

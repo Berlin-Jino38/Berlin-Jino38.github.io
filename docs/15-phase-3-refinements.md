@@ -1,5 +1,7 @@
 # 15 — Phase 3 refinements and SEO foundation
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Historical phase report. Its results and limitations describe that phase, not the current release. See [19](19-phase-7-production-deployment.md) for production and post-launch status.
 
 Status: **complete for review, 26 December 2026**. The owner requested these changes before finalizing Phase 3 and instructed continuation. This report amends the [initial implementation record](14-phase-3-implementation.md). The Midnight & Violet composition, complete approved content, portrait, static architecture and dependency versions are preserved. Phase 4, remote creation, pushes and deployment remain unauthorized.
@@ -16,17 +18,14 @@ Full-page screenshots were regenerated at all seven required widths, with reduce
 
 ## Implemented corrections
 
-| Area              | Result                                                                                                                                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name              | Header/footer brands and H1 display Berlin Jino without a decorative dot; separate dot spans removed. Footer copyright uses an em dash after the name.                                                                                                                          |
-| Active navigation | One `aria-current="location"` item per desktop/mobile navigation, using violet; synchronized with scrolling, including first/last sections. The independent project maps to Projects.                                                                                           |
-| Clean navigation  | Primary/footer/brand/work/back-to-top/skip links retain native hrefs/IDs; enhanced normal clicks scroll with sticky-header offset, focus the target and preserve path/query/history without adding hashes. Mobile selection closes the disclosure.                              |
-| Orange Insurance  | Centralized URL replaced with `https://orangecareplus.com/`; Visit Website is shown. Direct GET returned 200 with the same final URL, Orange branding and insurance/wellness content on 25 December 2026. The destination was also inspected through the browser research tool. |
-| NearShop          | Full project/contributions/URL record retained. No website action or external link is rendered regardless of availability, overriding the earlier D-06 fallback.                                                                                                                |
-| Avina Naturale    | Category is Business Website; existing contributions/tags/URL retained.                                                                                                                                                                                                         |
-| FOCP Zakat        | Category is Donation Website; existing UI revamp, auto-pay contributions/tags/URL retained.                                                                                                                                                                                     |
+| Area              | Result                                                                                                                                                                                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name              | Header/footer brands and H1 display Berlin Jino without a decorative dot; separate dot spans removed. Footer copyright uses an em dash after the name.                                                                                                                     |
+| Active navigation | One `aria-current="location"` item per desktop/mobile navigation, using violet; synchronized with scrolling, including first/last sections. The independent project maps to Projects.                                                                                      |
+| Clean navigation  | Primary/footer/brand/work/back-to-top/skip links retain native hrefs/IDs; enhanced normal clicks scroll with sticky-header offset, focus the target and preserve path/query/history without adding hashes. Mobile selection closes the disclosure.                         |
+| Professional work | Historical link/category amendments are superseded by confidentiality remediation. Current cards use business-domain names and generic IDs, with no professional project URLs or website actions. Technology stacks and roles are retained; contributions are generalized. |
 
-Orange verification evidence: `.cache/refinements/orange-check.json`. The new domain is the owner's explicit replacement, not an inferred substitute. Availability is a point-in-time check; repeat displayed-link verification before release. The old-domain failure remains only in dated historical reports. No contact email was sent and no external form/action was submitted.
+Historical professional-link diagnostics are withheld for confidentiality. Their earlier availability observations do not authorize restoring professional project URLs or actions. No contact email, external form or account action was submitted.
 
 ## Navigation and motion implementation
 
@@ -66,7 +65,7 @@ While the origin is unset, social image meta tags use the local root-relative pa
 
 The [production SEO release checklist](09-deployment-guide.md#production-seo-configuration) tracks origin/base path approval, canonical/OG URL, absolute sharing/portrait URLs, structured-data IDs, a static sitemap route, the robots sitemap reference and exported/live verification. No empty sitemap or placeholder domain is published; `/sitemap.xml` currently returns the expected 404.
 
-Implementation references: [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), [static robots metadata](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [Schema.org ProfilePage](https://schema.org/ProfilePage), and the [owner-supplied Orange destination](https://orangecareplus.com/). These were consulted during implementation; no third-party code or site content was copied into the portfolio.
+Implementation references: [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), [static robots metadata](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [Schema.org ProfilePage](https://schema.org/ProfilePage). These were consulted during implementation; no third-party code or site content was copied into the portfolio.
 
 ## Changed file structure
 
@@ -105,7 +104,7 @@ Commands used the pinned local Node/npm runtime with `NEXT_TELEMETRY_DISABLED=1`
 | `npm.cmd run test:e2e:chromium -- --workers=2` | **23 passed**, final run 28.4 seconds, zero retries                                                                                                                                                                                        |
 | Responsive/content                             | Passed 320, 375, 390, 768, 1024, 1440 and 1920 px; complete content, no horizontal overflow beyond 1 px tolerance, no out-of-bounds labels/controls/images or overlapping project cards                                                    |
 | Navigation                                     | Passed desktop/mobile spy, first/last/independent mapping, boundary stability, clean path/query/history, keyboard focus/skip, mobile selection/Escape/resize and native no-JavaScript fallback                                             |
-| Project content                                | Passed corrected Orange URL, no NearShop action, categories, preserved contributions and secure external-link attributes                                                                                                                   |
+| Project content                                | Passed corrected Insurance Platform URL, no E-commerce Platform action, categories, preserved contributions and secure external-link attributes                                                                                            |
 | Metadata/assets                                | Passed title/description/keywords/author/robots/OG/Twitter fields, local icon dimensions/ICO header, social dimensions, robots response and expected absent sitemap/canonical/origin                                                       |
 | JSON-LD                                        | Export parsed; approved Person/WebSite/ProfilePage fields and skills/profile links verified, deferred origin fields absent, safe serialization round-trip passed                                                                           |
 | Motion                                         | Passed one-time reveal animation/start-time persistence, card stagger/duration and stable dimensions; reduced motion visible/no animation; actual menu entry/exit animation with immediate inert/aria state                                |

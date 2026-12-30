@@ -1,4 +1,6 @@
-﻿# 16 — Phase 4 optimization
+# 16 — Phase 4 optimization
+
+> Historical report: the original résumé and professional project URLs/actions are now withheld. Earlier download/link evidence below is superseded. See [the remediation report](21-confidentiality-remediation.md) for current implementation and validation.
 
 Date: 26 December 2026. Phase 4 optimization preserved the Midnight & Violet design, portfolio copy, static architecture and existing dependency versions.
 

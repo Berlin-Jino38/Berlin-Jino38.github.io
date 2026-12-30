@@ -1,5 +1,7 @@
 # 18 — Phase 6 release preparation
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Date: **26 December 2026**. Historical release-preparation report. This phase introduced the pinned validation and initially manual Pages workflow without changing application content, design or dependencies. Current launch status and the replacement automatic deployment policy are in [19](19-phase-7-production-deployment.md).
 
 ## Reviewable candidate and retained evidence
@@ -68,7 +70,7 @@ Final lint/format/documentation and public candidate/history checks are recorded
 - The original lossless portrait master remains a reproduction input for responsive assets and the existing smoke test. Responsive derivatives, approved social artwork and icon family remain intentional assets. Original public font files are the licensed build inputs; Next's hashed copies serve the browser. These are not new duplicate downloads. Zero-byte directory markers are harmless existing artifacts; no speculative asset removal or relocation invalidates approved evidence.
 - Inter, Space Grotesk and JetBrains Mono retain SIL OFL texts; local Simple Icons retain CC0 notice/license and trademark attribution. Original identity/social artwork and the supplied portrait remain approved. No remote reference portrait, generic imagery or new private file was included.
 
-Fresh GET results: `4labsinc.com` → `www.4labsinc.com` **200**; `orangecareplus.com` **200**; `avinanaturale.com` **200**; `focp.ae/zakat/` → `www.focp.ae/zakat/` **200**; `davidweldingworks.in` **200**; GitHub profile **200**. Site identity/title checks match the approved destinations. NearShop was not queried because it never has a displayed action; Manpower has no public URL. No link or project wording changed. `external-links.json` records redirects and timestamp.
+Historical GET checks included professional destinations whose identifiers and URLs are now withheld. The independent public business site and GitHub profile returned HTTP 200 in that earlier check. These are historical observations, not new remediation validation. Detailed diagnostics remain private.
 
 Historical remaining checks at the Phase 6 handoff (see Phase 7 for later status):
 

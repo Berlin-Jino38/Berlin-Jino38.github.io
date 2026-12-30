@@ -53,6 +53,7 @@ test('sections, anchors, project ownership, public links and resume actions', as
   await ready(page);
   await completeContent(page);
   await expect(page.getByText(experience.description, { exact: true })).toHaveCount(1);
+  await expect(page.locator('#experience')).toContainText(experience.employer);
   await expect(page.getByText(independentProject.description, { exact: true })).toHaveCount(1);
   expect(
     await page
@@ -80,37 +81,32 @@ test('sections, anchors, project ownership, public links and resume actions', as
     await expect(page.locator(href)).toHaveCount(1);
   for (const project of professionalProjects) {
     const card = page.getByRole('article', { name: project.name, exact: true });
-    const link = card.getByRole('link');
-    if (project.website?.showAction) {
-      await expect(link).toHaveAttribute('href', project.website.url);
-      await expect(link).toHaveAttribute('target', '_blank');
-      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-      await expect(link).toHaveAccessibleName(`Visit Website — ${project.name}`);
-    } else await expect(link).toHaveCount(0);
+    await expect(card.getByRole('link')).toHaveCount(0);
+    expect(project).not.toHaveProperty('website');
+    expect(project).not.toHaveProperty('url');
   }
-  expect(professionalProjects.find((project) => project.id === 'nearshop').website.url).toBe(
-    'https://nearshopz.com/',
-  );
-  expect(
-    professionalProjects.find((project) => project.id === 'orange-insurance').website.url,
-  ).toBe('https://orangecareplus.com/');
-  await expect(page.getByRole('article', { name: 'Manpower', exact: true })).not.toContainText(
-    'GraphQL',
-  );
-  await expect(page.getByRole('article', { name: 'Orange Insurance', exact: true })).toContainText(
-    'Independently developed the complete CMS administration portal',
-  );
-  await expect(page.getByRole('link', { name: 'Visit Live Website', exact: true })).toHaveAttribute(
-    'href',
-    independentProject.url,
-  );
+  await expect(
+    page.getByRole('article', { name: 'Workforce Management Platform', exact: true }),
+  ).not.toContainText('GraphQL');
+  await expect(
+    page.getByRole('article', { name: 'Insurance Platform', exact: true }),
+  ).toContainText('Independently developed CMS administration interfaces');
+  const independentLink = page.getByRole('link', { name: 'Visit Live Website', exact: true });
+  await expect(independentLink).toHaveAttribute('href', independentProject.url);
+  await expect(independentLink).toHaveAttribute('target', '_blank');
+  await expect(independentLink).toHaveAttribute('rel', 'noopener noreferrer');
   expect(await page.locator('#independent-project a').count()).toBe(1);
   await expect(page.locator('#independent-project')).not.toContainText(
     /Hostinger|Cloudflare|private repository|family/i,
   );
-  await expect(page.getByRole('link', { name: 'Download Resume', exact: true })).toHaveCount(3);
-  for (const link of await page.getByRole('link', { name: 'Download Resume', exact: true }).all())
-    await expect(link).toHaveAttribute('href', profile.resume.href);
+  await expect(page.locator('.resume-action')).toHaveCount(3);
+  for (const action of await page.locator('.resume-action').all()) {
+    await expect(action).toBeEnabled();
+    await expect(action).toHaveAttribute('href', profile.resume.href);
+    await expect(action).toHaveAttribute('download', 'Berlin-Jino-Resume.pdf');
+    await expect(action).toHaveAccessibleName('Download Resume');
+  }
+  await expect(page.locator('a[download]')).toHaveCount(3);
   await expect(page.locator('a[href*="placeholder"], form')).toHaveCount(0);
   const phone = page.locator('a[href^="tel:"]');
   await expect(phone).toHaveCount(1);

@@ -1,5 +1,7 @@
 # 14 — Phase 3 implementation
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Historical phase report. Its results and limitations describe that phase, not the current release. See [19](19-phase-7-production-deployment.md) for production and post-launch status.
 
 Status: **Phase 3 implementation and owner-requested refinements complete**, 26 December 2026. Current evidence is in [15 — Phase 3 refinements](15-phase-3-refinements.md): consistent name, scroll spy/clean URLs, corrected projects, local identity/social assets, SEO/JSON-LD/robots foundation, one-time motion and **23/23 Chromium tests**. Production URL configuration remains deferred. Phase 4, remote creation, pushes and deployment are not authorized.
@@ -52,21 +54,21 @@ The original architecture's proposed `ResumeLink` name is implemented as `Resume
 
 The desktop HTML and `04-content-specification.md` remain authoritative. A source-level check compared all professional list items with the desktop HTML, in order, and checked implemented descriptions/contributions against the approved document. Result: PASS, including 26 professional items, nine responsibilities, ten independent contributions and all eight/26 skill categories/items. Evidence: `.cache/phase3/content-privacy-review.json`.
 
-Team wording is retained for 4Labs/NearShop; Orange Insurance's independent ownership applies specifically to its CMS portal; Manpower retains selected frontend/backend scope and contains no GraphQL or website action. Only Full Stack Developer is displayed. David Welding Works has one public live link and no private source repository, provider disclosure or personal relationships. General hosting tools remain in the approved skills section only.
+Team wording is retained for Corporate Website/E-commerce Platform; Insurance Platform's independent ownership applies specifically to its CMS portal; Workforce Management Platform retains selected frontend/backend scope and contains no GraphQL or website action. Only Full Stack Developer is displayed. David Welding Works has one public live link and no private source repository, provider disclosure or personal relationships. General hosting tools remain in the approved skills section only.
 
 The résumé is unavailable: three visible native disabled controls retain the reference button placement, with an accessible unavailable description and no PDF href/download attribute. No PDF was selected, fabricated or copied. This remains a release blocker.
 
 Project URL checks were repeated on 25 December 2026:
 
-| Project             | Direct GET observation                    | UI action                                             |
-| ------------------- | ----------------------------------------- | ----------------------------------------------------- |
-| 4Labs Technologies  | 200, redirect to supplied site's www host | Shown, original supplied URL retained                 |
-| NearShop            | 502                                       | Hidden; full project and original URL record retained |
-| Orange Insurance    | ENOTFOUND                                 | Hidden; full project and original URL record retained |
-| Manpower            | No URL supplied                           | No action                                             |
-| Avina Naturale      | 200                                       | Shown                                                 |
-| FOCP Zakat          | 200, redirect to supplied site's www host | Shown                                                 |
-| David Welding Works | 200                                       | Public live action shown                              |
+| Project                       | Direct GET observation                    | UI action                                             |
+| ----------------------------- | ----------------------------------------- | ----------------------------------------------------- |
+| Corporate Website             | 200, redirect to supplied site's www host | Shown, original supplied URL retained                 |
+| E-commerce Platform           | 502                                       | Hidden; full project and original URL record retained |
+| Insurance Platform            | ENOTFOUND                                 | Hidden; full project and original URL record retained |
+| Workforce Management Platform | No URL supplied                           | No action                                             |
+| Business Website              | 200                                       | Shown                                                 |
+| Donation Platform             | 200, redirect to supplied site's www host | Shown                                                 |
+| David Welding Works           | 200                                       | Public live action shown                              |
 
 These are point-in-time diagnostics, not release verification or evidence of authorship. LinkedIn's prior automated-access restriction remains a manual verification item. No replacement URLs were invented. External website/profile actions use `_blank` plus `noopener noreferrer`; email actions use the approved mailto destination. Functional tests do not submit forms, send email or navigate to external services.
 

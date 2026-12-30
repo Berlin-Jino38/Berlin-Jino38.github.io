@@ -1,12 +1,14 @@
 # 13 — Phase 2 initialization
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Historical phase report. Its results and limitations describe that phase, not the current release. See [19](19-phase-7-production-deployment.md) for production and post-launch status.
 
 Status: **Phase 2 complete with documented local Firefox/WebKit limitations**, 25 December 2026. Phase 1, architecture, plan and D-01–D-06 are approved. This report records exact installed versions and executed results; no failed or unexecuted check is counted as a pass.
 
 ## Scope and approved decisions
 
-The desktop HTML is authoritative; tablet/mobile guide responsive layout. Preserve complete content on every device. Use the supplied portrait in optimized WebP with its natural ratio and appearance unchanged, adapting the future image container. Display Full Stack Developer only. Continue without a résumé while retaining it as a release blocker. Preserve supplied URLs; recheck before release and hide NearShop/Orange Insurance website actions if still unavailable, retaining project information.
+The desktop HTML is authoritative; tablet/mobile guide responsive layout. Preserve complete content on every device. Use the supplied portrait in optimized WebP with its natural ratio and appearance unchanged, adapting the future image container. Display Full Stack Developer only. Continue without a résumé while retaining it as a release blocker. Preserve supplied URLs; recheck before release and hide E-commerce Platform/Insurance Platform website actions if still unavailable, retaining project information.
 
 ## Initialization decisions and issues
 

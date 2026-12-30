@@ -1,10 +1,12 @@
 # 12 — Reference and URL audit
 
+> Current confidentiality policy (30 December 2026): professional work uses business-domain titles, generic identifiers and general technical contributions, with no client URLs or external actions. The original résumé is withheld pending an approved replacement. Earlier link/download policies and results below are historical, superseded evidence. See [the remediation report](21-confidentiality-remediation.md).
+
 Historical Phase 1 inspection snapshot, 25 December 2026. Scope: supplied local inputs, source inspection, read-only URL checks and technical documentation. Statements below about missing approval, no conversion, no Git or no installation describe Phase 1, not the current initialization. Original inputs remain unchanged. Initialization results are in [13](13-phase-2-initialization.md); current UI results/screenshots are in [14](14-phase-3-implementation.md).
 
 ## Approved follow-up
 
-The owner approved D-01–D-06 and Phase 2 initialization after this audit: desktop HTML is authoritative, complete content remains across devices, the portrait uses optimized WebP with a natural-ratio container, and only Full Stack Developer is displayed. Missing `(1).html` is resolved. Résumé absence remains a release blocker. Preserve URL records; recheck and hide unavailable NearShop/Orange Insurance website actions at release. The Phase 1 URL observations below are not a fresh release check.
+The owner approved D-01–D-06 and Phase 2 initialization after this audit: desktop HTML is authoritative, complete content remains across devices, the portrait uses optimized WebP with a natural-ratio container, and only Full Stack Developer is displayed. Missing `(1).html` is resolved. Résumé absence remains a release blocker. Preserve URL records; recheck and hide unavailable E-commerce Platform/Insurance Platform website actions at release. The Phase 1 URL observations below are not a fresh release check.
 
 ## Input inventory
 
@@ -37,9 +39,9 @@ Desktop presents full contribution lists, prominent independent lifecycle/contri
 
 All sources include Tailwind's browser CDN compiler, Google-hosted font CSS/Material Symbols and a remote Google-hosted portrait reference. These are delivery details to replace with local compiled CSS/fonts/icons and the supplied portrait after approval. No remote portrait was fetched for this audit. The desktop/tablet sources are not individually complete mobile implementations.
 
-Placeholder destinations include résumé, project websites, GitHub, LinkedIn and example email. The hero Email action points to Contact in the references; the brief requests mailto communication, so the planned Email destination is the supplied mailto address. The David Welding Works URL is already public in the source. Manpower correctly has no public website action.
+Placeholder destinations include résumé, project websites, GitHub, LinkedIn and example email. The hero Email action points to Contact in the references; the brief requests mailto communication, so the planned Email destination is the supplied mailto address. The David Welding Works URL is already public in the source. Workforce Management Platform correctly has no public website action.
 
-The brief's full names Avina Naturale and FOCP Zakat supersede shortened reference headings Avina and FOCP. The brief's SEO title uses a pipe; the reference title uses an em dash. The brief includes official designation Senior Software Developer, which the reference does not display. These discrepancies and their proposed handling are in [11](11-implementation-plan.md#review-decisions).
+Historical project-name discrepancies are withheld for confidentiality. Current business-domain titles in the content ledger govern professional project presentation. The original brief and design references do not authorize publishing client identifiers.
 
 The PNG's approximately 0.945:1 aspect ratio conflicts with the reference's 4:5 `object-cover` frame if the complete image must be preserved. No WebP was supplied. No portrait conversion, crop, retouch or appearance change has been performed.
 
@@ -47,18 +49,13 @@ The PNG's approximately 0.945:1 aspect ratio conflicts with the reference's 4:5 
 
 Method: direct Node.js `fetch` GET from the local environment, redirects followed, 12-second timeout per URL, response status/final URL/content type/title inspected. No login, message submission, form submission or external modification. Outcomes are observations from this network at this time, not a guarantee of global availability or proof of project contribution.
 
-| Supplied URL                                        | Observed result                                                                            | Release action                                                                                                  |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `https://4labsinc.com/`                             | HTTP 200 after redirect to `https://www.4labsinc.com/`; destination title identifies 4Labs | Keep supplied URL; recheck and manually verify before deployment                                                |
-| `https://nearshopz.com/`                            | HTTP 502 Bad Gateway                                                                       | Unavailable during check; recheck and resolve persistent failure with owner                                     |
-| `https://orangecareweb.com/`                        | Fetch failed with `ENOTFOUND` DNS error                                                    | Unverified/unavailable from this environment; confirm DNS/destination before release                            |
-| `https://avinanaturale.com/`                        | HTTP 200, HTML received                                                                    | Recheck destination identity manually; response alone does not prove original project content remains unchanged |
-| `https://focp.ae/zakat/`                            | HTTP 200 after redirect to `https://www.focp.ae/zakat/`; title identifies FOCP Zakat       | Keep supplied URL; recheck before release                                                                       |
-| `https://davidweldingworks.in/`                     | HTTP 200; title identifies David Welding Works                                             | Keep public site only; recheck before release                                                                   |
-| `https://github.com/Berlin-Jino38`                  | HTTP 200; title identifies profile                                                         | Recheck profile before release                                                                                  |
-| `https://www.linkedin.com/in/berlin-jino-0089b2246` | HTTP 999; automated access restricted                                                      | Manual browser verification required; do not declare the profile broken                                         |
+| Supplied URL                                        | Observed result                                | Release action                                                          |
+| --------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
+| `https://davidweldingworks.in/`                     | HTTP 200; title identifies David Welding Works | Keep public site only; recheck before release                           |
+| `https://github.com/Berlin-Jino38`                  | HTTP 200; title identifies profile             | Recheck profile before release                                          |
+| `https://www.linkedin.com/in/berlin-jino-0089b2246` | HTTP 999; automated access restricted          | Manual browser verification required; do not declare the profile broken |
 
-Browsing-tool checks were also attempted. Most returned tool-access errors; NearShop and Avina returned older indexed content. Those results do not supersede direct current HTTP observations. No replacement URLs were inferred. Manpower has no supplied URL and needs no availability check. Email is a `mailto:` destination, not an HTTP endpoint; no email was sent. The expected portfolio production URL was not treated as an existing deployment.
+Browsing-tool checks were also attempted. Most returned tool-access errors; E-commerce Platform and Business Website returned older indexed content. Those results do not supersede direct current HTTP observations. No replacement URLs were inferred. Workforce Management Platform has no supplied URL and needs no availability check. Email is a `mailto:` destination, not an HTTP endpoint; no email was sent. The expected portfolio production URL was not treated as an existing deployment.
 
 ## Environment and constraints
 
