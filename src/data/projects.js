@@ -81,7 +81,7 @@ export const professionalProjects = [
   {
     id: 'workforce-management-platform',
     name: 'Workforce Management Platform',
-    category: 'HUMAN RESOURCES & RECRUITMENT',
+    category: 'STAFFING & WORKFORCE SERVICES',
     role: 'Frontend & Backend',
     icon: 'users',
     description:

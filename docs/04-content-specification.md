@@ -135,7 +135,7 @@ Reference tags: Next.js, React.js, JavaScript, API Integration.
 
 ### Workforce Management Platform
 
-Domain subtitle: HUMAN RESOURCES & RECRUITMENT. Role: Frontend & Backend. No professional project URL or external action.
+Domain subtitle: STAFFING & WORKFORCE SERVICES. Role: Frontend & Backend. No professional project URL or external action.
 
 “Contributed to frontend and backend development for a workforce management application.”
 

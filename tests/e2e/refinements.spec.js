@@ -59,7 +59,7 @@ test('displayed identity and anonymized professional project information', async
     'INFORMATION TECHNOLOGY',
     'RETAIL & E-COMMERCE',
     'INSURANCE SERVICES',
-    'HUMAN RESOURCES & RECRUITMENT',
+    'STAFFING & WORKFORCE SERVICES',
     'CONSUMER GOODS',
     'NONPROFIT & CHARITY',
   ]);
